@@ -227,7 +227,8 @@ def figura_perfil_horari() -> None:
     ax.bar(
         hores + 0.2, taula["quota_illicites"].to_numpy(), 0.4, color=PALETA[1], label="Il·lícites"
     )
-    ax.set_xticks(np.arange(0, 24, 2))
+    ax.set_xticks(np.arange(24))
+    ax.set_xlim(-0.7, 23.7)
     ax.set_xlabel("Hora del dia")
     ax.set_ylabel("Quota de transaccions de la classe")
     ax.set_title("Perfil horari de les transaccions lícites i il·lícites (nucli)")
