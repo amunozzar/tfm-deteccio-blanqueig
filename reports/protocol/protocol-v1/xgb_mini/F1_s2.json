@@ -1,0 +1,25 @@
+{
+  "segons_entrenament": 2.5821627999994234,
+  "segons_puntuacio": 0.14312920000156737,
+  "bytes_model": 658849,
+  "kg_co2": 9.035356275595755e-06,
+  "n_arbres": 127,
+  "dispositiu": "cuda:0",
+  "model": "xgb_mini",
+  "llavor": 2,
+  "plec": "F1",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1040667,
+  "positius_entrenament": 912,
+  "n_validacio": 611244,
+  "positius_validacio": 765,
+  "n_prova": 809174,
+  "files_per_segon": 5653451.566774208,
+  "llindars": {
+    "r10": 0.9791260957717896,
+    "r50": 0.9412810206413269,
+    "r100": 0.8580337166786194,
+    "r500": 0.18519701063632965,
+    "k240": 0.9891561269760132
+  }
+}

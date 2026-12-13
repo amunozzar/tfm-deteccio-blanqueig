@@ -14,6 +14,13 @@ Bloc 3b (R1, sense cap model):
 6. Taula descriptiva dels plecs: files, positius, prevalences, alertes i tipologies de la prova.
 7. Protocol congelat: talls dels plecs, prevalences de referència, alertes per finestra i
    paràmetres dels llindars i del bootstrap.
+
+Bloc 3c:
+8. Referències ach i random: les puntuacions, els llindars i totes les mètriques, amb els seus
+   intervals de bootstrap, han de ser idèntics (R1), perquè no depenen de cap entrenament.
+9. xgb_mini: regla del soroll (R2) sobre l'AP estandarditzada mitjana de les tres llavors.
+10. «bloc3 diagnostic-cpu» també torna a entrenar xgb_mini al plec F1 amb la llavor 0 a la CPU i
+    en compara les puntuacions amb les antigues.
 """
 
 import json
@@ -268,6 +275,138 @@ def compara_protocol_congelat(antic: Path) -> Estat:
     return estat(compara_diccionaris(comparable_nou, comparable_vell, {}))
 
 
+METRIQUES_PROTOCOL = {
+    "pos": "positius",
+    "prev": "prevalenca",
+    "npos_typed": "positius_amb_intent",
+    "npos_untyped": "positius_sense_intent",
+    "thrk_alerts_day": "llindar_capacitat_alertes_dia",
+    "thrk_prec": "llindar_capacitat_precisio",
+    "thrk_rec": "llindar_capacitat_recall",
+}
+PREFIXOS_METRIQUES = [
+    ("npos_typ_", "positius_tipologia_"),
+    ("costk_r", "cost_capacitat_r"),
+    ("costrel_r", "cost_relatiu_r"),
+    ("cost_r", "cost_r"),
+    ("alerts_day_r", "alertes_dia_r"),
+    ("prec_r", "precisio_r"),
+    ("rec_r", "recall_r"),
+    ("recn", "recall_normalitzat"),
+    ("prec", "precisio"),
+    ("rec", "recall"),
+]
+
+
+def metrica_nova(antiga: str) -> str:
+    """Nom nou d'una mètrica del protocol antic (rec240_typ_CYCLE passa a "
+    "recall240_tipologia_CYCLE)."""
+    if antiga in METRIQUES_PROTOCOL:
+        return METRIQUES_PROTOCOL[antiga]
+    for prefix, nou in PREFIXOS_METRIQUES:
+        if antiga.startswith(prefix):
+            resta = antiga[len(prefix) :]
+            resta = resta.replace("_typ_", "_tipologia_").replace("_untyped", "_sense_intent")
+            return nou + resta.replace("_typed", "_amb_intent")
+    return antiga
+
+
+def resultats_protocol(antic: Path, sufix: str) -> tuple[pl.DataFrame, pl.DataFrame]:
+    from tfm_aml.avaluacio.protocol import ETIQUETA, RUTA_INFORMES_PROTOCOL
+
+    vella = pl.read_csv(antic / "reports" / "protocol" / "protocol-v1" / f"results_long{sufix}.csv")
+    vella = vella.with_columns(
+        pl.col("metric").map_elements(metrica_nova, return_dtype=pl.String),
+        pl.col("fold").replace({"MITJANA": "mitjana"}),
+    ).rename(
+        {"fold": "plec", "metric": "metrica", "point": "punt", "lo": "inferior", "hi": "superior"}
+    )
+    nova = pl.read_csv(RUTA_INFORMES_PROTOCOL / ETIQUETA / f"resultats_llargs{sufix}.csv")
+    return vella, nova
+
+
+def compara_referencies(antic: Path, sufix: str) -> list[tuple[str, Estat]]:
+    """R1 per a ach i random: punts i intervals idèntics a tots els plecs i a la mitjana."""
+    vella, nova = resultats_protocol(antic, sufix)
+    resultats = []
+    for model in ("ach:0", "random:0"):
+        claus = ["plec", "metrica"]
+        a = vella.filter(pl.col("model") == model).drop("model").sort(claus)
+        b = nova.filter(pl.col("model") == model).drop("model").sort(claus)
+        resultats.append((f"{model} resultats{sufix or ''}", estat(compara_taules(b, a, {}))))
+    return resultats
+
+
+def compara_puntuacions_referencies(antic: Path) -> Estat:
+    from tfm_aml.avaluacio.execucio import RUTA_PUNTUACIONS_PROTOCOL
+    from tfm_aml.avaluacio.protocol import ETIQUETA, RUTA_INFORMES_PROTOCOL
+
+    noms = {"va": "validacio", "te": "prova", "tail": "tram"}
+    errors, vectors = [], 0
+    for model in ("ach", "random"):
+        for plec in ("F1", "F2", "F3"):
+            vell = np.load(
+                antic / "data" / "processed" / "protocol" / "protocol-v1" / model / f"{plec}_s0.npz"
+            )
+            nou = np.load(RUTA_PUNTUACIONS_PROTOCOL / ETIQUETA / model / f"{plec}_s0.npz")
+            for clau_antiga in vell.files:
+                vectors += 1
+                if not np.array_equal(vell[clau_antiga], nou[noms[clau_antiga]]):
+                    errors.append(f"{model} {plec} {noms[clau_antiga]}")
+            info_vell = json.loads(
+                (
+                    antic / "reports" / "protocol" / "protocol-v1" / model / f"{plec}_s0.json"
+                ).read_text(encoding="utf-8")
+            )
+            info_nou = json.loads(
+                (RUTA_INFORMES_PROTOCOL / ETIQUETA / model / f"{plec}_s0.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            if info_vell["thresholds"] != info_nou["llindars"]:
+                errors.append(f"{model} {plec} llindars")
+    if errors:
+        return "ERROR", "diferents: " + ", ".join(errors)
+    return "OK", f"{vectors} vectors de puntuacions i 6 jocs de llindars idèntics"
+
+
+def compara_xgb_mini(antic: Path) -> Estat:
+    """R2 per a xgb_mini: AP estandarditzada mitjana entre plecs de cada llavor."""
+    vella, nova = resultats_protocol(antic, "")
+
+    def valors(taula: pl.DataFrame) -> list[float]:
+        files = taula.filter(
+            pl.col("model").str.starts_with("xgb_mini")
+            & (pl.col("plec") == "mitjana")
+            & (pl.col("metrica") == "ap_std")
+        ).sort("model")
+        return files["punt"].to_list()
+
+    vells, nous = valors(vella), valors(nova)
+    if len(vells) != len(nous) or not nous:
+        return "ERROR", f"llavors diferents ({len(nous)} i {len(vells)})"
+    diferencia = float(np.mean(nous) - np.mean(vells))
+    llindar = max(soroll(nous), soroll(vells))
+    detall = (
+        f"AP std nova {np.mean(nous):.4f}, antiga {np.mean(vells):.4f}, diferència "
+        f"{diferencia:+.4f}, soroll {llindar:.4f}"
+    )
+    return ("OK" if abs(diferencia) <= llindar else "ERROR"), detall
+
+
+def comprovacions_protocol_executat(antic: Path) -> list[tuple[str, Estat]]:
+    from tfm_aml.avaluacio.protocol import ETIQUETA, RUTA_INFORMES_PROTOCOL
+
+    if not (RUTA_INFORMES_PROTOCOL / ETIQUETA / "resultats_llargs.csv").exists():
+        return [("Bloc 3c", ("ERROR", "falta l'informe del protocol: executa «bloc3 referencies»"))]
+    resultats = [("Puntuacions i llindars de ach i random", compara_puntuacions_referencies(antic))]
+    resultats += compara_referencies(antic, "")
+    if (RUTA_INFORMES_PROTOCOL / ETIQUETA / "resultats_llargs_blk6.csv").exists():
+        resultats += compara_referencies(antic, "_blk6")
+    resultats.append(("xgb_mini (R2)", compara_xgb_mini(antic)))
+    return resultats
+
+
 def paritat(arguments: list[str]) -> int:
     """Tasca «bloc3 paritat»: compara el Bloc 3 amb el projecte antic."""
     antic = ruta_antic()
@@ -281,6 +420,7 @@ def paritat(arguments: list[str]) -> int:
         comprovacions.extend(compara_soroll(antic, etiqueta))
     comprovacions.append(("Taula de plecs", compara_taula_plecs(antic)))
     comprovacions.append(("Protocol congelat", compara_protocol_congelat(antic)))
+    comprovacions.extend(comprovacions_protocol_executat(antic))
     recompte = {"OK": 0, "AVÍS": 0, "ERROR": 0}
     for nom, (resultat, detall) in comprovacions:
         recompte[resultat] += 1
@@ -296,9 +436,19 @@ def paritat(arguments: list[str]) -> int:
     return 1 if recompte["ERROR"] else 0
 
 
-def diagnostic_cpu(arguments: list[str]) -> int:
-    """Tasca «bloc3 diagnostic-cpu»: S1 amb la llavor 0 a la CPU i els arbres antics."""
-    antic = ruta_antic()
+def informa_diagnostic(titol: str, noves: np.ndarray, antigues: np.ndarray, y, pi: float) -> None:
+    diferencia = float(np.max(np.abs(noves.astype(np.float64) - antigues.astype(np.float64))))
+    ap_nova = Ordenacio(noves.astype(np.float64), y).ap(pi)
+    ap_antiga = Ordenacio(antigues.astype(np.float64), y).ap(pi)
+    resultat = "OK" if diferencia <= 1e-6 else "AVÍS"
+    registre.info(
+        f"[{resultat}] {titol}: diferència màxima entre puntuacions {diferencia:.2e}; "
+        f"AP std nova {ap_nova:.6f}, antiga {ap_antiga:.6f}"
+    )
+
+
+def diagnostic_ablacio(antic: Path) -> None:
+    """S1 de l'ablació amb la llavor 0 a la CPU i els arbres calibrats antics."""
     carpeta = antic / "reports" / "split_ablation" / "bi24"
     arbres = json.loads((carpeta / "calibration.json").read_text(encoding="utf-8"))["n_trees"]
     antigues = np.load(antic / "data" / "processed" / "split_ablation" / "bi24" / "core_S1_s0.npy")
@@ -310,14 +460,40 @@ def diagnostic_cpu(arguments: list[str]) -> int:
     model.fit(ctx.x[entrenament], ctx.y[entrenament], verbose=False)
     segons = time.perf_counter() - inici
     noves = puntua(model, ctx.x[ref["nucli"]]).astype(np.float32)
-    y = ctx.y[ref["nucli"]]
-    diferencia = float(np.max(np.abs(noves.astype(np.float64) - antigues.astype(np.float64))))
-    ap_nova = Ordenacio(noves.astype(np.float64), y).ap(ref["pi_nucli"])
-    ap_antiga = Ordenacio(antigues.astype(np.float64), y).ap(ref["pi_nucli"])
-    resultat = "OK" if diferencia <= 1e-6 else "AVÍS"
-    registre.info(
-        f"[{resultat}] S1 llavor 0 a la CPU amb {arbres} arbres ({segons:.0f} s): diferència "
-        f"màxima entre puntuacions {diferencia:.2e}; AP std nova {ap_nova:.6f}, "
-        f"antiga {ap_antiga:.6f}"
+    titol = f"Ablació S1 llavor 0 a la CPU amb {arbres} arbres ({segons:.0f} s)"
+    informa_diagnostic(titol, noves, antigues, ctx.y[ref["nucli"]], ref["pi_nucli"])
+
+
+def diagnostic_protocol(antic: Path) -> None:
+    """xgb_mini al plec F1 amb la llavor 0 a la CPU i la parada anticipada del protocol."""
+    from tfm_aml.avaluacio.execucio import puntua_xgb
+    from tfm_aml.avaluacio.plecs import fes_plecs
+    from tfm_aml.avaluacio.protocol import protocol_congelat
+
+    fitxer = antic / "data" / "processed" / "protocol" / "protocol-v1" / "xgb_mini" / "F1_s0.npz"
+    if not fitxer.exists():
+        registre.info(f"[AVÍS] No es troben les puntuacions antigues de xgb_mini ({fitxer}).")
+        return
+    protocol = protocol_congelat()
+    ctx = construeix_context()
+    plec = fes_plecs(ctx.hores, protocol)[0]
+    inici = time.perf_counter()
+    _, s_prova, _, info = puntua_xgb(ctx, plec, 0, None, "cpu")
+    segons = time.perf_counter() - inici
+    titol = f"Protocol xgb_mini F1 llavor 0 a la CPU, {info['n_arbres']} arbres ({segons:.0f} s)"
+    pi = float(protocol["referencia"]["pi_ref"])
+    informa_diagnostic(
+        titol, s_prova.astype(np.float32), np.load(fitxer)["te"], ctx.y[plec.prova], pi
     )
+
+
+def diagnostic_cpu(arguments: list[str]) -> int:
+    """Tasca «bloc3 diagnostic-cpu»: torna a entrenar a la CPU i compara amb les puntuacions "
+    "antigues."""
+    from tfm_aml.avaluacio.protocol import carrega_protocol as protocol_actual
+
+    antic = ruta_antic()
+    diagnostic_ablacio(antic)
+    if protocol_actual().get("congelat"):
+        diagnostic_protocol(antic)
     return 0

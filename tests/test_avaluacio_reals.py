@@ -38,3 +38,19 @@ def test_protocol_congelat_i_referencia_coneguda():
     correcte, _ = verifica()
     assert correcte
     assert abs(carrega_protocol()["referencia"]["pi_ref"] - 0.0010920163347984445) < 1e-12
+
+
+def test_referencies_del_protocol_conegudes():
+    import polars as pl
+
+    from tfm_aml.avaluacio.protocol import ETIQUETA, RUTA_INFORMES_PROTOCOL
+
+    fitxer = RUTA_INFORMES_PROTOCOL / ETIQUETA / "resultats_llargs.csv"
+    if not fitxer.exists():
+        pytest.skip("Executa primer «python -m tfm_aml bloc3 referencies»")
+    taula = pl.read_csv(fitxer).filter(
+        (pl.col("plec") == "mitjana") & (pl.col("metrica") == "ap_std")
+    )
+    valors = dict(zip(taula["model"], taula["punt"], strict=True))
+    assert abs(valors["ach:0"] - 0.006568565140460864) < 1e-12
+    assert abs(valors["random:0"] - 0.0010940018441087838) < 1e-12

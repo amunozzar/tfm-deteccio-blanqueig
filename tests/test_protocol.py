@@ -97,3 +97,24 @@ def test_la_signatura_canvia_amb_qualsevol_valor_i_no_amb_l_ordre():
     b = {"y": {"z": [1, 2]}, "x": 1}
     assert protocol.signatura(a) == protocol.signatura(b)
     assert protocol.signatura(a) != protocol.signatura({"x": 2, "y": {"z": [1, 2]}})
+
+
+def test_noms_nous_de_les_metriques_antigues():
+    from tfm_aml.avaluacio.paritat import metrica_nova
+
+    assert metrica_nova("rec240_typ_FAN-IN") == "recall240_tipologia_FAN-IN"
+    assert metrica_nova("rec1000_untyped") == "recall1000_sense_intent"
+    assert metrica_nova("recn240") == "recall_normalitzat240"
+    assert metrica_nova("costk_r100") == "cost_capacitat_r100"
+    assert metrica_nova("costrel_r10") == "cost_relatiu_r10"
+    assert metrica_nova("alerts_day_r50") == "alertes_dia_r50"
+    assert metrica_nova("npos_typ_STACK") == "positius_tipologia_STACK"
+    assert metrica_nova("thrk_prec") == "llindar_capacitat_precisio"
+    assert metrica_nova("ap_std") == "ap_std"
+
+
+def test_la_referencia_aleatoria_es_reproduible_per_llavor_i_plec():
+    a = np.random.default_rng([0, 2]).random(5)
+    b = np.random.default_rng([0, 2]).random(5)
+    c = np.random.default_rng([1, 2]).random(5)
+    assert np.array_equal(a, b) and not np.array_equal(a, c)

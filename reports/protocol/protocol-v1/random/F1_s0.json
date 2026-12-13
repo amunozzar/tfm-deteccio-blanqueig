@@ -1,0 +1,25 @@
+{
+  "segons_entrenament": 0.0,
+  "segons_puntuacio": 0.0,
+  "bytes_model": 0,
+  "kg_co2": NaN,
+  "n_arbres": 0,
+  "dispositiu": "cap",
+  "model": "random",
+  "llavor": 0,
+  "plec": "F1",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1040667,
+  "positius_entrenament": 912,
+  "n_validacio": 611244,
+  "positius_validacio": 765,
+  "n_prova": 809174,
+  "files_per_segon": NaN,
+  "llindars": {
+    "r10": null,
+    "r50": null,
+    "r100": null,
+    "r500": 0.9995396137237549,
+    "k240": 0.9993839859962463
+  }
+}

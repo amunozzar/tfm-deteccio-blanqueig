@@ -146,6 +146,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "verifica_protocol",
             "Comprova que el protocol congelat no ha canviat",
         ),
+        "executa-protocol": (
+            "tfm_aml.avaluacio.execucio",
+            "executa_protocol",
+            "Puntua xgb_mini (GPU, 3 llavors), ach i random als tres plecs",
+        ),
+        "informe-protocol": (
+            "tfm_aml.avaluacio.informe_protocol",
+            "informe_protocol",
+            "Mètriques, bootstrap per clústers, diferències aparellades i figura",
+        ),
+        "referencies": (
+            "tfm_aml.avaluacio.tasques",
+            "referencies",
+            "Executa el protocol, l'informe i la sensibilitat amb blocs de 6 h",
+        ),
         "paritat": (
             "tfm_aml.avaluacio.paritat",
             "paritat",
