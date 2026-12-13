@@ -1,0 +1,7 @@
+# Fitxers d'IBM AML HI-Small (Bloc 1). Les dades es descarreguen de Kaggle i es copien a data/raw.
+fitxer_transaccions: HI-Small_Trans.csv
+fitxer_tipologies: HI-Small_Patterns.txt
+empremtes_sha256:
+  HI-Small_Trans.csv: b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040
+  HI-Small_Patterns.txt: 2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b
+moneda_base: US Dollar

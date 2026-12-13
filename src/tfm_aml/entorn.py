@@ -143,9 +143,9 @@ def comprova_entorn(arguments: list[str]) -> int:
     errors = sum(estat == "ERROR" for estat, _, _ in resultats)
     avisos = sum(estat == "AVÍS" for estat, _, _ in resultats)
     if errors:
-        registre.info(f"L'entorn té {errors} errors i {avisos} avisos.")
+        registre.info(f"L'entorn té errors. Errors: {errors}. Avisos: {avisos}.")
         return 1
-    registre.info(f"Entorn correcte, amb {avisos} avisos.")
+    registre.info(f"Entorn correcte. Avisos: {avisos}.")
     return 0
 
 

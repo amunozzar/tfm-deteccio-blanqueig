@@ -39,6 +39,33 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Comprova que cap entrada tancada del registre ha canviat",
         ),
     },
+    "bloc1": {
+        "ingesta": (
+            "tfm_aml.dades.ingesta",
+            "ingesta",
+            "Verifica les dades d'IBM i construeix la taula de transaccions",
+        ),
+        "tipus-canvi": (
+            "tfm_aml.dades.tipus_canvi",
+            "tipus_canvi",
+            "Estima els tipus de canvi a dòlars amb la partició d'entrenament",
+        ),
+        "tipologies": (
+            "tfm_aml.dades.tipologies",
+            "tipologies",
+            "Assigna intent i tipologia a les transaccions de blanqueig",
+        ),
+        "tot": (
+            "tfm_aml.dades.tasques",
+            "tot",
+            "Executa ingesta, tipus-canvi i tipologies, en aquest ordre",
+        ),
+        "paritat": (
+            "tfm_aml.dades.paritat",
+            "paritat",
+            "Compara les sortides del Bloc 1 amb les del projecte antic",
+        ),
+    },
 }
 
 

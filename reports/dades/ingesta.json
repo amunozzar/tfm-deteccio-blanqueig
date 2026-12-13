@@ -1,0 +1,39 @@
+{
+  "files": 5078345,
+  "blanqueig": 5177,
+  "prevalenca": 0.0010194266045335635,
+  "marca_minima": "2022-09-01 00:00:00",
+  "marca_maxima": "2022-09-18 16:18:00",
+  "minuts_diferents": 15018,
+  "comptes_amb_banc": 515088,
+  "comptes_sense_banc": 515080,
+  "bancs_com_a_text": 30528,
+  "bancs_convertits_a_enter": 30470,
+  "monedes": 15,
+  "formats_pagament": [
+    "ACH",
+    "Bitcoin",
+    "Cash",
+    "Cheque",
+    "Credit Card",
+    "Reinvestment",
+    "Wire"
+  ],
+  "nuls": {
+    "id_transaccio": 0,
+    "fila_fitxer": 0,
+    "timestamp": 0,
+    "from_bank": 0,
+    "from_account": 0,
+    "to_bank": 0,
+    "to_account": 0,
+    "amount_received": 0,
+    "receiving_currency": 0,
+    "amount_paid": 0,
+    "payment_currency": 0,
+    "payment_format": 0,
+    "is_laundering": 0,
+    "compte_origen": 0,
+    "compte_desti": 0
+  }
+}

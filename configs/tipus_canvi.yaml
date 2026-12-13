@@ -1,0 +1,21 @@
+moneda_base: US Dollar
+estimat_amb: entrenament
+final_entrenament: 2022-09-06 13:36
+final_validacio: 2022-09-08 16:12
+usd_per_unitat:
+  Australian Dollar: 0.7078142695841615
+  Bitcoin: 11875.0
+  Brazil Real: 0.177100858656744
+  Canadian Dollar: 0.7579777153972953
+  Euro: 1.1717834545924373
+  Mexican Peso: 0.04729675385356475
+  Ruble: 0.012852809623864073
+  Rupee: 0.013615816130965333
+  Saudi Riyal: 0.2665884679479619
+  Shekel: 0.29612081587438593
+  Swiss Franc: 1.092896172889983
+  UK Pound: 1.2916558984057387
+  US Dollar: 1.0
+  Yen: 0.009487666032807188
+  Yuan: 0.14930721298362853
+inconsistencia_relativa_maxima: 0.013234985606368488

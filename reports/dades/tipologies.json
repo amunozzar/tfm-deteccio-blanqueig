@@ -1,0 +1,31 @@
+{
+  "linies_patrons": 3209,
+  "intents": 370,
+  "linies_sense_coincidencia": 0,
+  "linies_ambigues": 0,
+  "transaccions_en_diversos_intents": 0,
+  "transaccions_blanqueig": 5177,
+  "transaccions_amb_tipologia": 3209,
+  "transaccions_sense_tipologia": 1968,
+  "cobertura": 0.6198570600734016,
+  "transaccions_per_tipologia": {
+    "GATHER-SCATTER": 716,
+    "SCATTER-GATHER": 626,
+    "STACK": 466,
+    "FAN-OUT": 342,
+    "FAN-IN": 318,
+    "CYCLE": 287,
+    "BIPARTITE": 263,
+    "RANDOM": 191
+  },
+  "intents_per_tipologia": {
+    "BIPARTITE": 49,
+    "CYCLE": 54,
+    "FAN-IN": 40,
+    "FAN-OUT": 48,
+    "GATHER-SCATTER": 51,
+    "RANDOM": 41,
+    "SCATTER-GATHER": 44,
+    "STACK": 43
+  }
+}
