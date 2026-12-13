@@ -1,0 +1,27 @@
+# Entorn i memòries cau
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+logs/
+
+# Instal·ladors: no van mai al git
+install_block*.py
+
+# Dades: no van mai al git (llicència pròpia d'IBM)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Mesures d'energia i bases de dades de la plataforma
+emissions*.csv
+reports/plataforma/*.sqlite
+
+# Editor
+.vscode/*
+!.vscode/settings.json

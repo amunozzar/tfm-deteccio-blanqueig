@@ -1,0 +1,49 @@
+# Registre de desviacions i preregistres.
+# Cada entrada es tanca amb l'ordre «python -m tfm_aml bloc0 registra», que hi posa la data de
+# registre i l'empremta SHA-256. Una entrada tancada no es pot modificar: si es canvia, la
+# verificació falla. Les entrades que reprodueixen preregistres del repositori antic porten la
+# data i el commit originals (camps data_original i commit_original).
+entrades:
+- id: D0
+  titol: Reimplementació del treball i criteris de paritat
+  data_original: null
+  commit_original: null
+  canvi: El codi del repositori amunozzar/aml-tfm es reescriu de zero al repositori amunozzar/tfm-deteccio-blanqueig,
+    amb la guia d'estil d'ESTIL.md i amb una numeració de blocs nova (del 0 a l'11). Es tornen a executar
+    tots els blocs, des de la ingesta fins a la plataforma. Els models XGBoost s'entrenen a la GPU (device
+    = cuda) i la cerca d'hiperparàmetres es repeteix amb el mateix espai, el mateix nombre d'assaigs i
+    les mateixes llavors que al repositori antic.
+  motiu: Homogeneïtzar l'estil i els noms del codi i fer servir la GPU per reduir el temps de càlcul abans
+    d'afegir l'E4b, l'E5 i l'E6.
+  impacte: 'Els resultats dels models poden canviar respecte dels del repositori antic per dos motius:
+    la GPU suma en un ordre diferent del de la CPU i la cerca d''hiperparàmetres nova pot trobar configuracions
+    diferents. Les regles següents fixen, abans d''executar res, quan una diferència s''accepta i quin
+    resultat es reporta.'
+  regles:
+    R1: Paritat exacta. Els passos deterministes (ingesta, tipus de canvi, fitxer de tipologies, anàlisi
+      exploratòria, variables, regles E0, regressió logística E1, mètriques i bootstrap) han de reproduir
+      els resultats del repositori antic. Els valors enters, booleans i categòrics han de ser idèntics
+      fila a fila. Els valors reals poden diferir com a màxim en 1e-9 vegades el màxim entre 1 i el valor
+      absolut. A les mètriques de l'E1 s'admet una diferència absoluta de 1e-6.
+    R2: Paritat estadística. Per a cada model entrenat amb llavors (E2, E3, E4 i les variants), la diferència
+      absoluta entre la mitjana nova i l'antiga de l'AP estandarditzada no pot superar el soroll més gran
+      dels dos (el soroll és la diferència entre la mitjana més alta i la més baixa de les llavors).
+    R3: Diagnòstic. Si un model no compleix R2, es torna a entrenar el model nou amb els hiperparàmetres
+      antics. Si llavors compleix R2, la diferència s'atribueix a la cerca d'hiperparàmetres i el bloc
+      s'accepta.
+    R4: Aturada. Si un pas no compleix R1, o un model no compleix R2 ni tan sols amb els hiperparàmetres
+      antics, no es passa al bloc següent fins que s'identifica la causa.
+    R5: Model que es reporta. El resultat que es reporta és sempre el del model entrenat amb la cerca
+      nova, tant si és millor com si és pitjor que l'antic. Els models entrenats amb els hiperparàmetres
+      antics només serveixen per al diagnòstic de R3.
+    R6: Preregistres antics. Les desviacions D1 a D15 es tornen a registrar al bloc que correspongui,
+      amb la data i el commit originals del repositori antic i amb les prediccions originals copiades
+      sense canvis. Només s'escriuen prediccions noves per a la feina nova (mètriques pendents, E4b, E5
+      i E6).
+  prediccions:
+    P1: Almenys un pas determinista mostrarà alguna discrepància a la primera execució que caldrà corregir
+      abans de complir R1. Probabilitat 0.70.
+    P2: Tots els models amb llavors compleixen R2 directament, sense necessitat de R3. Probabilitat 0.55.
+    P3: Si algun model no compleix R2, el compleix amb els hiperparàmetres antics (R3). Probabilitat 0.85.
+  data_registre: '2026-12-13'
+  empremta: 9d8921d52e0ec680f8342d88b4e6bba252e24b46e7891490e0e54e244a2472c0

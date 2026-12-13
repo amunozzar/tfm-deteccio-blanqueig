@@ -1,0 +1,11 @@
+# Configuració de l'entorn de treball (Bloc 0).
+python: "3.13"
+repositori_nou: "https://github.com/amunozzar/tfm-deteccio-blanqueig"
+repositori_antic: "https://github.com/amunozzar/aml-tfm"
+# Carpeta amb el projecte antic, que només es llegeix per comprovar la paritat.
+# Es pot substituir amb la variable d'entorn TFM_RUTA_ANTIC.
+ruta_antic: "C:/TFM/aml-tfm-antic"
+fitxers_dades:
+  - HI-Small_Trans.csv
+  - HI-Small_Patterns.txt
+espai_minim_gb: 30
