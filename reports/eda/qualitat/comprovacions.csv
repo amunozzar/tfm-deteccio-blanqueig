@@ -1,0 +1,10 @@
+comprovacio,n,percentatge_total,n_licites,n_illicites,prevalenca_grup
+autobucle (origen igual a destí),591212,11.6418,591201,11,0.00001860584697198298
+import pagat <= 0,0,0.0,0,0,
+import rebut <= 0,0,0.0,0,0,
+import pagat < 0.01,34023,0.67,34019,4,0.00011756752784880815
+mateixa moneda i imports diferents,0,0.0,0,0,
+moneda diferent,72170,1.4211,72170,0,0.0
+mateix banc,691255,13.6118,691152,103,0.00014900434716566245
+format Bitcoin,146091,2.8767,146035,56,0.0003833227235079505
+moneda Bitcoin (pagada o rebuda),148204,2.9184,148148,56,0.0003778575477045154

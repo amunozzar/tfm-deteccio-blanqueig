@@ -1,0 +1,32 @@
+{
+  "tall_final": "2022-09-11 00:00:00",
+  "files_tram_final": 1108,
+  "positius_tram_final": 655,
+  "quota_tram_positius_totals": 0.1265211512458953,
+  "quota_tram_positius_prova": 0.364293659621802,
+  "quota_tram_files_prova": 0.001090677854317726,
+  "prevalenca": {
+    "entrenament": 0.0007538906435180338,
+    "validacio": 0.001065377972867324,
+    "prova": 0.0017698905975300282,
+    "prova_nucli": 0.0011263591696279171,
+    "prova_tram_final": 0.5911552346570397,
+    "nucli": 0.000890641898339589
+  },
+  "spearman_dies_nucli": {
+    "rho": 0.06666666666666665,
+    "p": 0.8548130882487427
+  },
+  "jsd_hora_licites_illicites": 0.1773715346101139,
+  "empats": {
+    "minuts_amb_transaccions": 15018,
+    "minuts_del_periode": 25459,
+    "transaccions_minut_mitjana": 338.1505526701292,
+    "transaccions_minut_p50": 323.0,
+    "transaccions_minut_p95": 571.0,
+    "transaccions_minut_maxim": 11193,
+    "quota_minut_compartit": 0.9999554973126087
+  },
+  "regla_decisio": "A si el tram final té menys de l'1 % dels positius de prova; si no, C (A i vista neta)",
+  "politica_recomanada": "C"
+}

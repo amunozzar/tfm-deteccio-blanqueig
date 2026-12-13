@@ -47,3 +47,37 @@ entrades:
     P3: Si algun model no compleix R2, el compleix amb els hiperparàmetres antics (R3). Probabilitat 0.85.
   data_registre: '2026-12-13'
   empremta: 9d8921d52e0ec680f8342d88b4e6bba252e24b46e7891490e0e54e244a2472c0
+- id: D16
+  titol: Excepcions de paritat de l'anàlisi exploratòria (Bloc 2)
+  data_original: null
+  commit_original: null
+  canvi: La tasca «bloc2 paritat» compara dos fitxers amb una regla pròpia i en mostra el resultat com
+    a [AVÍS]. Al fitxer seguiment/minut_mes_carregat_per_dia.csv, el minut antic s'accepta si, amb les
+    dades noves, té el mateix nombre de transaccions que el màxim del seu dia. Al fitxer camuflatge/cribratge_dreceres.csv,
+    la marca antiga es recalcula amb la regla del codi antic a partir de les xifres del mateix fitxer
+    antic. La resta de columnes d'aquests dos fitxers i els altres 49 fitxers es continuen comparant amb
+    la regla R1 de D0.
+  motiu: 'La primera execució del Bloc 2 sobre les dades reals (2026-12-13) va donar paritat exacta en
+    49 dels 51 fitxers. Causa del primer fitxer: en tres dies hi ha minuts empatats amb el nombre màxim
+    de transaccions; el codi antic ordenava sense desempat i en triava un qualsevol, i el nou tria el
+    més primerenc. Les columnes dia i n coincideixen. Causa del segon fitxer: el fitxer antic c5b_shortcut_screen.csv
+    no reflecteix el codi antic final. La fila cur_paid=Saudi Riyal (lift del grup 3.4296 i quota de positius
+    0.0596) hi té la marca buida, però la regla del codi antic (lift de 3 o més i almenys el 5 % dels
+    positius) la marca com a enriquida. La regla i el fitxer es van modificar al mateix commit aebe38f
+    (2026-11-23) del repositori amunozzar/aml-tfm. Tornar a executar el codi antic sobre les dades reals
+    produeix la marca enriquida i deixa la resta del fitxer idèntic; la fila fmt=Wire només hi canvia
+    de posició, per un empat d''ordenació.'
+  impacte: 'Cap xifra numèrica no canvia. El cribratge de dreceres té cinc variables marcades en lloc
+    de les quatre del fitxer antic: ACH com a drecera, el riyal saudita com a variable enriquida i tres
+    exclusions estructurals (moneda diferent, Wire i Reinvestment). L''entrada es registra després de
+    conèixer la discrepància, però no afecta cap resultat de validació ni de prova.'
+  regles:
+    R1: Les dues excepcions només s'apliquen si totes les altres columnes dels dos fitxers compleixen
+      R1 de D0.
+    R2: La comparació atura el bloc (R4 de D0) si algun minut antic no és un màxim del seu dia o si alguna
+      marca recalculada no coincideix amb la nova.
+  prediccions:
+    P1: Amb les excepcions, «bloc2 paritat» dona OK en 49 fitxers i AVÍS en 2, sense cap ERROR. Probabilitat
+      0.95.
+  data_registre: '2026-12-13'
+  empremta: 5629bc0586afc556a330c44e7057591028742018a4a4dbf33234efb22ebc68b0

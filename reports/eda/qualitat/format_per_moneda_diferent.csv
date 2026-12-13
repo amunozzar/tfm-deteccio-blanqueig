@@ -1,0 +1,10 @@
+payment_format,moneda_diferent,n,n_positius
+ACH,false,529215,4483
+ACH,true,71582,0
+Bitcoin,false,146091,56
+Cash,false,490891,108
+Cheque,false,1864331,324
+Credit Card,false,1323324,206
+Reinvestment,false,481056,0
+Wire,false,171267,0
+Wire,true,588,0

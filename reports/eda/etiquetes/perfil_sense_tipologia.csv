@@ -1,0 +1,26 @@
+variable,valor,amb_tipologia,n,quota
+particio,entrenament,false,1120,0.5691056910569106
+particio,prova,false,459,0.23323170731707318
+particio,validacio,false,389,0.19766260162601626
+particio,entrenament,true,1177,0.36678092863820505
+particio,prova,true,1339,0.41726394515425363
+particio,validacio,true,693,0.2159551262075413
+tram_final,false,false,1968,1.0
+tram_final,false,true,2554,0.7958865690246183
+tram_final,true,true,655,0.20411343097538173
+payment_format,ACH,false,1275,0.6478658536585366
+payment_format,Bitcoin,false,55,0.027947154471544715
+payment_format,Cash,false,108,0.054878048780487805
+payment_format,Cheque,false,324,0.16463414634146342
+payment_format,Credit Card,false,206,0.10467479674796748
+payment_format,ACH,true,3208,0.999688376441259
+payment_format,Bitcoin,true,1,0.0003116235587410408
+moneda_diferent,false,false,1968,1.0
+moneda_diferent,false,true,3209,1.0
+autobucle,false,false,1968,1.0
+autobucle,false,true,3198,0.9965721408538486
+autobucle,true,true,11,0.003427859146151449
+mateix_banc,false,false,1943,0.9872967479674797
+mateix_banc,true,false,25,0.012703252032520325
+mateix_banc,false,true,3131,0.9756933624181988
+mateix_banc,true,true,78,0.024306637581801183

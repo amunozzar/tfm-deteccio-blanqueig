@@ -66,6 +66,40 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Compara les sortides del Bloc 1 amb les del projecte antic",
         ),
     },
+    "bloc2": {
+        "qualitat": ("tfm_aml.eda.qualitat", "qualitat", "C1: qualitat de les dades"),
+        "etiquetes": ("tfm_aml.eda.etiquetes", "etiquetes", "C2: prevalença i tipologies"),
+        "temporal": (
+            "tfm_aml.eda.temporal",
+            "temporal",
+            "C3: temps, tram final i sostre de recall",
+        ),
+        "deriva": ("tfm_aml.eda.deriva", "deriva_tasca", "C3b: deriva entre particions"),
+        "xarxa": ("tfm_aml.eda.xarxa", "xarxa", "C4: graus i comptes implicats (entrenament)"),
+        "artefactes": (
+            "tfm_aml.eda.artefactes",
+            "artefactes",
+            "C5a: decimals, Benford i regularitat (entrenament)",
+        ),
+        "camuflatge": (
+            "tfm_aml.eda.camuflatge",
+            "camuflatge_tasca",
+            "C5b: camuflatge, aïllament i cribratge de dreceres (entrenament)",
+        ),
+        "regles": ("tfm_aml.eda.regles", "regles", "C6: esborrany de la línia base de regles"),
+        "seguiment": ("tfm_aml.eda.seguiment", "seguiment", "C7: diagnòstics de seguiment"),
+        "figures": ("tfm_aml.eda.figures", "figures", "Dibuixa les sis figures de l'EDA"),
+        "tot": (
+            "tfm_aml.eda.tasques",
+            "tot",
+            "Executa les nou anàlisis amb una sola càrrega i dibuixa les figures",
+        ),
+        "paritat": (
+            "tfm_aml.eda.paritat",
+            "paritat",
+            "Compara les xifres de l'EDA amb les del projecte antic",
+        ),
+    },
 }
 
 

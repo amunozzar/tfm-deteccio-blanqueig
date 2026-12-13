@@ -44,6 +44,8 @@ Cap fitxer del repositori (codi, configuració, documentació ni sortides) no co
 
 Les llegendes van sempre fora de l'àrea del gràfic. Els eixos i els títols porten accents i ç. Cada figura es desa en PDF (per a LaTeX) i en PNG (per previsualitzar-la). Les figures es generen sempre amb codi, mai editant la imatge a mà.
 
+L'estil comú és a `tfm_aml.memoria.estil` (`aplica_estil`, `llegenda_dreta`, `llegenda_sobre`, `llegenda_figura`, `eix_decimal` i `desa_figura`). La paleta categòrica és de vuit tons validats per a daltonisme i s'assigna sempre en el mateix ordre; el gris queda per a les categories residuals i les referències. Per coherència entre figures, el blau és el lícit o normal i el taronja l'il·lícit o implicat. Els eixos logarítmics fan servir etiquetes decimals (0.001, 10000) en lloc de potències de deu. Les figures llegeixen les taules desades, de manera que es pot canviar l'estil sense tornar a calcular res.
+
 ## Estructura i tasques
 
 El paquet `tfm_aml` s'organitza per funcions. Les tasques s'executen amb `python -m tfm_aml <bloc> <tasca>` (o amb `.\tasks.ps1 <bloc> <tasca>` a Windows); sense arguments, es llisten totes.

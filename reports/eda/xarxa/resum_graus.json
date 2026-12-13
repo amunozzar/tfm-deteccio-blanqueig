@@ -1,0 +1,31 @@
+{
+  "n_sortints": {
+    "mitjana": 5.942624821293784,
+    "p50": 2.0,
+    "p99": 51.0,
+    "maxim": 93406,
+    "quota_zero": 0.03883069085433761
+  },
+  "n_entrants": {
+    "mitjana": 5.942624821293784,
+    "p50": 2.0,
+    "p99": 28.0,
+    "maxim": 545,
+    "quota_zero": 0.181489449263038
+  },
+  "n_contraparts_sortints": {
+    "mitjana": 1.826310235940965,
+    "p50": 1.0,
+    "p99": 8.0,
+    "maxim": 14230,
+    "quota_zero": 0.03883069085433761
+  },
+  "n_contraparts_entrants": {
+    "mitjana": 1.826310235940965,
+    "p50": 1.0,
+    "p99": 6.0,
+    "maxim": 545,
+    "quota_zero": 0.181489449263038
+  },
+  "quota_top1_transaccions_sortints": 0.1935414841701016
+}

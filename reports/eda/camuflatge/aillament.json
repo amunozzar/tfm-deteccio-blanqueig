@@ -1,0 +1,11 @@
+{
+  "n_nodes": 512713,
+  "n_arestes": 3046861,
+  "quota_nodes_component_gegant": 0.6648904942921283,
+  "n_components_illicits": 1071,
+  "mida_component_illicit_p50": 2.0,
+  "mida_component_illicit_p95": 8.0,
+  "mida_component_illicit_maxima": 135,
+  "quota_nodes_illicits_component_gegant": 0.9924290220820189,
+  "n_intents_entrenament": 199
+}
