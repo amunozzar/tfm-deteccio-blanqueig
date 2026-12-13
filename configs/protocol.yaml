@@ -1,6 +1,6 @@
 versio: 1
 etiqueta: protocol-v1
-congelat: false
+congelat: true
 particio_cronologica:
   fraccio_entrenament: 0.6
   fraccio_validacio: 0.2
@@ -29,3 +29,137 @@ pressupost:
   - 1000
   - 2000
   vista_avaluacio: prova_nucli
+  regla: 'capacitat fixa per unitat de temps: k = ceil(alertes al dia · dies de la finestra); no depèn
+    del nombre de files (D6)'
+  alertes_per_finestra:
+    F1:
+      validacio: 400
+      prova: 400
+    F2:
+      validacio: 400
+      prova: 400
+    F3:
+      validacio: 400
+      prova: 400
+plecs:
+  esquema: origen_mobil_expansiu
+  origen: 2022-09-01 00:00
+  inici_entrenament: 2022-09-02 00:00
+  k: 3
+  hores_validacio: 40
+  hores_prova: 40
+  purga: cap
+  evidencia_purga: 'Bloc 3a: S1p contra S1sub; la pèrdua de S1p es deu al nombre de positius, no als intents
+    tallats.'
+  minim_positius:
+    entrenament: 500
+    validacio: 300
+    prova: 300
+  talls:
+  - nom: F1
+    final_entrenament: 2022-09-04 08:00
+    final_validacio: 2022-09-06 00:00
+    final_prova: 2022-09-07 16:00
+  - nom: F2
+    final_entrenament: 2022-09-06 00:00
+    final_validacio: 2022-09-07 16:00
+    final_prova: 2022-09-09 08:00
+  - nom: F3
+    final_entrenament: 2022-09-07 16:00
+    final_validacio: 2022-09-09 08:00
+    final_prova: 2022-09-11 00:00
+llindars:
+  ajust: validacio
+  aplicacio: prova
+  reentrena_despres: false
+  regla: puntuació >= llindar
+  raons_cost:
+  - 10
+  - 50
+  - 100
+  - 500
+  unitat_cost: Cost d'un fals positiu 1 i d'un fals negatiu igual a la raó. El llindar minimitza raó ·
+    FN + FP a la validació; si el mínim és no alertar, el llindar és infinit.
+  punt_pressupost:
+    alertes_dia: 240
+    regla: k = ceil(240 · dies de la finestra); capacitat fixa, independent del nombre de files; sense
+      llindar
+  llindar_pressupost: Llindar de validació que dona 240 alertes al dia a la validació, aplicat sense canvis
+    a la prova (diagnòstic de deriva)
+metriques:
+  principal: ap_std
+  ap: Precisió mitjana amb empats (scikit-learn), estandarditzada a pi_ref (Siblini et al., 2020)
+  lift:
+  - ap / prevalença
+  - precisió a k / prevalença
+  punt_operatiu:
+    alertes_dia: 240
+    informa:
+    - precisio
+    - recall
+    - recall_normalitzat
+  pressupostos_sensibilitat:
+  - 500
+  - 1000
+  - 2000
+  cost_esperat:
+    raons:
+    - 10
+    - 50
+    - 100
+    - 500
+    informa:
+    - cost_relatiu
+    - alertes_dia
+    - precisio
+    - recall
+  recall_per_tipologia:
+    pressupostos:
+    - 240
+    - 1000
+    amb_i_sense_intent: true
+    nota: La tipologia només serveix per avaluar, mai com a variable.
+  tram_final: AP de l'últim plec amb el tram final i sense
+  agregacio: Macro entre plecs; micro (ponderada pels positius) per al recall per tipus i tipologia
+  addicionals:
+  - ap_std_a_pi_ref
+  - ap_nomes_ach
+bootstrap:
+  unitat_positius: id_intent (cada positiu sense intent és un clúster)
+  unitat_negatius: bloc d'una hora
+  hores_bloc_negatius: 1
+  repliques: 1000
+  nivell: 0.95
+  metode: percentil
+  llavor: 2024
+  aparellat: true
+  estratificat: true
+  per_que_no_dies: '5 dies de prova en total: 5 blocs de dia no permeten remostrejar'
+  condicional: 'Models entrenats i llindars fixats: l''interval recull el soroll de la mostra de prova,
+    no el de l''entrenament'
+  regla_placebo: Una diferència entre models és real si l'interval aparellat no conté 0 i supera la diferència
+    màxima entre llavors del model de referència (Bouthillier et al., 2021)
+eficiencia:
+  computacional:
+  - segons_entrenament
+  - segons_puntuacio
+  - files_per_segon
+  - bytes_model
+  - kg_co2
+  operativa:
+  - recall_normalitzat240
+  latencia_flux: Es mesura a la plataforma (Bloc 10), no aquí
+model_referencia:
+  nom: xgb_mini
+  llavor_referencia: 0
+  parametres: tfm_aml.avaluacio.ablacio.PARAMETRES
+  arbres: parada anticipada a la validació de cada plec (aucpr, 50 rondes, màxim 800)
+  minims:
+  - ach
+  - random
+  llavors: 3
+referencia:
+  pi_ref: 0.0010920163347984445
+  pi_ref_ach: 0.007442768206561468
+  nota: Prevalença de la unió de les tres proves; només serveix per estandarditzar l'AP (D5)
+congelat_el: '2026-12-14'

@@ -126,6 +126,26 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "tot",
             "Executa decisions, variables-minimes, ablacio i informe-ablacio",
         ),
+        "esborrany-protocol": (
+            "tfm_aml.avaluacio.protocol",
+            "esborrany_protocol",
+            "Afegeix al protocol els plecs, els llindars, les mètriques i el bootstrap",
+        ),
+        "descriu-plecs": (
+            "tfm_aml.avaluacio.congelacio",
+            "descriu_plecs",
+            "Taula descriptiva dels plecs, sense cap model",
+        ),
+        "congela-protocol": (
+            "tfm_aml.avaluacio.congelacio",
+            "congela_protocol",
+            "Calcula les referències, congela el protocol i en desa la signatura",
+        ),
+        "verifica-protocol": (
+            "tfm_aml.avaluacio.protocol",
+            "verifica_protocol",
+            "Comprova que el protocol congelat no ha canviat",
+        ),
         "paritat": (
             "tfm_aml.avaluacio.paritat",
             "paritat",

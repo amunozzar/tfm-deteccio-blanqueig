@@ -7,6 +7,7 @@ des de l'inici de les dades, les marques de partició i, si cal, la matriu de va
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Optional
 
 import numpy as np
@@ -43,6 +44,7 @@ class Context:
     alertes_per_fila: float
     tipologia: np.ndarray
     noms_tipologies: list[str]
+    inici: Optional[datetime] = None
 
 
 def taula_base(amb_variables: bool, variables: list[str]) -> pl.DataFrame:
@@ -128,4 +130,5 @@ def construeix_context(
         alertes_per_fila=float(ALERTES_DIA / (files_referencia / dies_referencia)),
         tipologia=tipologia,
         noms_tipologies=noms,
+        inici=inici,
     )

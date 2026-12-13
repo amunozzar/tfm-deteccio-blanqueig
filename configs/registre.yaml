@@ -47,6 +47,129 @@ entrades:
     P3: Si algun model no compleix R2, el compleix amb els hiperparàmetres antics (R3). Probabilitat 0.85.
   data_registre: '2026-12-13'
   empremta: 9d8921d52e0ec680f8342d88b4e6bba252e24b46e7891490e0e54e244a2472c0
+- id: D1
+  titol: Bootstrap per clústers en lloc de blocs de dia
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: false
+  canvi: Bootstrap per blocs de dia (checklist original) substituït per bootstrap per clústers (intent
+    per als positius, bloc d'una hora per als negatius).
+  motiu: El període de prova total són 5 dies; amb blocs de dia hi hauria 5 unitats i cap plec en tindria
+    prou. Els positius es correlacionen per intent, no per dia.
+  impacte: Intervals més estrets que amb blocs de dia i amb la dependència que el Bloc 3 va documentar;
+    la longitud del bloc de negatius es contrasta com a sensibilitat.
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: 59ed7c6684730e39f850084431648cea96287c4603a0e98ffae42aa858ae7c78
+- id: D2
+  titol: Tres plecs d'origen mòbil en lloc d'un sol tall
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: true
+  canvi: El tall únic cronològic dels Blocs 0 a 4 es substitueix per tres plecs d'origen mòbil de 40 h
+    (validació) i 40 h (prova).
+  motiu: El Bloc 4 va mostrar que el rendiment depèn del nombre de positius d'entrenament (S1sub) i que
+    un sol tall té una prova de 2.3 dies.
+  impacte: El tall únic queda com a diagnòstic (clau split); els resultats del Bloc 4 no es reutilitzen
+    com a resultats finals.
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: a20f87c3e5096e2a1d4294b73ee68c46a496744e4f05d17c7a559bc0d1d4b3b7
+- id: D3
+  titol: Solapament dels plecs F2 i F3 amb la prova antiga
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: true
+  canvi: Els plecs F2 i F3 se solapen en part amb el test_core antic, que el Bloc 4 va avaluar amb F-mini.
+  motiu: La finestra de prova ha d'acabar al tall del tram final i tenir una durada comparable entre plecs.
+  impacte: La prova no és verge per a F-mini; cap decisió del protocol s'ha pres en funció d'una mètrica
+    de prova, però el solapament es reconeix a la memòria.
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: 9d81098a0eeacd26811882eefcc3374376d1f8f8849d179163a037414f5617b7
+- id: D4
+  titol: Nombre d'arbres calibrat a cada plec
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: false
+  canvi: El nombre d'arbres es calibra per parada anticipada a la validació de cada plec, no una sola
+    vegada amb S1.
+  motiu: En un entrenament expansiu el nombre òptim d'arbres depèn de la mida de l'entrenament.
+  impacte: Cap en la comparació entre models si tots usen la mateixa regla.
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: b02fe313fcfa330c2c985f7079c4af327837303b520e1e3b5d8633d1d558cae3
+- id: D5
+  titol: Prevalença de referència de l'AP estandarditzada
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: true
+  canvi: La prevalença de referència per estandarditzar l'AP passa de la del test_core antic a la de la
+    unió dels tres plecs de prova (valor congelat a protocol.yaml).
+  motiu: Les finestres de prova han canviat (D2); la referència ha de correspondre al conjunt on s'avalua.
+  impacte: Les AP estandarditzades dels Blocs 4 i 5 no són comparables en valor absolut; la comparació
+    entre models dins del Bloc 5 no es veu afectada.
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: 2aef00c36428a3130b808bb0b84a835dddb9ba5055d4041f0d5c9ae8bd28cb9f
+- id: D6
+  titol: Pressupost d'alertes com a capacitat fixa per dia
+  data_original: '2026-11-24'
+  commit_original: 6516b29
+  despres_de_congelar: false
+  resultats_prova_coneguts: false
+  canvi: El pressupost operatiu de 240 alertes/dia deixa de ser proporcional al nombre de files de la
+    finestra (k = ceil(alertes_per_fila * files), amb la taxa fixada al Bloc 4) i passa a ser una capacitat
+    fixa per unitat de temps (k = ceil(240 * dies de la finestra)). Els pressupostos de sensibilitat (500,
+    1000 i 2000) segueixen la mateixa regla.
+  motiu: Les tres finestres de prova duren el mateix (40 h) però tenen 809174, 866417 i 634814 files.
+    Amb la regla per fila el pressupost seria d'unes 441, 472 i 346 alertes (aproximadament 265, 283 i
+    208 per dia) en lloc de 400 (240 per dia), i el sostre de recall k/P canviaria entre plecs per un
+    motiu que no depèn del model. La capacitat d'una plantilla d'analistes depèn del temps treballat,
+    no del volum de transaccions.
+  impacte: 'El punt operatiu de 240/dia i el seu sostre de recall són comparables entre plecs. El llindar
+    de validació k240 es fixa per donar 240 alertes/dia a la validació i el volum que genera al test (thrk_alerts_day)
+    és la mesura de deriva. Els valors a 240/dia del Bloc 4 (regla per fila) no es poden comparar en valor
+    absolut amb els del Bloc 5. Decisió presa abans de congelar i sense cap mètrica de model a la prova:
+    només es van veure recomptes de files i de positius de la taula descriptiva.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 4 antic (ablació de
+    particions) i el Bloc 5 antic (protocol) són els blocs 3a i 3b d''aquest repositori.'
+  data_registre: '2026-12-14'
+  empremta: a5865f31dbbc714adc6bdd712ac2df81842023b58b6d0190f6a85afb66d2a2dc
 - id: D16
   titol: Excepcions de paritat de l'anàlisi exploratòria (Bloc 2)
   data_original: null

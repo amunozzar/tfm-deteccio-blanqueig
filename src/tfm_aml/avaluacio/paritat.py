@@ -9,6 +9,11 @@ Bloc 3a:
    s'entrenen a la GPU. El nombre d'arbres calibrat es mostra com a informació.
 5. Tasca a part, «bloc3 diagnostic-cpu»: torna a entrenar S1 amb la llavor 0 a la CPU, amb els
    arbres antics, i compara les puntuacions una a una amb les antigues (diagnòstic de R3).
+
+Bloc 3b (R1, sense cap model):
+6. Taula descriptiva dels plecs: files, positius, prevalences, alertes i tipologies de la prova.
+7. Protocol congelat: talls dels plecs, prevalences de referència, alertes per finestra i
+   paràmetres dels llindars i del bootstrap.
 """
 
 import json
@@ -192,6 +197,77 @@ def compara_soroll(antic: Path, etiqueta: str) -> list[tuple[str, Estat]]:
     return resultats
 
 
+def columna_plecs(antiga: str) -> str:
+    """Nom nou d'una columna de fold_table.csv (train_rows passa a entrenament_files...)."""
+    parts = {"train": "entrenament", "val": "validacio", "test": "prova"}
+    columnes = {
+        "fold": "plec",
+        "test_pos_typed": "prova_positius_amb_intent",
+        "test_pos_ach": "prova_positius_ach",
+    }
+    if antiga in columnes:
+        return columnes[antiga]
+    if antiga.startswith("test_typ_"):
+        return "prova_tipologia_" + antiga[len("test_typ_") :]
+    part, resta = antiga.split("_", 1)
+    sufixos = {"rows": "files", "pos": "positius", "prev": "prevalenca", "k240": "k240"}
+    return f"{parts[part]}_{sufixos[resta]}"
+
+
+def compara_taula_plecs(antic: Path) -> Estat:
+    from tfm_aml.avaluacio.protocol import RUTA_INFORMES_PROTOCOL
+
+    fitxer = RUTA_INFORMES_PROTOCOL / "taula_plecs.csv"
+    if not fitxer.exists():
+        return "ERROR", "falta la taula de plecs: executa «bloc3 descriu-plecs»"
+    vella = pl.read_csv(antic / "reports" / "protocol" / "fold_table.csv")
+    nova = pl.read_csv(fitxer)
+    return estat(compara_taules(nova, vella, {c: columna_plecs(c) for c in vella.columns}))
+
+
+def compara_protocol_congelat(antic: Path) -> Estat:
+    vell = yaml.safe_load((antic / "configs" / "protocol.yaml").read_text(encoding="utf-8"))
+    nou = carrega_protocol()
+    if not nou.get("congelat"):
+        return "ERROR", "el protocol encara no està congelat: executa «bloc3 congela-protocol»"
+    talls = ("final_entrenament", "final_validacio", "final_prova")
+    antics = ("train_end", "val_end", "test_end")
+    comparable_vell = {
+        "origen": vell["folds"]["origin"],
+        "inici_entrenament": vell["folds"]["train_start"],
+        "hores": [vell["folds"]["val_hours"], vell["folds"]["test_hours"]],
+        "minim_positius": [vell["folds"]["min_positives"][k] for k in ("train", "val", "test")],
+        "talls": [[c["name"], *[c[k] for k in antics]] for c in vell["folds"]["cuts"]],
+        "pi_ref": vell["reference"]["pi_ref"],
+        "pi_ref_ach": vell["reference"]["pi_ref_ach"],
+        "alertes": {
+            k: [v["val"], v["test"]] for k, v in vell["budget"]["alerts_per_window"].items()
+        },
+        "raons_cost": vell["threshold"]["cost_ratios"],
+        "bootstrap": [
+            vell["bootstrap"][k] for k in ("n_boot", "ci_level", "seed", "neg_block_hours")
+        ],
+    }
+    plecs, alertes = nou["plecs"], nou["pressupost"]["alertes_per_finestra"]
+    comparable_nou = {
+        "origen": plecs["origen"],
+        "inici_entrenament": plecs["inici_entrenament"],
+        "hores": [plecs["hores_validacio"], plecs["hores_prova"]],
+        "minim_positius": [
+            plecs["minim_positius"][k] for k in ("entrenament", "validacio", "prova")
+        ],
+        "talls": [[c["nom"], *[c[k] for k in talls]] for c in plecs["talls"]],
+        "pi_ref": nou["referencia"]["pi_ref"],
+        "pi_ref_ach": nou["referencia"]["pi_ref_ach"],
+        "alertes": {k: [v["validacio"], v["prova"]] for k, v in alertes.items()},
+        "raons_cost": nou["llindars"]["raons_cost"],
+        "bootstrap": [
+            nou["bootstrap"][k] for k in ("repliques", "nivell", "llavor", "hores_bloc_negatius")
+        ],
+    }
+    return estat(compara_diccionaris(comparable_nou, comparable_vell, {}))
+
+
 def paritat(arguments: list[str]) -> int:
     """Tasca «bloc3 paritat»: compara el Bloc 3 amb el projecte antic."""
     antic = ruta_antic()
@@ -203,6 +279,8 @@ def paritat(arguments: list[str]) -> int:
         comprovacions.append((f"{etiqueta}: particions", compara_particions(antic, etiqueta)))
         comprovacions.append((f"{etiqueta}: arbres calibrats", compara_arbres(antic, etiqueta)))
         comprovacions.extend(compara_soroll(antic, etiqueta))
+    comprovacions.append(("Taula de plecs", compara_taula_plecs(antic)))
+    comprovacions.append(("Protocol congelat", compara_protocol_congelat(antic)))
     recompte = {"OK": 0, "AVÍS": 0, "ERROR": 0}
     for nom, (resultat, detall) in comprovacions:
         recompte[resultat] += 1

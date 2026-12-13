@@ -17,7 +17,7 @@ def test_decisions_del_protocol():
     protocol = carrega_protocol()
     assert protocol["tram_final"]["tall"] == "2022-09-11 00:00"
     assert protocol["arrencada"]["hores"] == 24
-    assert protocol["congelat"] is False
+    assert protocol["variables"]["excloses"] == ["dia_setmana"]
 
 
 def test_hi_son_tots_els_esquemes_i_llavors():
@@ -29,3 +29,12 @@ def test_hi_son_tots_els_esquemes_i_llavors():
 def test_particio_s1_coneguda():
     resultat = json.loads((RUTA_ABLACIO / "arrencada24" / "S1_s0.json").read_text(encoding="utf-8"))
     assert resultat["n_entrenament"] == 1931940 and resultat["positius_entrenament"] == 1975
+
+
+@pytest.mark.skipif(not carrega_protocol().get("congelat"), reason="El protocol no està congelat")
+def test_protocol_congelat_i_referencia_coneguda():
+    from tfm_aml.avaluacio.protocol import verifica
+
+    correcte, _ = verifica()
+    assert correcte
+    assert abs(carrega_protocol()["referencia"]["pi_ref"] - 0.0010920163347984445) < 1e-12

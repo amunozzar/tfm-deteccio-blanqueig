@@ -1,0 +1,4 @@
+plec,entrenament_files,entrenament_positius,entrenament_prevalenca,validacio_files,validacio_positius,validacio_prevalenca,prova_files,prova_positius,prova_prevalenca,validacio_k240,prova_k240,prova_positius_amb_intent,prova_positius_ach,prova_tipologia_BIPARTITE,prova_tipologia_CYCLE,prova_tipologia_FAN-IN,prova_tipologia_FAN-OUT,prova_tipologia_GATHER-SCATTER,prova_tipologia_RANDOM,prova_tipologia_SCATTER-GATHER,prova_tipologia_STACK,prova_tipologia_sense_tipologia
+F1,1040667,912,0.0008763610261495752,611244,765,0.0012515460274456682,809174,883,0.0010912362483223633,400,400,557,764,38,47,60,45,88,42,119,118,326
+F2,1651911,1677,0.001015187864237238,809174,883,0.0010912362483223633,866417,817,0.0009429639538467043,400,400,484,690,37,58,45,45,78,23,93,105,333
+F3,2461085,2560,0.0010401916228005128,866417,817,0.0009429639538467043,634814,823,0.0012964427375577727,400,400,522,735,37,44,54,58,116,38,101,74,301
