@@ -1,0 +1,15 @@
+{
+  "n_arbres": 296,
+  "maxim_arbres": 800,
+  "parametres": {
+    "objective": "binary:logistic",
+    "tree_method": "hist",
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 1.0,
+    "reg_lambda": 1.0
+  },
+  "dispositiu": "cuda:0"
+}

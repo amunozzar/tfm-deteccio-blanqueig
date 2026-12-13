@@ -100,6 +100,43 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Compara les xifres de l'EDA amb les del projecte antic",
         ),
     },
+    "bloc3": {
+        "decisions": (
+            "tfm_aml.avaluacio.protocol",
+            "decisions",
+            "Escriu a l'esborrany del protocol les decisions de l'EDA",
+        ),
+        "variables-minimes": (
+            "tfm_aml.variables.minimes",
+            "variables_minimes",
+            "Construeix les 16 variables mínimes (F-mini)",
+        ),
+        "ablacio": (
+            "tfm_aml.avaluacio.ablacio",
+            "ablacio",
+            "Entrena l'ablació de particions i les quatre sensibilitats (GPU)",
+        ),
+        "informe-ablacio": (
+            "tfm_aml.avaluacio.informe_ablacio",
+            "informe_ablacio",
+            "Resum, bootstrap per clústers i figura de l'ablació",
+        ),
+        "tot": (
+            "tfm_aml.avaluacio.tasques",
+            "tot",
+            "Executa decisions, variables-minimes, ablacio i informe-ablacio",
+        ),
+        "paritat": (
+            "tfm_aml.avaluacio.paritat",
+            "paritat",
+            "Compara el Bloc 3 amb el projecte antic (R1 i R2)",
+        ),
+        "diagnostic-cpu": (
+            "tfm_aml.avaluacio.paritat",
+            "diagnostic_cpu",
+            "Torna a entrenar S1 a la CPU i en compara les puntuacions amb les antigues",
+        ),
+    },
 }
 
 

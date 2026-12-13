@@ -1,0 +1,31 @@
+versio: 1
+etiqueta: protocol-v1
+congelat: false
+particio_cronologica:
+  fraccio_entrenament: 0.6
+  fraccio_validacio: 0.2
+  final_entrenament: 2022-09-06 13:36
+  final_validacio: 2022-09-08 16:12
+tram_final:
+  politica: informar_de_tots_dos
+  tall: 2022-09-11 00:00
+  minim_transaccions_hora_nucli: 200
+  regla: A si el tram final té menys de l'1 % dels positius de prova; si no, C (A i vista neta)
+arrencada:
+  hores: 24
+  regla: Les primeres hores alimenten l'estat de les variables, però no entren a l'entrenament ni a l'avaluació.
+  evidencia: Reinvestment (481056 files, 0 positius) només existeix el primer dia; arrencada en fred de
+    les finestres.
+variables:
+  excloses:
+  - dia_setmana
+  nota: 'PSI del dia de la setmana 12.8 entre l''entrenament i la validació: la composició de dies de
+    cada partició és estructural.'
+pressupost:
+  alertes_dia: 240
+  graella:
+  - 240
+  - 500
+  - 1000
+  - 2000
+  vista_avaluacio: prova_nucli

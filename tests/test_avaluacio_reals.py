@@ -1,0 +1,31 @@
+"""Comprovacions sobre les sortides reals del Bloc 3a (s'ometen si encara no s'han generat)."""
+
+import json
+
+import pytest
+
+from tfm_aml.avaluacio.ablacio import ETIQUETES, RUTA_ABLACIO
+from tfm_aml.avaluacio.protocol import carrega_protocol
+
+pytestmark = pytest.mark.skipif(
+    not (RUTA_ABLACIO / "sense_hora" / "resum.csv").exists(),
+    reason="Executa primer «python -m tfm_aml bloc3 tot»",
+)
+
+
+def test_decisions_del_protocol():
+    protocol = carrega_protocol()
+    assert protocol["tram_final"]["tall"] == "2022-09-11 00:00"
+    assert protocol["arrencada"]["hores"] == 24
+    assert protocol["congelat"] is False
+
+
+def test_hi_son_tots_els_esquemes_i_llavors():
+    for etiqueta, config in ETIQUETES.items():
+        fitxers = list((RUTA_ABLACIO / etiqueta).glob("S*_s*.json"))
+        assert len(fitxers) == len(config["esquemes"]) * config["llavors"]
+
+
+def test_particio_s1_coneguda():
+    resultat = json.loads((RUTA_ABLACIO / "arrencada24" / "S1_s0.json").read_text(encoding="utf-8"))
+    assert resultat["n_entrenament"] == 1931940 and resultat["positius_entrenament"] == 1975
