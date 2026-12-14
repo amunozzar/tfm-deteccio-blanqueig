@@ -1,0 +1,255 @@
+versio: 1
+estat: fuites_comprovades
+causalitat:
+  interval: '[t - W, t)'
+  tancat: esquerra
+  mateix_minut: exclos
+grup1:
+- g1_log_import
+- g1_format
+- g1_moneda_pagada
+- g1_moneda_diferent
+- g1_mateix_banc
+- g1_autobucle
+- g1_hora_sin
+- g1_hora_cos
+- g1_import_rodo
+- g1_log_diferencia_import
+grup2:
+  finestres_candidates:
+  - 1h
+  - 6h
+  - 24h
+  - 72h
+  - 7d
+  finestres_admissibles:
+  - 1h
+  - 6h
+  - 24h
+  finestres:
+  - 1h
+  - 6h
+  - 24h
+  estadistics:
+  - sortides
+  - entrades
+  - import_sortides
+  - import_entrades
+  - contraparts_noves
+  sense_finestra:
+  - recencia
+  hores_historia: 24
+seleccio:
+  decisio: D7
+  tau: 0.8
+  alternativa: false
+  subconjunt_comu_des_de: 2022-09-02 00:00
+  dades_fins_a: 2022-09-06 00:00
+  dades:
+    files_seleccio: 2766832
+    files_comunes: 1651911
+    files_entrenament: 1040667
+    files_validacio: 611244
+    positius_entrenament: 912
+    positius_validacio: 765
+  rellevancia:
+    1h: 0.06763
+    6h: 0.04252
+    24h: 0.01122
+  sensibilitat:
+    '0.7':
+    - 1h
+    - 6h
+    - 24h
+    '0.9':
+    - 1h
+    - 6h
+    - 24h
+  cobertura_entrenament_finestra_mes_llarga:
+    F1: 1.0
+    F2: 1.0
+    F3: 1.0
+grup3:
+  decisio: D8
+  finestra: 24h
+  tope: 50
+  finestra_historial_parella: il·limitada
+  hores_historia: 24
+  variables:
+  - g3_parella_n
+  - g3_parella_recencia
+  - g3_inversa_n
+  - g3_inversa_recencia
+  - g3_cicles2_24h
+  - g3_cicles3_24h
+  - g3_abanic_sortida2_24h
+  - g3_abanic_entrada2_24h
+families:
+  g1_import:
+  - g1_log_import
+  - g1_import_rodo
+  - g1_log_diferencia_import
+  g1_canal_moneda:
+  - g1_format
+  - g1_moneda_pagada
+  - g1_moneda_diferent
+  g1_relacio_comptes:
+  - g1_mateix_banc
+  - g1_autobucle
+  g1_hora:
+  - g1_hora_sin
+  - g1_hora_cos
+  g2_origen_volum:
+  - g2_origen_sortides_1h
+  - g2_origen_entrades_1h
+  - g2_origen_sortides_6h
+  - g2_origen_entrades_6h
+  - g2_origen_sortides_24h
+  - g2_origen_entrades_24h
+  g2_origen_import:
+  - g2_origen_import_sortides_1h
+  - g2_origen_import_entrades_1h
+  - g2_origen_import_sortides_6h
+  - g2_origen_import_entrades_6h
+  - g2_origen_import_sortides_24h
+  - g2_origen_import_entrades_24h
+  g2_origen_novetat:
+  - g2_origen_contraparts_noves_1h
+  - g2_origen_contraparts_noves_6h
+  - g2_origen_contraparts_noves_24h
+  g2_origen_recencia:
+  - g2_origen_recencia
+  g2_desti_volum:
+  - g2_desti_sortides_1h
+  - g2_desti_entrades_1h
+  - g2_desti_sortides_6h
+  - g2_desti_entrades_6h
+  - g2_desti_sortides_24h
+  - g2_desti_entrades_24h
+  g2_desti_import:
+  - g2_desti_import_sortides_1h
+  - g2_desti_import_entrades_1h
+  - g2_desti_import_sortides_6h
+  - g2_desti_import_entrades_6h
+  - g2_desti_import_sortides_24h
+  - g2_desti_import_entrades_24h
+  g2_desti_novetat:
+  - g2_desti_contraparts_noves_1h
+  - g2_desti_contraparts_noves_6h
+  - g2_desti_contraparts_noves_24h
+  g2_desti_recencia:
+  - g2_desti_recencia
+  g3_parella:
+  - g3_parella_n
+  - g3_parella_recencia
+  g3_reciprocitat:
+  - g3_inversa_n
+  - g3_inversa_recencia
+  g3_cicles:
+  - g3_cicles2_24h
+  - g3_cicles3_24h
+  g3_abanics:
+  - g3_abanic_sortida2_24h
+  - g3_abanic_entrada2_24h
+matriu:
+  fitxer: data/processed/variables_f.parquet
+  files: 5078345
+  variables: 50
+  tipus: float32
+  nan_permes:
+  - g2_origen_recencia
+  - g2_desti_recencia
+  - g3_parella_recencia
+  - g3_inversa_recencia
+  columnes:
+  - g1_log_import
+  - g1_format
+  - g1_moneda_pagada
+  - g1_moneda_diferent
+  - g1_mateix_banc
+  - g1_autobucle
+  - g1_hora_sin
+  - g1_hora_cos
+  - g1_import_rodo
+  - g1_log_diferencia_import
+  - g2_origen_sortides_1h
+  - g2_origen_entrades_1h
+  - g2_origen_import_sortides_1h
+  - g2_origen_import_entrades_1h
+  - g2_origen_contraparts_noves_1h
+  - g2_origen_sortides_6h
+  - g2_origen_entrades_6h
+  - g2_origen_import_sortides_6h
+  - g2_origen_import_entrades_6h
+  - g2_origen_contraparts_noves_6h
+  - g2_origen_sortides_24h
+  - g2_origen_entrades_24h
+  - g2_origen_import_sortides_24h
+  - g2_origen_import_entrades_24h
+  - g2_origen_contraparts_noves_24h
+  - g2_origen_recencia
+  - g2_desti_sortides_1h
+  - g2_desti_entrades_1h
+  - g2_desti_import_sortides_1h
+  - g2_desti_import_entrades_1h
+  - g2_desti_contraparts_noves_1h
+  - g2_desti_sortides_6h
+  - g2_desti_entrades_6h
+  - g2_desti_import_sortides_6h
+  - g2_desti_import_entrades_6h
+  - g2_desti_contraparts_noves_6h
+  - g2_desti_sortides_24h
+  - g2_desti_entrades_24h
+  - g2_desti_import_sortides_24h
+  - g2_desti_import_entrades_24h
+  - g2_desti_contraparts_noves_24h
+  - g2_desti_recencia
+  - g3_parella_n
+  - g3_parella_recencia
+  - g3_inversa_n
+  - g3_inversa_recencia
+  - g3_cicles2_24h
+  - g3_cicles3_24h
+  - g3_abanic_sortida2_24h
+  - g3_abanic_entrada2_24h
+fuites:
+  data: 2026-12-14 08:56
+  truncament_grups:
+    Grup 1: correcte
+    Grup 2: correcte
+    Grup 3: correcte
+  falles: 0
+  revisions:
+  - 'univariant: g1_format'
+  - 'univariant: g3_parella_n'
+  - 'univariant: g3_parella_recencia'
+  - 'univariant: g3_cicles2_24h'
+  - 'psi: 16 variables amb PSI >= 0.25 (g2_origen_contraparts_noves_24h, g2_desti_contraparts_noves_24h,
+    g3_parella_n, g2_origen_contraparts_noves_6h, g2_origen_contraparts_noves_1h, g2_origen_entrades_24h
+    i 10 més)'
+  psi_revisar:
+  - g2_origen_contraparts_noves_24h
+  - g2_desti_contraparts_noves_24h
+  - g3_parella_n
+  - g2_origen_contraparts_noves_6h
+  - g2_origen_contraparts_noves_1h
+  - g2_origen_entrades_24h
+  - g3_abanic_entrada2_24h
+  - g2_desti_contraparts_noves_6h
+  - g3_parella_recencia
+  - g2_origen_import_entrades_24h
+  - g2_desti_entrades_24h
+  - g2_desti_import_sortides_24h
+  - g2_desti_contraparts_noves_1h
+  - g2_desti_import_entrades_24h
+  - g2_desti_sortides_24h
+  - g2_origen_recencia
+  llindars:
+    auc_revisar: 0.8
+    auc_falla: 0.95
+    lift_revisar: 10.0
+    lift_falla: 50.0
+    lift_nul_maxim: 2.0
+    quocient_sostre: 3.0
+    psi_vigilar: 0.1
+    psi_revisar: 0.25

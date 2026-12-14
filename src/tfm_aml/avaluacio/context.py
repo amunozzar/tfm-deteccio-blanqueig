@@ -59,7 +59,7 @@ def taula_base(amb_variables: bool, variables: list[str]) -> pl.DataFrame:
 
 
 def codis_tipologia(taula: pl.DataFrame) -> tuple[np.ndarray, list[str]]:
-    """Codi de tipologia de cada fila (−1 a les lícites) i noms ordenats dels positius."""
+    """Codi de tipologia de cada fila (-1 a les lícites) i noms ordenats dels positius."""
     noms = sorted(taula.filter(pl.col("is_laundering") == 1)["tipologia"].unique().to_list())
     codis = taula.select(
         pl.col("tipologia").replace_strict(

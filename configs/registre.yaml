@@ -204,3 +204,62 @@ entrades:
       0.95.
   data_registre: '2026-12-13'
   empremta: 5629bc0586afc556a330c44e7057591028742018a4a4dbf33234efb22ebc68b0
+- id: D7
+  titol: Experiment de finestres del grup 2 sense files censurades ni dades de prova
+  data_original: '2026-11-24'
+  commit_original: 1e8d7d2
+  despres_de_congelar: true
+  resultats_prova_coneguts: false
+  canvi: L'experiment de finestres del Grup 2 (W en 1 h, 6 h, 24 h, 72 h i 7 d) s'executa només amb files
+    anteriors al final de la validació del plec F1 (2022-09-06 00:00). Cada finestra es jutja només sobre
+    les files on està completament observada (ts >= origen + W) i és admissible si en aquest subconjunt
+    hi ha els positius mínims del protocol (train i val). Les finestres admissibles es comparen sobre
+    el subconjunt comú. La finestra de 7 d queda exclosa perquè no té cap fila amb història completa abans
+    de la validació de F1. La selecció fixa el signe a train i mesura AUC i AP a validació; tria 2 o 3
+    finestres amb valor absolut de la rho de Spearman <= 0.8 (sensibilitat 0.7 i 0.9).
+  motiu: Una finestra que no s'ha pogut observar sencera mesura el temps des de l'origen de les dades
+    i no el comportament del compte (les files properes a l'origen tenen menys història que W). Triar
+    finestres amb files censurades o amb dades de prova introduiria un biaix que el model aprendria com
+    a senyal. La regla es fixa abans d'executar l'experiment.
+  impacte: 'Cap sobre el protocol v1: no canvia plecs, mètriques, llindars ni pressupost, i no s''ha mirat
+    cap resultat de prova ni de cap model. Només decideix quines finestres de Grup 2 faran servir els
+    models nous (configs/features.yaml); la comparació amb xgb_mini (F-mini) segueix sent vàlida. Es marca
+    after_freeze: true per transparència, no perquè afecti el que es mesura.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 6 antic (variables)
+    és el Bloc 4a d''aquest repositori, i el fitxer configs/features.yaml antic hi és configs/variables.yaml.'
+  data_registre: '2026-12-14'
+  empremta: d077e95886decbfcd31f28999e946a088c01fff277c5d811b4ef242164514fe3
+- id: D8
+  titol: Finestra de 24 hores per a l'estructura local del graf (grup 3)
+  data_original: '2026-11-24'
+  commit_original: 5c05aee
+  despres_de_congelar: true
+  resultats_prova_coneguts: false
+  canvi: 'Les variables locals del graf (Grup 3: cicles temporals i fan-in i fan-out a dos salts) es calculen
+    en una finestra de 24 h i no de 72 h com deia el checklist. L''historial de parella (nombre i recència
+    de les transaccions anteriors de la mateixa parella i de la parella inversa) no té finestra i usa
+    tota la història observada des de l''origen. Cada compte només aporta les seves darreres 50 arestes
+    de la finestra, amb desempat per tx_id.'
+  motiu: 'Pel mateix motiu que D7: amb el burn-in congelat de 24 h, una finestra de 72 h només està completament
+    observada en el 14 %, 50 % i 65 % del temps d''entrenament de F1, F2 i F3, de manera que el model
+    aprendria el temps des de l''origen com a senyal. El tope de 50 arestes acota el cost per transacció
+    i fa que el càlcul per lots i el de streaming siguin idèntics. L''historial sense finestra és una
+    limitació coneguda (les primeres files tenen menys història), compartida amb new_cp i gap_prev del
+    Grup 2 i atenuada pel burn-in.'
+  impacte: 'Cap sobre el protocol v1: no canvia plecs, mètriques, llindars ni pressupost, i no s''ha mirat
+    cap resultat de prova ni de cap model. La finestra de 72 h segueix disponible com a paràmetre (cycle_hours)
+    i es podria contrastar com a sensibilitat registrada a part.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia regles ni prediccions. La numeració dels blocs és l''antiga: el Bloc 6 antic (variables)
+    és el Bloc 4a d''aquest repositori, i el fitxer configs/features.yaml antic hi és configs/variables.yaml.
+    Noms nous: tx_id és id_transaccio, cycle_hours és HORES_GRAF, new_cp és contraparts_noves i gap_prev
+    és recencia.'
+  data_registre: '2026-12-14'
+  empremta: 69f7398d9f24453b19927556a3d37c8483ce0c057a4c34c4ebaeeffe26054e79

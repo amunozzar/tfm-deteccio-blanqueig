@@ -1,0 +1,51 @@
+variable,grup,familia,finestra,descripcio
+g1_log_import,Grup 1,g1_import,"","magnitud de la transacció: import, import rodó i diferència entre l'import pagat i el rebut"
+g1_format,Grup 1,g1_canal_moneda,"",format de pagament i monedes (inclou si hi ha canvi de moneda)
+g1_moneda_pagada,Grup 1,g1_canal_moneda,"",format de pagament i monedes (inclou si hi ha canvi de moneda)
+g1_moneda_diferent,Grup 1,g1_canal_moneda,"",format de pagament i monedes (inclou si hi ha canvi de moneda)
+g1_mateix_banc,Grup 1,g1_relacio_comptes,"",relació entre els dos comptes: mateix banc i autobucle
+g1_autobucle,Grup 1,g1_relacio_comptes,"",relació entre els dos comptes: mateix banc i autobucle
+g1_hora_sin,Grup 1,g1_hora,"","hora del dia, en codificació circular"
+g1_hora_cos,Grup 1,g1_hora,"","hora del dia, en codificació circular"
+g1_import_rodo,Grup 1,g1_import,"","magnitud de la transacció: import, import rodó i diferència entre l'import pagat i el rebut"
+g1_log_diferencia_import,Grup 1,g1_import,"","magnitud de la transacció: import, import rodó i diferència entre l'import pagat i el rebut"
+g2_origen_sortides_1h,Grup 2,g2_origen_volum,1h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_entrades_1h,Grup 2,g2_origen_volum,1h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_import_sortides_1h,Grup 2,g2_origen_import,1h,imports moguts recentment pel compte d'origen
+g2_origen_import_entrades_1h,Grup 2,g2_origen_import,1h,imports moguts recentment pel compte d'origen
+g2_origen_contraparts_noves_1h,Grup 2,g2_origen_novetat,1h,contraparts noves recents del compte d'origen
+g2_origen_sortides_6h,Grup 2,g2_origen_volum,6h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_entrades_6h,Grup 2,g2_origen_volum,6h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_import_sortides_6h,Grup 2,g2_origen_import,6h,imports moguts recentment pel compte d'origen
+g2_origen_import_entrades_6h,Grup 2,g2_origen_import,6h,imports moguts recentment pel compte d'origen
+g2_origen_contraparts_noves_6h,Grup 2,g2_origen_novetat,6h,contraparts noves recents del compte d'origen
+g2_origen_sortides_24h,Grup 2,g2_origen_volum,24h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_entrades_24h,Grup 2,g2_origen_volum,24h,nombre de sortides i d'entrades recents del compte d'origen
+g2_origen_import_sortides_24h,Grup 2,g2_origen_import,24h,imports moguts recentment pel compte d'origen
+g2_origen_import_entrades_24h,Grup 2,g2_origen_import,24h,imports moguts recentment pel compte d'origen
+g2_origen_contraparts_noves_24h,Grup 2,g2_origen_novetat,24h,contraparts noves recents del compte d'origen
+g2_origen_recencia,Grup 2,g2_origen_recencia,"",temps des de l'activitat anterior del compte d'origen
+g2_desti_sortides_1h,Grup 2,g2_desti_volum,1h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_entrades_1h,Grup 2,g2_desti_volum,1h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_import_sortides_1h,Grup 2,g2_desti_import,1h,imports moguts recentment pel compte de destí
+g2_desti_import_entrades_1h,Grup 2,g2_desti_import,1h,imports moguts recentment pel compte de destí
+g2_desti_contraparts_noves_1h,Grup 2,g2_desti_novetat,1h,contraparts noves recents del compte de destí
+g2_desti_sortides_6h,Grup 2,g2_desti_volum,6h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_entrades_6h,Grup 2,g2_desti_volum,6h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_import_sortides_6h,Grup 2,g2_desti_import,6h,imports moguts recentment pel compte de destí
+g2_desti_import_entrades_6h,Grup 2,g2_desti_import,6h,imports moguts recentment pel compte de destí
+g2_desti_contraparts_noves_6h,Grup 2,g2_desti_novetat,6h,contraparts noves recents del compte de destí
+g2_desti_sortides_24h,Grup 2,g2_desti_volum,24h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_entrades_24h,Grup 2,g2_desti_volum,24h,nombre de sortides i d'entrades recents del compte de destí
+g2_desti_import_sortides_24h,Grup 2,g2_desti_import,24h,imports moguts recentment pel compte de destí
+g2_desti_import_entrades_24h,Grup 2,g2_desti_import,24h,imports moguts recentment pel compte de destí
+g2_desti_contraparts_noves_24h,Grup 2,g2_desti_novetat,24h,contraparts noves recents del compte de destí
+g2_desti_recencia,Grup 2,g2_desti_recencia,"",temps des de l'activitat anterior del compte de destí
+g3_parella_n,Grup 3,g3_parella,"",historial de la parella d'origen i destí (nombre i recència)
+g3_parella_recencia,Grup 3,g3_parella,"",historial de la parella d'origen i destí (nombre i recència)
+g3_inversa_n,Grup 3,g3_reciprocitat,"",historial de la parella inversa (nombre i recència)
+g3_inversa_recencia,Grup 3,g3_reciprocitat,"",historial de la parella inversa (nombre i recència)
+g3_cicles2_24h,Grup 3,g3_cicles,24h,cicles temporals de longitud 2 i 3 que tanca la transacció
+g3_cicles3_24h,Grup 3,g3_cicles,24h,cicles temporals de longitud 2 i 3 que tanca la transacció
+g3_abanic_sortida2_24h,Grup 3,g3_abanics,24h,abanics d'entrada i de sortida a dos salts
+g3_abanic_entrada2_24h,Grup 3,g3_abanics,24h,abanics d'entrada i de sortida a dos salts

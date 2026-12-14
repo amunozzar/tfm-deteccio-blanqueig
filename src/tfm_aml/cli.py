@@ -172,6 +172,38 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Torna a entrenar S1 a la CPU i en compara les puntuacions amb les antigues",
         ),
     },
+    "bloc4": {
+        "comprova-grups": (
+            "tfm_aml.variables.comprovacions",
+            "comprova_grups",
+            "Truncament dels grups 2 i 3 i equivalència de l'historial de la parella",
+        ),
+        "finestres": (
+            "tfm_aml.variables.finestres",
+            "finestres",
+            "Experiment de finestres del grup 2 (D7) i especificació de variables",
+        ),
+        "matriu": (
+            "tfm_aml.variables.matriu",
+            "matriu",
+            "Construeix la matriu de variables dels grups 1, 2 i 3",
+        ),
+        "fuites": (
+            "tfm_aml.variables.fuites",
+            "fuites",
+            "Proves de fuita i d'estabilitat de la matriu (models a la GPU)",
+        ),
+        "tot": (
+            "tfm_aml.variables.tasques",
+            "tot",
+            "Executa comprova-grups, finestres, matriu i fuites",
+        ),
+        "paritat": (
+            "tfm_aml.variables.paritat",
+            "paritat",
+            "Compara el Bloc 4 amb el projecte antic",
+        ),
+    },
 }
 
 

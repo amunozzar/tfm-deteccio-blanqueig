@@ -26,7 +26,7 @@ MOSTRA_COMPROVACIO = 30
 
 
 def afegeix_velocitat(taula: pl.DataFrame) -> pl.DataFrame:
-    """Transaccions del compte en [t − 24 h, t): exclou la pròpia i les del mateix minut."""
+    """Transaccions del compte en [t - 24 h, t): exclou la pròpia i les del mateix minut."""
     taula = taula.sort("id_transaccio").with_columns(pl.lit(1).alias("u"))
     finestra = pl.col("u").rolling_sum_by("timestamp", "24h", closed="left")
     return taula.with_columns(

@@ -104,7 +104,7 @@ def aillament(transaccions: pl.DataFrame) -> dict:
 def estadistics_grup(fila: dict, y: np.ndarray, grup: np.ndarray, prevalenca: float) -> None:
     """Afegeix la mida, el lift i la quota de positius del grup d'un indicador binari.
 
-    L'AP d'un indicador rar es dilueix (AP = R · P_grup + (1 − R) · prevalença), per això
+    L'AP d'un indicador rar es dilueix (AP = R · P_grup + (1 - R) · prevalença), per això
     s'avalua el lift del grup i no l'AP.
     """
     n_grup = int(grup.sum())

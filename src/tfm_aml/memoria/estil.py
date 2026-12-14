@@ -57,6 +57,8 @@ def aplica_estil() -> None:
     plt.rcParams.update(
         {
             "figure.dpi": 100,
+            # Signe menys ASCII als eixos: cap guió llarg (U+2212) a les figures.
+            "axes.unicode_minus": False,
             "savefig.dpi": 300,
             "font.size": 9,
             "axes.titlesize": 10,

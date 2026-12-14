@@ -4,9 +4,23 @@ from pathlib import Path
 
 from tfm_aml.configuracio import ARREL
 
-EXTENSIONS = {".py", ".md", ".yaml", ".yml", ".toml", ".ps1", ".txt", ".cfg", ".ini"}
+EXTENSIONS = {
+    ".py",
+    ".md",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ps1",
+    ".txt",
+    ".cfg",
+    ".ini",
+    ".csv",
+    ".json",
+}
 CARPETES_EXCLOSES = {".venv", ".git", "data", "logs", "__pycache__", ".pytest_cache", ".ruff_cache"}
 GUIO_LLARG = chr(8212)
+# També es tracten com a guions llargs el guió mitjà i el signe menys tipogràfic.
+GUIONS = {"guió llarg": chr(8212), "guió mitjà": chr(8211), "signe menys": chr(8722)}
 BARRA_VERTICAL = chr(124)
 IGUALS = "=" * 4
 
@@ -39,7 +53,7 @@ def test_cap_fitxer_conte_caracters_prohibits():
     trobats = []
     for ruta in fitxers_de_text():
         text = ruta.read_text(encoding="utf-8")
-        for nom, caracter in (("guió llarg", GUIO_LLARG), ("barra vertical", BARRA_VERTICAL)):
+        for nom, caracter in (*GUIONS.items(), ("barra vertical", BARRA_VERTICAL)):
             if caracter in text:
                 trobats.append(f"{ruta.relative_to(ARREL)}: {nom}")
         if IGUALS in text:
@@ -56,3 +70,10 @@ def test_el_format_de_progres_no_te_barres_verticals():
     from tfm_aml.missatges import FORMAT_PROGRES
 
     assert BARRA_VERTICAL not in FORMAT_PROGRES
+
+
+def test_les_figures_fan_servir_el_signe_menys_ascii():
+    from tfm_aml.memoria.estil import aplica_estil, plt
+
+    aplica_estil()
+    assert plt.rcParams["axes.unicode_minus"] is False

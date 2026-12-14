@@ -1,0 +1,80 @@
+{
+  "data": "2026-12-14 08:56",
+  "variables": 50,
+  "llindars": {
+    "auc_revisar": 0.8,
+    "auc_falla": 0.95,
+    "lift_revisar": 10.0,
+    "lift_falla": 50.0,
+    "lift_nul_maxim": 2.0,
+    "quocient_sostre": 3.0,
+    "psi_vigilar": 0.1,
+    "psi_revisar": 0.25
+  },
+  "dispositiu": "cuda",
+  "estatica": [],
+  "truncament": {
+    "files_completes": 2284182,
+    "files_tallades": 2077379,
+    "diferents": [],
+    "diferents_desada": []
+  },
+  "univariant": {
+    "falla": [],
+    "revisar": [
+      "g1_format",
+      "g3_parella_n",
+      "g3_parella_recencia",
+      "g3_cicles2_24h"
+    ],
+    "constants": [],
+    "auc_maxima": 0.9147275973274902,
+    "lift_maxim": 15.913154264085138
+  },
+  "models": {
+    "real": 233.99687551285282,
+    "nul": [
+      0.8135411063583516,
+      0.9102236122147286
+    ],
+    "minimes": 91.75820524120826,
+    "quocient": 2.5501466043035212
+  },
+  "psi": {
+    "revisar": [
+      "g2_origen_contraparts_noves_24h",
+      "g2_desti_contraparts_noves_24h",
+      "g3_parella_n",
+      "g2_origen_contraparts_noves_6h",
+      "g2_origen_contraparts_noves_1h",
+      "g2_origen_entrades_24h",
+      "g3_abanic_entrada2_24h",
+      "g2_desti_contraparts_noves_6h",
+      "g3_parella_recencia",
+      "g2_origen_import_entrades_24h",
+      "g2_desti_entrades_24h",
+      "g2_desti_import_sortides_24h",
+      "g2_desti_contraparts_noves_1h",
+      "g2_desti_import_entrades_24h",
+      "g2_desti_sortides_24h",
+      "g2_origen_recencia"
+    ],
+    "vigilar": [
+      "g2_desti_recencia",
+      "g2_origen_entrades_6h",
+      "g2_origen_import_sortides_24h",
+      "g2_origen_sortides_24h",
+      "g3_abanic_sortida2_24h",
+      "g2_origen_import_entrades_6h"
+    ],
+    "maxim": 3.63835242563046
+  },
+  "falles": [],
+  "revisions": [
+    "univariant: g1_format",
+    "univariant: g3_parella_n",
+    "univariant: g3_parella_recencia",
+    "univariant: g3_cicles2_24h",
+    "psi: 16 variables amb PSI >= 0.25 (g2_origen_contraparts_noves_24h, g2_desti_contraparts_noves_24h, g3_parella_n, g2_origen_contraparts_noves_6h, g2_origen_contraparts_noves_1h, g2_origen_entrades_24h i 10 més)"
+  ]
+}

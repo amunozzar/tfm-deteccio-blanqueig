@@ -66,7 +66,7 @@ def interval(extraccions: np.ndarray, nivell: float = 0.95) -> np.ndarray:
 
 
 def diferencia_aparellada(extraccions_a, extraccions_b, punt_a, punt_b, nivell: float = 0.95):
-    """Diferència aparellada A − B: estimació, límits i fracció de rèpliques amb A > B."""
+    """Diferència aparellada A - B: estimació, límits i fracció de rèpliques amb A > B."""
     d = extraccions_a - extraccions_b
     limits = interval(d, nivell)
     with warnings.catch_warnings():

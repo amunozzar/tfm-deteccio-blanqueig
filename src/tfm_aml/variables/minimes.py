@@ -1,7 +1,7 @@
 """Bloc 3a: variables mínimes (F-mini) per a l'experiment d'ablació de particions.
 
 Grup 1: variables de la pròpia transacció, sense el dia de la setmana (exclòs al protocol).
-Grup 2 (mínim): transaccions sortints i entrants del compte d'origen i del de destí en [t − W, t)
+Grup 2 (mínim): transaccions sortints i entrants del compte d'origen i del de destí en [t - W, t)
 amb W d'una hora i de 24 hores; la finestra exclou la transacció actual i les del mateix minut.
 El Bloc 4 amplia aquests grups; la definició de les variables comunes és la mateixa.
 
@@ -121,7 +121,7 @@ def esdeveniments(taula: pl.DataFrame) -> pl.DataFrame:
 
 
 def historial(taula: pl.DataFrame) -> pl.DataFrame:
-    """Grup 2 mínim: recomptes estrictes en [t − W, t) per compte, sense el mateix minut."""
+    """Grup 2 mínim: recomptes estrictes en [t - W, t) per compte, sense el mateix minut."""
     expressions = [
         pl.col(columna)
         .rolling_sum_by("timestamp", finestra, closed="left")
