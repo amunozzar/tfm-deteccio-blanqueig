@@ -1,0 +1,43 @@
+{
+  "hores_tram": 24.0,
+  "resultats": [
+    {
+      "delta_s": 60,
+      "files": 1114921,
+      "desada_dolentes": null,
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 29.545826700006728,
+      "tx_per_s": 37735.312378304385,
+      "lots": 1440,
+      "p95_lot_s": 0.02429574999478063,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    },
+    {
+      "delta_s": 900,
+      "files": 1114921,
+      "desada_dolentes": null,
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 21.009189999997034,
+      "tx_per_s": 53068.25251236042,
+      "lots": 96,
+      "p95_lot_s": 0.29428452500724234,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    }
+  ]
+}

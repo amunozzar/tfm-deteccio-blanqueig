@@ -549,3 +549,44 @@ entrades:
     P1: Amb l'excepció, «bloc5 paritat-5c» dona 18 OK, 2 avisos i cap error. Probabilitat 0.97.
   data_registre: '2026-12-14'
   empremta: 9aff0f2ca2b67912fa4b2e6ec897aee9d18fe57c4fd181b4fa400016702fc868
+- id: D14
+  titol: E4 sense ponderar els positius (S6) i calibratge isotònic
+  data_original: '2026-12-12'
+  commit_original: 6b6b6d3
+  despres_de_congelar: true
+  resultats_prova_coneguts: true
+  canvi: 'Un model nou, e4_s6: l''E4 amb les 50 variables i l''especificació de D11 sense cap canvi (plecs,
+    40 proves, mostrejador TPE amb llavor 42, podador per mediana, primera prova igual que xgb_mini, màxim
+    de 1000 arbres, parada anticipada de 50 rondes, espai de cerca, variables i objectiu de D11) excepte
+    scale_pos_weight, que passa de negatius/positius del train a 1; cinc llavors, les 1 a 4 amb els hiperparàmetres
+    de la llavor 0 de la pròpia variant. A més, calibratge isotònic de l''E4 i d''e4_s6 per a cada plec
+    i llavor, ajustat només amb la validació del mateix plec i avaluat al nucli de prova; les alertes
+    es continuen triant amb la puntuació crua i la probabilitat calibrada només s''informa. Mètriques:
+    Brier, ECE amb 10 grups de la mateixa mida i quocient entre la probabilitat mitjana i la prevalença.
+    Paritat: les probabilitats calibrades del motor de servei han de coincidir amb les fora de línia (rtol
+    1e-5, atol 1e-6) per a delta 60 i 900 s. Signatura SHA-256 de calibration.SPEC14: 7ef3904c40d5ad1b7192bf6adbdbcc24bb4ad42286a55e91591518f85652f469.'
+  motiu: L'escala principal pondera els positius (scale_pos_weight de l'ordre de mil), cosa que pot ajudar
+    a ordenar però fa que la puntuació sobreestimi la probabilitat de blanqueig. La plataforma ha de mostrar
+    una probabilitat interpretable i cal saber si ponderar millora l'ordenació o només la descalibra (Niculescu-Mizil
+    i Caruana, 2005).
+  impacte: 'Cap sobre el protocol v1, D11, D12 ni D13: l''escala principal i les alertes no canvien. Es
+    coneixien els resultats de prova de l''E2, l''E3, l''E4 i de les variants de D12 i D13 quan es va
+    escriure aquest registre. Regles fixades abans d''executar. Regla A: el calibratge és útil per a un
+    model si redueix el Brier del test respecte de la puntuació crua en almenys 13 de les 15 combinacions
+    de plec i llavor. Regla B: e4_s6 canvia el nivell de l''E4 si la diferència de les mitjanes de cinc
+    llavors de l''AP estandarditzada (mitjana dels tres plecs) supera el soroll més gran de les dues famílies
+    (màxim menys mínim). Regla C: amb el mateix criteri de soroll sobre el Brier calibrat (mitjana dels
+    tres plecs per llavor), es diu quina de les dues probabilitats finals és millor o que són equivalents.
+    Paritat: correcta o no. Les xifres es reporten siguin quines siguin.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts; l''original no tenia camps de
+    regles ni de prediccions (les regles de decisió són dins de l''impacte i es mantenen sense canvis).
+    El Bloc 8 antic és el Bloc 5 d''aquest repositori. Noms nous: calibration.SPEC14 és variants.ESPECIFICACIO_D14
+    (variant s6 i secció calibratge), el codi del calibratge és models.calibratge, el test és el nucli
+    de prova i calib_long.csv és calibratge_llarg.csv. La signatura SHA-256 de l''especificació nova és
+    7151b834963bd3f8efcd8aac3ca619a463cdb3430191ff76503fed5d9cd70a92. Els models s''entrenen a la GPU
+    (D0); el calibratge i les seves mètriques no depenen del dispositiu.'
+  data_registre: '2026-12-14'
+  empremta: cda6083c5033e267519cf8eda37c560db0c4b4597b06b25725e544b52697b38e

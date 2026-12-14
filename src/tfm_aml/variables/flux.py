@@ -50,8 +50,13 @@ def compara(a: np.ndarray, b: np.ndarray, noms) -> dict:
     }
 
 
-def paritat_delta(taula, etiquetes, finestres, delta, arbres, dispositiu, desada=None) -> dict:
-    """Paritat d'un delta: variables fora de línia contra flux i, si hi ha model, puntuacions."""
+def paritat_delta(
+    taula, etiquetes, finestres, delta, arbres, dispositiu, desada=None, fabrica=None
+) -> dict:
+    """Paritat d'un delta: variables fora de línia contra flux i, si hi ha model, puntuacions.
+
+    fabrica(y, llavor, arbres, dispositiu) construeix el model (per defecte, el XGBoost petit de
+    l'ablació); ha de tenir fit i predict_proba."""
     from tfm_aml.avaluacio.ablacio import nou_model, puntua
 
     fora = ml.construeix_per_lots(taula, finestres, delta)
@@ -71,7 +76,7 @@ def paritat_delta(taula, etiquetes, finestres, delta, arbres, dispositiu, desada
         )
     model = None
     if etiquetes is not None and 2 <= int(etiquetes.sum()) < len(etiquetes):
-        model = nou_model(etiquetes, 0, arbres, dispositiu)
+        model = (fabrica or nou_model)(etiquetes, 0, arbres, dispositiu)
         model.fit(x_fora, etiquetes, verbose=False)
     inici = time.perf_counter()
     servei = ml.serveix(taula, finestres, delta, model)

@@ -34,6 +34,17 @@ CONJUNTS_5C = {
 }
 
 
+CONJUNT_5D = ([*llavors("e4"), *llavors("e4_s6")], "e4:0")
+
+
+def informe_5d(arguments: list[str]) -> int:
+    """Tasca «bloc5 informe-5d»: l'E4 i e4_s6 amb cinc llavors (D14)."""
+    models, referencia = CONJUNT_5D
+    return informe_protocol(
+        ["--models", *models, "--referencia", referencia, "--sufix", "_5d", *arguments]
+    )
+
+
 def informe_5c(arguments: list[str]) -> int:
     """Tasca «bloc5 informe-5c --conjunt X»: informes del Bloc 5c (parelles de l'escala amb cinc
     llavors i variants de D12 i D13)."""

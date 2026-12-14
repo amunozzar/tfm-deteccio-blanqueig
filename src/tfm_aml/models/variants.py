@@ -14,6 +14,9 @@ D12, per a l'E3 i l'E4:
 D13, només per a l'E4:
   S4  treu només les quatre variables de l'historial de la parella: 46 variables.
   S5  treu només les vuit variables d'historial del grup 2: 42 variables.
+D14, només per a l'E4:
+  S6  l'E4 sense ponderar els positius (scale_pos_weight = 1). Estudi nou per plec. D14 fixa
+      també el calibratge isotònic de l'E4 i d'e4_s6 (vegeu models.calibratge).
 
 A les variants amb estudi nou, les llavors 1 a 4 reutilitzen els hiperparàmetres de la llavor 0
 de la mateixa variant. Tota la resta és l'especificació de D11.
@@ -98,7 +101,42 @@ ESPECIFICACIO_D13 = {
     },
     "sense_canvis": SENSE_CANVIS_D13,
 }
-DECISIONS = {"D12": ESPECIFICACIO_D12, "D13": ESPECIFICACIO_D13}
+SENSE_CANVIS_D14 = (
+    "plecs, 40 proves, mostrejador TPE amb llavor 42, podador per mediana, primera prova igual que "
+    "xgb_mini, màxim de 1000 arbres, parada anticipada de 50 rondes, espai de cerca, variables i "
+    "objectiu de D11"
+)
+ESPECIFICACIO_D14 = {
+    "versio": 1,
+    "signatura_d11": gbdt.signatura(),
+    "signatura_d12": gbdt.signatura(ESPECIFICACIO_D12),
+    "signatura_d13": gbdt.signatura(ESPECIFICACIO_D13),
+    "models": ["e4"],
+    "llavors": 5,
+    "variants": {
+        "s6": {
+            "mode": "ajust",
+            "treu": [],
+            "espai": "D11",
+            "rondes_parada": 50,
+            "scale_pos_weight": 1.0,
+        },
+    },
+    "calibratge": {
+        "metode": "isotònica (no decreixent), fora de rang retallada als extrems",
+        "ajust": "validació del mateix plec i de la mateixa llavor",
+        "avaluacio": "nucli de prova del plec (sense el tram final)",
+        "models": ["e4", "e4_s6"],
+        "ordenacio": "les alertes es trien amb la puntuació crua; la probabilitat calibrada només "
+        "s'informa",
+        "metriques": "Brier, ECE amb 10 grups de la mateixa mida per quantils de la probabilitat, "
+        "i quocient entre la probabilitat mitjana i la prevalença observada",
+        "paritat": "probabilitats calibrades del flux iguals a les fora de línia (rtol 1e-5, atol "
+        "1e-6) per a delta 60 i 900 s",
+    },
+    "sense_canvis": SENSE_CANVIS_D14,
+}
+DECISIONS = {"D12": ESPECIFICACIO_D12, "D13": ESPECIFICACIO_D13, "D14": ESPECIFICACIO_D14}
 VARIANTS = {v: d for d, e in DECISIONS.items() for v in e["variants"]}
 
 
@@ -136,6 +174,6 @@ def descripcio(base: str, variant: str) -> dict:
         "mode": v["mode"],
         "espai": espai,
         "rondes_parada": int(v["rondes_parada"]),
-        "scale_pos_weight": None,
+        "scale_pos_weight": v.get("scale_pos_weight"),
         "carpeta_parametres": carpeta,
     }

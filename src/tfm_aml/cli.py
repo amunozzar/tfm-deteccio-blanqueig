@@ -268,7 +268,7 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
         "variant": (
             "tfm_aml.models.escala",
             "variant",
-            "Una variant de D12 (s1, s2, s3) o de D13 (s4, s5), amb cinc llavors",
+            "Una variant de D12 (s1, s2, s3), de D13 (s4, s5) o de D14 (s6), amb cinc llavors",
         ),
         "informe-5c": (
             "tfm_aml.models.tasques",
@@ -284,6 +284,26 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "tfm_aml.models.paritat",
             "paritat_5c",
             "Regla R2 per a les variants i conclusions de D12 i D13 contra l'antic",
+        ),
+        "calibra": (
+            "tfm_aml.models.calibratge",
+            "calibra",
+            "Calibratge isotònic de l'E4 i d'e4_s6, figura i regles A, B i C de D14",
+        ),
+        "paritat-calibratge": (
+            "tfm_aml.models.calibratge",
+            "paritat_calibratge",
+            "Probabilitats calibrades del motor de servei contra les de fora de línia (D14)",
+        ),
+        "informe-5d": (
+            "tfm_aml.models.tasques",
+            "informe_5d",
+            "Informe del protocol amb l'E4 i e4_s6 (cinc llavors)",
+        ),
+        "paritat-5d": (
+            "tfm_aml.models.paritat",
+            "paritat_5d",
+            "Regla R2 d'e4_s6, calibratge contra l'antic i conclusions de D14",
         ),
     },
 }

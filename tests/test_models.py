@@ -149,7 +149,7 @@ def test_les_variants_treuen_les_variables_previstes():
         variants.nom_model("e3", "s4")
 
 
-def test_les_especificacions_de_d12_i_d13_son_les_registrades():
+def test_les_especificacions_de_d12_a_d14_son_les_registrades():
     from tfm_aml.models import gbdt, variants
 
     for decisio, especificacio in variants.DECISIONS.items():

@@ -565,3 +565,117 @@ def paritat_5c(arguments: list[str]) -> int:
                 )
             )
     return mostra(comprovacions)
+
+
+CORRESPONDENCIA_CALIBRATGE = {
+    "seed": "llavor",
+    "fold": "plec",
+    "kind": "classe",
+    "mean_p": "p_mitjana",
+    "prevalence": "prevalenca",
+    "ratio": "quocient",
+    "pos": "positius",
+}
+
+
+def taula_calibratge_antiga(antic: Path) -> pl.DataFrame:
+    ruta = antic / "reports" / "calibration" / "protocol-v1" / "calib_long.csv"
+    if not ruta.exists():
+        raise SystemExit(f"No hi ha {ruta}.")
+    return pl.read_csv(ruta).rename(CORRESPONDENCIA_CALIBRATGE)
+
+
+def r2_brier(nova: pl.DataFrame, vella: pl.DataFrame, model: str) -> tuple[bool, str]:
+    """Regla R2 sobre el Brier calibrat (mitjana dels tres plecs per llavor)."""
+
+    def per_llavor(t):
+        t = t.filter((pl.col("model") == model) & (pl.col("classe") == "calibrada"))
+        return {
+            int(s): float(t.filter(pl.col("llavor") == s)["brier"].mean())
+            for s in sorted(t["llavor"].unique().to_list())
+        }
+
+    nous, vells = per_llavor(nova), per_llavor(vella)
+    if not nous or not vells:
+        return False, "falten llavors"
+    soroll = max(max(d.values()) - min(d.values()) for d in (nous, vells))
+    diferencia = float(np.mean(list(nous.values())) - np.mean(list(vells.values())))
+    detall = (
+        f"Brier calibrat nou {np.mean(list(nous.values())):.7f}, antic "
+        f"{np.mean(list(vells.values())):.7f}, diferència {diferencia:+.7f}, soroll {soroll:.7f}"
+    )
+    return abs(diferencia) <= soroll, detall
+
+
+def paritat_5d(arguments: list[str]) -> int:
+    """Tasca «bloc5 paritat-5d»: regla R2 d'e4_s6, codi del calibratge aplicat a les puntuacions
+    antigues (ha de donar exactament la taula antiga), regla R2 del Brier calibrat, conclusions de
+    D14 i paritat del calibratge amb el motor de servei."""
+    import argparse
+
+    from tfm_aml.models import calibratge
+    from tfm_aml.models.decisions import Families
+    from tfm_aml.paritat import compara_taules
+
+    argparse.ArgumentParser(prog="bloc5 paritat-5d").parse_args(arguments)
+    antic = ruta_antic()
+    ctx, plecs, pi_ref = context_prova()
+    arrel_antiga = antic / "data" / "processed" / "protocol" / "protocol-v1"
+    comprovacions = []
+    nova = Families(RUTA_PUNTUACIONS_PROTOCOL / ETIQUETA, "prova", ctx, plecs, pi_ref)
+    vella = Families(arrel_antiga, "te", ctx, plecs, pi_ref)
+    nous = dict(enumerate(nova.familia("e4_s6")["punts"]))
+    vells = dict(enumerate(vella.familia("e4_s6")["punts"]))
+    comprovacions.append(("e4_s6: regla R2", regla_r2(nous, vells)))
+
+    antiga = taula_calibratge_antiga(antic)
+    refeta, _ = calibratge.calibra_tot(arrel_antiga, ("va", "te"), ctx, plecs, pi_ref)
+    comprovacions.append(
+        (
+            "Calibratge: codi nou amb les puntuacions antigues contra calib_long.csv",
+            compara_taules(refeta, antiga, {}),
+        )
+    )
+    ruta_nova = calibratge.RUTA_CALIBRATGE / ETIQUETA / "calibratge_llarg.csv"
+    if not ruta_nova.exists():
+        raise SystemExit(f"No hi ha {ruta_nova}: executa abans «bloc5 calibra».")
+    taula_nova = pl.read_csv(ruta_nova)
+    for model in calibratge.MODELS:
+        comprovacions.append(
+            (f"{model}: regla R2 del Brier calibrat", r2_brier(taula_nova, antiga, model))
+        )
+
+    noves, _ = calibratge.regles_d14(taula_nova)
+    velles, _ = calibratge.regles_d14(antiga)
+
+    def text(v):
+        return v if isinstance(v, str) else ("sí" if v else "no")
+
+    for nom, valor in noves.items():
+        marca = True if valor == velles[nom] else "AVÍS"
+        comprovacions.append(
+            (f"Conclusió: {nom}", (marca, f"nova {text(valor)}, antiga {text(velles[nom])}"))
+        )
+
+    ruta = calibratge.RUTA_CALIBRATGE / "paritat.json"
+    if ruta.exists():
+        dades = json.loads(ruta.read_text(encoding="utf-8"))
+        correctes = [
+            bool(r["correcta"]) and r["puntuacions"] is not None for r in dades["resultats"]
+        ]
+        deltas = [r["delta_s"] for r in dades["resultats"]]
+        diferencies = [
+            r["puntuacions"]["diferencia_maxima"] for r in dades["resultats"] if r["puntuacions"]
+        ]
+        resultat = (
+            all(correctes) and len(correctes) > 0,
+            f"delta {deltas}, diferència màxima de probabilitat "
+            f"{max(diferencies, default=0.0):.2e}",
+        )
+    else:
+        resultat = (
+            False,
+            "falta reports/calibratge/paritat.json: executa «bloc5 paritat-calibratge»",
+        )
+    comprovacions.append(("Calibratge al motor de servei", resultat))
+    return mostra(comprovacions)

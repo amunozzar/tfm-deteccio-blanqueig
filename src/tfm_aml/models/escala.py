@@ -260,11 +260,11 @@ def escala(arguments: list[str]) -> int:
 
 
 def variant(arguments: list[str]) -> int:
-    """Tasca «bloc5 variant»: una variant de D12 o D13 (cinc llavors per defecte)."""
+    """Tasca «bloc5 variant»: una variant de D12, D13 o D14 (cinc llavors per defecte)."""
     from tfm_aml.models import variants
 
     lector = argparse.ArgumentParser(prog="bloc5 variant")
-    lector.add_argument("--model", choices=["e3", "e4"], required=True)
+    lector.add_argument("--model", choices=["e3", "e4"], required=True)  # s4 a s6: només e4
     lector.add_argument("--variant", choices=list(variants.VARIANTS), required=True)
     lector.add_argument("--llavors", type=int, default=5)
     lector.add_argument("--dispositiu", default="cuda", choices=["cuda", "cpu"])

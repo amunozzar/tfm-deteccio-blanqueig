@@ -1,0 +1,12 @@
+  regla A (e4): el calibratge redueix el Brier a 15 de 15 combinacions: sí
+  regla A (e4_s6): el calibratge redueix el Brier a 15 de 15 combinacions: sí
+  AP estandarditzada e4: mitjana 0.4181, soroll 0.0315 (0.4362, 0.4102, 0.4236, 0.4047, 0.4159)
+  AP estandarditzada e4_s6: mitjana 0.4812, soroll 0.0171 (0.4882, 0.4810, 0.4891, 0.4758, 0.4720)
+  regla B (e4_s6 canvia el nivell de l'E4): diferència +0.0631, soroll més gran 0.0315: sí
+  Brier calibrat e4: mitjana 0.0007786, soroll 0.0000271
+  Brier calibrat e4_s6: mitjana 0.0007269, soroll 0.0000173
+  regla C (probabilitat final): diferència -0.0000517, soroll més gran 0.0000271: millor e4_s6
+  descriptiu e4 crua: Brier 0.0224621, ECE 0.0435771, quocient 41.738, AP estandarditzada 0.4181
+  descriptiu e4 calibrada: Brier 0.0007786, ECE 0.0000686, quocient 1.022, AP estandarditzada 0.3995
+  descriptiu e4_s6 crua: Brier 0.0007768, ECE 0.0001788, quocient 0.859, AP estandarditzada 0.4812
+  descriptiu e4_s6 calibrada: Brier 0.0007269, ECE 0.0001088, quocient 1.063, AP estandarditzada 0.4623
