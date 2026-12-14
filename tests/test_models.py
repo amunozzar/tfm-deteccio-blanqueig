@@ -135,3 +135,50 @@ def test_un_estudi_curt_a_la_cpu_comenca_per_la_configuracio_de_partida():
     assert r["ap_validacio"] >= r["ap_partida"]
     s = gbdt.reajusta(x[:2000], y[:2000], x[2000:], y[2000:], r["parametres"], 1, "cpu")
     assert s["arbres"] >= 1 and s["s_validacio"].shape == (1000,)
+
+
+def test_les_variants_treuen_les_variables_previstes():
+    from tfm_aml.models import variants
+
+    assert len(variants.columnes("e3", "s1")) == 34
+    assert len(variants.columnes("e4", "s1")) == 38
+    assert len(variants.columnes("e4", "s4")) == 46
+    assert len(variants.columnes("e4", "s5")) == 42
+    assert variants.columnes("e4", "s2") == variants.columnes("e4", "s3")
+    with pytest.raises(ValueError):
+        variants.nom_model("e3", "s4")
+
+
+def test_les_especificacions_de_d12_i_d13_son_les_registrades():
+    from tfm_aml.models import gbdt, variants
+
+    for decisio, especificacio in variants.DECISIONS.items():
+        entrada = [e for e in llegeix() if e["id"] == decisio]
+        assert entrada and gbdt.signatura(especificacio) in json.dumps(
+            entrada[0], ensure_ascii=False
+        )
+    assert variants.descripcio("e3", "s3")["mode"] == "reajust"
+    assert variants.descripcio("e4", "s2")["espai"]["max_depth"]["maxim"] == 12
+
+
+def test_el_diagnostic_de_l_escala_admet_les_variants():
+    from tfm_aml.models import paritat
+
+    noms = paritat.models_diagnostic()
+    assert {"e2", "e3", "e4", "e3_s1", "e4_s2", "e4_s5"} <= set(noms)
+    columnes, variant = paritat.resol_model("e4_s2")
+    assert len(columnes) == 50 and variant["mode"] == "ajust" and variant["espai"] is not None
+    columnes, variant = paritat.resol_model("e4")
+    assert len(columnes) == 50 and variant == {}
+
+
+def test_l_excepcio_de_d18_nomes_afecta_e4_s2_i_te_un_limit():
+    from tfm_aml.models import paritat
+
+    vells = {0: 0.42, 1: 0.41, 2: 0.42}
+    nous = {0: 0.40, 1: 0.395, 2: 0.40}
+    assert paritat.regla_r2_estudi("e4_s2", nous, vells)[0] == "AVÍS"
+    assert paritat.regla_r2_estudi("e4_s1", nous, vells)[0] is False
+    lluny = {0: 0.30, 1: 0.295, 2: 0.30}
+    assert paritat.regla_r2_estudi("e4_s2", lluny, vells)[0] is False
+    assert paritat.regla_r2_estudi("e4_s2", vells, vells)[0] is True

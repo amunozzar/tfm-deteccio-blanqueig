@@ -1,0 +1,29 @@
+Famílies (AP estandarditzada mitjana dels tres plecs per llavor):
+  e2: mitjana 0.0680, soroll 0.0052 (0.0700, 0.0672, 0.0688, 0.0648, 0.0692)
+  e3: mitjana 0.2368, soroll 0.0325 (0.2578, 0.2299, 0.2363, 0.2253, 0.2348)
+  e4: mitjana 0.4181, soroll 0.0315 (0.4362, 0.4102, 0.4236, 0.4047, 0.4159)
+  e3_s1: mitjana 0.1866, soroll 0.0141 (0.1918, 0.1840, 0.1916, 0.1778, 0.1880)
+  e4_s1: mitjana 0.1926, soroll 0.0104 (0.1979, 0.1964, 0.1923, 0.1892, 0.1874)
+  e3_s2: mitjana 0.2457, soroll 0.0304 (0.2586, 0.2371, 0.2414, 0.2609, 0.2305)
+  e4_s2: mitjana 0.4040, soroll 0.0130 (0.4077, 0.4007, 0.4096, 0.3966, 0.4053)
+  e3_s3: mitjana 0.2465, soroll 0.0215 (0.2576, 0.2504, 0.2405, 0.2478, 0.2361)
+  e4_s3: mitjana 0.4214, soroll 0.0253 (0.4355, 0.4149, 0.4289, 0.4103, 0.4174)
+  e4_s4: mitjana 0.2446, soroll 0.0268 (0.2607, 0.2339, 0.2376, 0.2531, 0.2377)
+  e4_s5: mitjana 0.4296, soroll 0.0178 (0.4381, 0.4233, 0.4203, 0.4306, 0.4359)
+Regles de D12:
+  e3_s1 contra e3: diferència -0.0502, soroll més gran 0.0325: canvia el nivell
+  e4_s1 contra e4: diferència -0.2255, soroll més gran 0.0315: canvia el nivell
+  ordre amb s1: E3 menys E2 +0.1186, E4 menys E3 +0.0060, soroll més gran 0.0141: no robust
+  e3_s2 contra e3: diferència +0.0089, soroll més gran 0.0325: no canvia el nivell
+  e4_s2 contra e4: diferència -0.0141, soroll més gran 0.0315: no canvia el nivell
+  ordre amb s2: E3 menys E2 +0.1777, E4 menys E3 +0.1583, soroll més gran 0.0304: robust
+  e3_s3 contra e3: diferència +0.0097, soroll més gran 0.0325: no canvia el nivell
+  e4_s3 contra e4: diferència +0.0033, soroll més gran 0.0315: no canvia el nivell
+  ordre amb s3: E3 menys E2 +0.1785, E4 menys E3 +0.1749, soroll més gran 0.0253: robust
+  descriptiu: rang entre llavors de l'E3 al plec F1 0.0633 a l'escala principal i 0.0385 amb S3
+Regles de D13:
+  regla 1 (S4 canvia el nivell de l'E4): diferència -0.1735, soroll més gran 0.0315: sí
+  regla 1 (S5 canvia el nivell de l'E4): diferència +0.0115, soroll més gran 0.0315: no
+  regla 2 (el parell explica el salt de l'E3 a l'E4): e4_s4 menys E3 +0.0078, soroll més gran 0.0325: sí
+  regla 3 (l'historial del grup 2 és necessari a l'E4): no
+  descriptiu: caiguda S4 0.1735, caiguda S5 -0.0115, suma 0.1620, caiguda S1 0.2255 (interacció aproximada +0.0635)

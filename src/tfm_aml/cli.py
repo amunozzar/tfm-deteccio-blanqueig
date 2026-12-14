@@ -265,6 +265,26 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "diagnostic_escala",
             "Estudi a la CPU contra l'antic o regla R3 amb els hiperparàmetres antics",
         ),
+        "variant": (
+            "tfm_aml.models.escala",
+            "variant",
+            "Una variant de D12 (s1, s2, s3) o de D13 (s4, s5), amb cinc llavors",
+        ),
+        "informe-5c": (
+            "tfm_aml.models.tasques",
+            "informe_5c",
+            "Informes del Bloc 5c (--conjunt 12, 23, 34, s1, s2, s3 o d)",
+        ),
+        "decisions-5c": (
+            "tfm_aml.models.decisions",
+            "decisions_5c",
+            "Aplica les regles de decisió de D12 i D13",
+        ),
+        "paritat-5c": (
+            "tfm_aml.models.paritat",
+            "paritat_5c",
+            "Regla R2 per a les variants i conclusions de D12 i D13 contra l'antic",
+        ),
     },
 }
 

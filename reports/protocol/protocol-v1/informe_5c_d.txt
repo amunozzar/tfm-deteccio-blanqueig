@@ -1,0 +1,624 @@
+Protocol protocol-v1: 3 plecs, pi_ref 0.001092, capacitat 400/400/400 alertes per plec, clústers de positius 1236 i de negatius 120 (bloc de 1 h), 1000 rèpliques
+
+A. Plecs de prova i referències
+
+B. Mètriques principals (mitjana entre plecs i interval del 95 %; per plec, l'estimació)
+  e3:0
+    AP estandarditzada: 0.2578 [0.2247, 0.2874] (F1=0.2253 F2=0.2488 F3=0.2992)
+    AP crua: 0.2586 [0.2220, 0.2961] (F1=0.2252 F2=0.2349 F3=0.3158)
+    lift de l'AP: 233.0197 [207.3645, 256.0228] (F1=206.3512 F2=249.1499 F3=243.5579)
+    precisió a 240 al dia: 0.4667 [0.3950, 0.5325] (F1=0.4425 F2=0.4225 F3=0.5350)
+    recall a 240 al dia: 0.2224 [0.2013, 0.2387] (F1=0.2005 F2=0.2069 F3=0.2600)
+    recall normalitzat a 240 al dia: 0.4667 [0.3950, 0.5325] (F1=0.4425 F2=0.4225 F3=0.5350)
+    lift a 240 al dia: 422.0755 [375.3783, 459.2991] (F1=405.5034 F2=448.0553 F3=412.6677)
+    AP estandarditzada només amb l'ACH (sense interval): 0.2964 (0.2537 0.2937 0.3419)
+  e4:0
+    AP estandarditzada: 0.4362 [0.3975, 0.4710] (F1=0.3849 F2=0.4280 F3=0.4957)
+    AP crua: 0.4366 [0.3898, 0.4797] (F1=0.3848 F2=0.4122 F3=0.5129)
+    lift de l'AP: 395.1393 [360.4120, 426.4867] (F1=352.6460 F2=437.1722 F3=395.5999)
+    precisió a 240 al dia: 0.7200 [0.6437, 0.7808] (F1=0.6700 F2=0.6875 F3=0.8025)
+    recall a 240 al dia: 0.3434 [0.3288, 0.3557] (F1=0.3035 F2=0.3366 F3=0.3900)
+    recall normalitzat a 240 al dia: 0.7200 [0.6437, 0.7808] (F1=0.6700 F2=0.6875 F3=0.8025)
+    lift a 240 al dia: 654.0227 [603.3532, 702.1355] (F1=613.9825 F2=729.0841 F3=619.0015)
+    AP estandarditzada només amb l'ACH (sense interval): 0.5008 (0.4348 0.5059 0.5618)
+  e4_s4:0
+    AP estandarditzada: 0.2607 [0.2276, 0.2899] (F1=0.2221 F2=0.2474 F3=0.3127)
+    AP crua: 0.2617 [0.2232, 0.2994] (F1=0.2220 F2=0.2344 F3=0.3288)
+    lift de l'AP: 235.2166 [208.0697, 259.0029] (F1=203.4563 F2=248.5397 F3=253.6537)
+    precisió a 240 al dia: 0.4783 [0.4083, 0.5458] (F1=0.4375 F2=0.4375 F3=0.5600)
+    recall a 240 al dia: 0.2282 [0.2083, 0.2456] (F1=0.1982 F2=0.2142 F3=0.2722)
+    recall normalitzat a 240 al dia: 0.4783 [0.4083, 0.5458] (F1=0.4375 F2=0.4375 F3=0.5600)
+    lift a 240 al dia: 432.2784 [388.4241, 471.3348] (F1=400.9214 F2=463.9626 F3=431.9512)
+    AP estandarditzada només amb l'ACH (sense interval): 0.3007 (0.2532 0.2922 0.3565)
+  e4_s4:1
+    AP estandarditzada: 0.2339 [0.2053, 0.2627] (F1=0.1463 F2=0.2490 F3=0.3065)
+    AP crua: 0.2349 [0.2001, 0.2706] (F1=0.1462 F2=0.2355 F3=0.3231)
+    lift de l'AP: 210.9802 [185.6906, 235.0781] (F1=133.9965 F2=249.7582 F3=249.1859)
+    precisió a 240 al dia: 0.4283 [0.3650, 0.4892] (F1=0.3175 F2=0.4175 F3=0.5500)
+    recall a 240 al dia: 0.2052 [0.1866, 0.2223] (F1=0.1438 F2=0.2044 F3=0.2673)
+    recall normalitzat a 240 al dia: 0.4283 [0.3650, 0.4892] (F1=0.3175 F2=0.4175 F3=0.5500)
+    lift a 240 al dia: 385.9817 [342.3592, 425.9717] (F1=290.9544 F2=442.7529 F3=424.2378)
+    AP estandarditzada només amb l'ACH (sense interval): 0.2686 (0.1621 0.2940 0.3496)
+  e4_s4:2
+    AP estandarditzada: 0.2376 [0.2078, 0.2653] (F1=0.1712 F2=0.2448 F3=0.2967)
+    AP crua: 0.2390 [0.2039, 0.2765] (F1=0.1711 F2=0.2319 F3=0.3142)
+    lift de l'AP: 214.9920 [190.2183, 238.3876] (F1=156.7800 F2=245.8786 F3=242.3175)
+    precisió a 240 al dia: 0.4342 [0.3725, 0.4992] (F1=0.3550 F2=0.4200 F3=0.5275)
+    recall a 240 al dia: 0.2076 [0.1903, 0.2262] (F1=0.1608 F2=0.2056 F3=0.2564)
+    recall normalitzat a 240 al dia: 0.4342 [0.3725, 0.4992] (F1=0.3550 F2=0.4200 F3=0.5275)
+    lift a 240 al dia: 392.5353 [350.6394, 432.7752] (F1=325.3191 F2=445.4041 F3=406.8826)
+    AP estandarditzada només amb l'ACH (sense interval): 0.2730 (0.1910 0.2891 0.3389)
+  e4_s4:3
+    AP estandarditzada: 0.2531 [0.2219, 0.2816] (F1=0.2052 F2=0.2488 F3=0.3054)
+    AP crua: 0.2544 [0.2181, 0.2917] (F1=0.2051 F2=0.2358 F3=0.3223)
+    lift de l'AP: 228.8832 [202.5048, 252.4185] (F1=187.9510 F2=250.0993 F3=248.5992)
+    precisió a 240 al dia: 0.4717 [0.4033, 0.5350] (F1=0.4175 F2=0.4400 F3=0.5575)
+    recall a 240 al dia: 0.2252 [0.2046, 0.2409] (F1=0.1891 F2=0.2154 F3=0.2710)
+    recall normalitzat a 240 al dia: 0.4717 [0.4033, 0.5350] (F1=0.4175 F2=0.4400 F3=0.5575)
+    lift a 240 al dia: 426.4101 [379.7128, 465.2089] (F1=382.5936 F2=466.6138 F3=430.0228)
+    AP estandarditzada només amb l'ACH (sense interval): 0.2911 (0.2304 0.2939 0.3489)
+  e4_s4:4
+    AP estandarditzada: 0.2377 [0.2091, 0.2657] (F1=0.1715 F2=0.2281 F3=0.3135)
+    AP crua: 0.2386 [0.2040, 0.2754] (F1=0.1714 F2=0.2148 F3=0.3296)
+    lift de l'AP: 213.0438 [188.2092, 236.6270] (F1=157.0953 F2=227.7647 F3=254.2714)
+    precisió a 240 al dia: 0.4367 [0.3716, 0.4975] (F1=0.3500 F2=0.4075 F3=0.5525)
+    recall a 240 al dia: 0.2089 [0.1898, 0.2254] (F1=0.1586 F2=0.1995 F3=0.2685)
+    recall normalitzat a 240 al dia: 0.4367 [0.3716, 0.4975] (F1=0.3500 F2=0.4075 F3=0.5525)
+    lift a 240 al dia: 393.0171 [349.2524, 432.2199] (F1=320.7371 F2=432.1480 F3=426.1661)
+    AP estandarditzada només amb l'ACH (sense interval): 0.2727 (0.1915 0.2691 0.3573)
+  e4_s5:0
+    AP estandarditzada: 0.4381 [0.3982, 0.4724] (F1=0.4191 F2=0.4151 F3=0.4801)
+    AP crua: 0.4390 [0.3920, 0.4834] (F1=0.4190 F2=0.3986 F3=0.4994)
+    lift de l'AP: 397.3104 [364.8998, 428.0334] (F1=383.9744 F2=422.7112 F3=385.2456)
+    precisió a 240 al dia: 0.7123 [0.6398, 0.7793] (F1=0.7044 F2=0.6625 F3=0.7700)
+    recall a 240 al dia: 0.3392 [0.3243, 0.3521] (F1=0.3191 F2=0.3244 F3=0.3742)
+    recall normalitzat a 240 al dia: 0.7123 [0.6398, 0.7793] (F1=0.7044 F2=0.6625 F3=0.7700)
+    lift a 240 al dia: 647.3497 [597.6048, 693.2385] (F1=645.5442 F2=702.5719 F3=593.9329)
+    AP estandarditzada només amb l'ACH (sense interval): 0.5037 (0.4756 0.4903 0.5451)
+  e4_s5:1
+    AP estandarditzada: 0.4233 [0.3842, 0.4583] (F1=0.3806 F2=0.4102 F3=0.4791)
+    AP crua: 0.4240 [0.3786, 0.4665] (F1=0.3805 F2=0.3936 F3=0.4980)
+    lift de l'AP: 383.4090 [348.3562, 414.9463] (F1=348.7025 F2=417.3619 F3=384.1626)
+    precisió a 240 al dia: 0.6850 [0.6200, 0.7408] (F1=0.6200 F2=0.6800 F3=0.7550)
+    recall a 240 al dia: 0.3269 [0.3106, 0.3409] (F1=0.2809 F2=0.3329 F3=0.3670)
+    recall normalitzat a 240 al dia: 0.6850 [0.6200, 0.7408] (F1=0.6200 F2=0.6800 F3=0.7550)
+    lift a 240 al dia: 623.8854 [570.8392, 669.3432] (F1=568.1629 F2=721.1304 F3=582.3628)
+    AP estandarditzada només amb l'ACH (sense interval): 0.4859 (0.4297 0.4844 0.5437)
+  e4_s5:2
+    AP estandarditzada: 0.4203 [0.3815, 0.4572] (F1=0.3777 F2=0.4153 F3=0.4679)
+    AP crua: 0.4214 [0.3762, 0.4671] (F1=0.3776 F2=0.3987 F3=0.4879)
+    lift de l'AP: 381.7073 [348.6369, 411.9959] (F1=345.9893 F2=422.8250 F3=376.3077)
+    precisió a 240 al dia: 0.6833 [0.6196, 0.7538] (F1=0.6567 F2=0.6720 F3=0.7212)
+    recall a 240 al dia: 0.3257 [0.3131, 0.3406] (F1=0.2975 F2=0.3290 F3=0.3505)
+    recall normalitzat a 240 al dia: 0.6833 [0.6196, 0.7538] (F1=0.6567 F2=0.6720 F3=0.7213)
+    lift a 240 al dia: 623.5994 [579.3327, 669.8092] (F1=601.7846 F2=712.6835 F3=556.3300)
+    AP estandarditzada només amb l'ACH (sense interval): 0.4829 (0.4266 0.4904 0.5317)
+  e4_s5:3
+    AP estandarditzada: 0.4306 [0.3888, 0.4661] (F1=0.4082 F2=0.4113 F3=0.4725)
+    AP crua: 0.4317 [0.3845, 0.4760] (F1=0.4081 F2=0.3948 F3=0.4922)
+    lift de l'AP: 390.7778 [358.1295, 421.9749] (F1=373.9808 F2=418.6619 F3=379.6907)
+    precisió a 240 al dia: 0.7167 [0.6400, 0.7763] (F1=0.6875 F2=0.6975 F3=0.7650)
+    recall a 240 al dia: 0.3416 [0.3265, 0.3540] (F1=0.3114 F2=0.3415 F3=0.3718)
+    recall normalitzat a 240 al dia: 0.7167 [0.6400, 0.7763] (F1=0.6875 F2=0.6975 F3=0.7650)
+    lift a 240 al dia: 653.2615 [600.1496, 700.6104] (F1=630.0194 F2=739.6889 F3=590.0762)
+    AP estandarditzada només amb l'ACH (sense interval): 0.4951 (0.4625 0.4860 0.5367)
+  e4_s5:4
+    AP estandarditzada: 0.4359 [0.3970, 0.4712] (F1=0.3982 F2=0.4178 F3=0.4917)
+    AP crua: 0.4362 [0.3915, 0.4803] (F1=0.3981 F2=0.4002 F3=0.5102)
+    lift de l'AP: 394.2851 [360.8444, 425.9448] (F1=364.8474 F2=424.4397 F3=393.5681)
+    precisió a 240 al dia: 0.7173 [0.6524, 0.7720] (F1=0.7020 F2=0.6750 F3=0.7750)
+    recall a 240 al dia: 0.3417 [0.3269, 0.3542] (F1=0.3180 F2=0.3305 F3=0.3767)
+    recall normalitzat a 240 al dia: 0.7173 [0.6524, 0.7720] (F1=0.7020 F2=0.6750 F3=0.7750)
+    lift a 240 al dia: 652.3155 [601.4016, 697.6722] (F1=643.3289 F2=715.8280 F3=597.7896)
+    AP estandarditzada només amb l'ACH (sense interval): 0.5006 (0.4507 0.4934 0.5577)
+
+C. Sensibilitat al pressupost d'alertes (precisió, recall i recall normalitzat)
+  e3:0
+    240 al dia (k = 1200): precisió 0.4667 [0.3950, 0.5325], recall 0.2224 [0.2013, 0.2387], recall normalitzat 0.4667 [0.3950, 0.5325]
+    500 al dia (k = 2502): precisió 0.3078 [0.2622, 0.3517], recall 0.3058 [0.2779, 0.3286], recall normalitzat 0.3112 [0.2807, 0.3527]
+    1000 al dia (k = 5001): precisió 0.1954 [0.1666, 0.2258], recall 0.3881 [0.3578, 0.4165], recall normalitzat 0.3881 [0.3578, 0.4165]
+    2000 al dia (k = 10002): precisió 0.1178 [0.1019, 0.1362], recall 0.4673 [0.4363, 0.5013], recall normalitzat 0.4673 [0.4363, 0.5013]
+  e4:0
+    240 al dia (k = 1200): precisió 0.7200 [0.6437, 0.7808], recall 0.3434 [0.3288, 0.3557], recall normalitzat 0.7200 [0.6437, 0.7808]
+    500 al dia (k = 2502): precisió 0.4668 [0.3995, 0.5320], recall 0.4637 [0.4314, 0.4875], recall normalitzat 0.4721 [0.4328, 0.5325]
+    1000 al dia (k = 5001): precisió 0.2675 [0.2312, 0.3070], recall 0.5311 [0.4993, 0.5624], recall normalitzat 0.5311 [0.4993, 0.5624]
+    2000 al dia (k = 10002): precisió 0.1555 [0.1364, 0.1769], recall 0.6170 [0.5872, 0.6476], recall normalitzat 0.6170 [0.5872, 0.6476]
+  e4_s4:0
+    240 al dia (k = 1200): precisió 0.4783 [0.4083, 0.5458], recall 0.2282 [0.2083, 0.2456], recall normalitzat 0.4783 [0.4083, 0.5458]
+    500 al dia (k = 2502): precisió 0.3149 [0.2662, 0.3629], recall 0.3130 [0.2843, 0.3372], recall normalitzat 0.3185 [0.2874, 0.3633]
+    1000 al dia (k = 5001): precisió 0.1958 [0.1666, 0.2252], recall 0.3883 [0.3566, 0.4150], recall normalitzat 0.3883 [0.3566, 0.4150]
+    2000 al dia (k = 10002): precisió 0.1180 [0.1016, 0.1354], recall 0.4674 [0.4341, 0.4983], recall normalitzat 0.4674 [0.4341, 0.4983]
+  e4_s4:1
+    240 al dia (k = 1200): precisió 0.4283 [0.3650, 0.4892], recall 0.2052 [0.1866, 0.2223], recall normalitzat 0.4283 [0.3650, 0.4892]
+    500 al dia (k = 2502): precisió 0.2850 [0.2430, 0.3301], recall 0.2846 [0.2612, 0.3084], recall normalitzat 0.2886 [0.2640, 0.3305]
+    1000 al dia (k = 5001): precisió 0.1794 [0.1538, 0.2066], recall 0.3574 [0.3296, 0.3844], recall normalitzat 0.3574 [0.3296, 0.3844]
+    2000 al dia (k = 10002): precisió 0.1122 [0.0967, 0.1281], recall 0.4460 [0.4133, 0.4756], recall normalitzat 0.4460 [0.4133, 0.4756]
+  e4_s4:2
+    240 al dia (k = 1200): precisió 0.4342 [0.3725, 0.4992], recall 0.2076 [0.1903, 0.2262], recall normalitzat 0.4342 [0.3725, 0.4992]
+    500 al dia (k = 2502): precisió 0.2926 [0.2466, 0.3369], recall 0.2917 [0.2656, 0.3127], recall normalitzat 0.2961 [0.2671, 0.3381]
+    1000 al dia (k = 5001): precisió 0.1854 [0.1584, 0.2142], recall 0.3689 [0.3398, 0.3962], recall normalitzat 0.3689 [0.3398, 0.3962]
+    2000 al dia (k = 10002): precisió 0.1135 [0.0978, 0.1300], recall 0.4509 [0.4189, 0.4802], recall normalitzat 0.4509 [0.4189, 0.4802]
+  e4_s4:3
+    240 al dia (k = 1200): precisió 0.4717 [0.4033, 0.5350], recall 0.2252 [0.2046, 0.2409], recall normalitzat 0.4717 [0.4033, 0.5350]
+    500 al dia (k = 2502): precisió 0.3010 [0.2586, 0.3489], recall 0.2996 [0.2753, 0.3240], recall normalitzat 0.3045 [0.2772, 0.3489]
+    1000 al dia (k = 5001): precisió 0.1886 [0.1616, 0.2194], recall 0.3744 [0.3458, 0.4031], recall normalitzat 0.3744 [0.3458, 0.4031]
+    2000 al dia (k = 10002): precisió 0.1178 [0.1013, 0.1348], recall 0.4672 [0.4325, 0.4967], recall normalitzat 0.4672 [0.4325, 0.4967]
+  e4_s4:4
+    240 al dia (k = 1200): precisió 0.4367 [0.3716, 0.4975], recall 0.2089 [0.1898, 0.2254], recall normalitzat 0.4367 [0.3716, 0.4975]
+    500 al dia (k = 2502): precisió 0.2914 [0.2486, 0.3349], recall 0.2902 [0.2649, 0.3127], recall normalitzat 0.2948 [0.2679, 0.3353]
+    1000 al dia (k = 5001): precisió 0.1856 [0.1574, 0.2138], recall 0.3689 [0.3396, 0.3957], recall normalitzat 0.3689 [0.3396, 0.3957]
+    2000 al dia (k = 10002): precisió 0.1134 [0.0976, 0.1303], recall 0.4499 [0.4189, 0.4819], recall normalitzat 0.4499 [0.4189, 0.4819]
+  e4_s5:0
+    240 al dia (k = 1200): precisió 0.7123 [0.6398, 0.7793], recall 0.3392 [0.3243, 0.3521], recall normalitzat 0.7123 [0.6398, 0.7793]
+    500 al dia (k = 2502): precisió 0.4707 [0.4065, 0.5408], recall 0.4673 [0.4372, 0.4959], recall normalitzat 0.4759 [0.4382, 0.5408]
+    1000 al dia (k = 5001): precisió 0.2699 [0.2319, 0.3076], recall 0.5357 [0.5012, 0.5652], recall normalitzat 0.5357 [0.5012, 0.5652]
+    2000 al dia (k = 10002): precisió 0.1557 [0.1363, 0.1772], recall 0.6180 [0.5867, 0.6497], recall normalitzat 0.6180 [0.5867, 0.6497]
+  e4_s5:1
+    240 al dia (k = 1200): precisió 0.6850 [0.6200, 0.7408], recall 0.3269 [0.3106, 0.3409], recall normalitzat 0.6850 [0.6200, 0.7408]
+    500 al dia (k = 2502): precisió 0.4656 [0.4016, 0.5344], recall 0.4623 [0.4325, 0.4905], recall normalitzat 0.4709 [0.4336, 0.5352]
+    1000 al dia (k = 5001): precisió 0.2681 [0.2329, 0.3075], recall 0.5322 [0.5008, 0.5649], recall normalitzat 0.5322 [0.5008, 0.5649]
+    2000 al dia (k = 10002): precisió 0.1543 [0.1340, 0.1753], recall 0.6121 [0.5772, 0.6405], recall normalitzat 0.6121 [0.5772, 0.6405]
+  e4_s5:2
+    240 al dia (k = 1200): precisió 0.6833 [0.6196, 0.7538], recall 0.3257 [0.3131, 0.3406], recall normalitzat 0.6833 [0.6196, 0.7538]
+    500 al dia (k = 2502): precisió 0.4683 [0.4037, 0.5362], recall 0.4651 [0.4331, 0.4919], recall normalitzat 0.4736 [0.4343, 0.5364]
+    1000 al dia (k = 5001): precisió 0.2656 [0.2296, 0.3039], recall 0.5271 [0.4961, 0.5599], recall normalitzat 0.5271 [0.4961, 0.5599]
+    2000 al dia (k = 10002): precisió 0.1546 [0.1346, 0.1756], recall 0.6134 [0.5807, 0.6425], recall normalitzat 0.6134 [0.5807, 0.6425]
+  e4_s5:3
+    240 al dia (k = 1200): precisió 0.7167 [0.6400, 0.7763], recall 0.3416 [0.3265, 0.3540], recall normalitzat 0.7167 [0.6400, 0.7763]
+    500 al dia (k = 2502): precisió 0.4700 [0.4044, 0.5385], recall 0.4664 [0.4342, 0.4946], recall normalitzat 0.4752 [0.4346, 0.5397]
+    1000 al dia (k = 5001): precisió 0.2707 [0.2325, 0.3079], recall 0.5372 [0.5003, 0.5634], recall normalitzat 0.5372 [0.5003, 0.5634]
+    2000 al dia (k = 10002): precisió 0.1547 [0.1345, 0.1756], recall 0.6135 [0.5790, 0.6429], recall normalitzat 0.6135 [0.5790, 0.6429]
+  e4_s5:4
+    240 al dia (k = 1200): precisió 0.7173 [0.6524, 0.7720], recall 0.3417 [0.3269, 0.3542], recall normalitzat 0.7173 [0.6524, 0.7720]
+    500 al dia (k = 2502): precisió 0.4732 [0.4062, 0.5431], recall 0.4699 [0.4398, 0.4983], recall normalitzat 0.4786 [0.4403, 0.5435]
+    1000 al dia (k = 5001): precisió 0.2719 [0.2356, 0.3103], recall 0.5397 [0.5074, 0.5693], recall normalitzat 0.5397 [0.5074, 0.5693]
+    2000 al dia (k = 10002): precisió 0.1557 [0.1361, 0.1768], recall 0.6180 [0.5861, 0.6480], recall normalitzat 0.6180 [0.5861, 0.6480]
+
+D. Cost esperat (fals positiu 1, fals negatiu igual a la raó; cost relatiu < 1 és millor que no alertar)
+  e3:0
+    raó 10: llindar de validació, cost relatiu 0.761 [0.726, 0.803], alertes al dia 681 [621, 743], recall 0.341 [0.312, 0.368]; capacitat de 240 al dia, cost relatiu 0.803 [0.784, 0.829]
+    raó 50: llindar de validació, cost relatiu 0.577 [0.535, 0.627], alertes al dia 5106 [4795, 5420], recall 0.613 [0.582, 0.640]; capacitat de 240 al dia, cost relatiu 0.783 [0.766, 0.805]
+    raó 100: llindar de validació, cost relatiu 0.473 [0.435, 0.520], alertes al dia 8316 [7604, 9041], recall 0.686 [0.657, 0.711]; capacitat de 240 al dia, cost relatiu 0.780 [0.764, 0.802]
+    raó 500: llindar de validació, cost relatiu 0.249 [0.224, 0.276], alertes al dia 23407 [22151, 24683], recall 0.843 [0.823, 0.861]; capacitat de 240 al dia, cost relatiu 0.778 [0.762, 0.799]
+  e4:0
+    raó 10: llindar de validació, cost relatiu 0.590 [0.553, 0.631], alertes al dia 492 [446, 543], recall 0.462 [0.424, 0.495]; capacitat de 240 al dia, cost relatiu 0.670 [0.656, 0.687]
+    raó 50: llindar de validació, cost relatiu 0.432 [0.394, 0.477], alertes al dia 4894 [4644, 5126], recall 0.746 [0.718, 0.771]; capacitat de 240 al dia, cost relatiu 0.659 [0.647, 0.674]
+    raó 100: llindar de validació, cost relatiu 0.342 [0.308, 0.379], alertes al dia 6642 [6232, 7079], recall 0.782 [0.754, 0.806]; capacitat de 240 al dia, cost relatiu 0.658 [0.646, 0.673]
+    raó 500: llindar de validació, cost relatiu 0.213 [0.189, 0.241], alertes al dia 19340 [17863, 20732], recall 0.861 [0.840, 0.880]; capacitat de 240 al dia, cost relatiu 0.657 [0.645, 0.672]
+  e4_s4:0
+    raó 10: llindar de validació, cost relatiu 0.752 [0.719, 0.793], alertes al dia 575 [516, 644], recall 0.329 [0.300, 0.356]; capacitat de 240 al dia, cost relatiu 0.797 [0.776, 0.821]
+    raó 50: llindar de validació, cost relatiu 0.611 [0.565, 0.666], alertes al dia 4638 [4079, 5282], recall 0.565 [0.533, 0.593]; capacitat de 240 al dia, cost relatiu 0.777 [0.759, 0.798]
+    raó 100: llindar de validació, cost relatiu 0.488 [0.448, 0.537], alertes al dia 9196 [8447, 10094], recall 0.689 [0.660, 0.714]; capacitat de 240 al dia, cost relatiu 0.774 [0.757, 0.795]
+    raó 500: llindar de validació, cost relatiu 0.257 [0.232, 0.287], alertes al dia 26308 [24698, 27933], recall 0.845 [0.826, 0.863]; capacitat de 240 al dia, cost relatiu 0.772 [0.755, 0.792]
+  e4_s4:1
+    raó 10: llindar de validació, cost relatiu 0.786 [0.756, 0.822], alertes al dia 523 [474, 573], recall 0.289 [0.262, 0.314]; capacitat de 240 al dia, cost relatiu 0.822 [0.802, 0.844]
+    raó 50: llindar de validació, cost relatiu 0.589 [0.546, 0.639], alertes al dia 5388 [5010, 5803], recall 0.612 [0.581, 0.638]; capacitat de 240 al dia, cost relatiu 0.800 [0.783, 0.819]
+    raó 100: llindar de validació, cost relatiu 0.474 [0.435, 0.519], alertes al dia 10026 [9296, 10764], recall 0.717 [0.690, 0.740]; capacitat de 240 al dia, cost relatiu 0.798 [0.780, 0.817]
+    raó 500: llindar de validació, cost relatiu 0.250 [0.227, 0.278], alertes al dia 22591 [21139, 24249], recall 0.837 [0.817, 0.855]; capacitat de 240 al dia, cost relatiu 0.795 [0.778, 0.814]
+  e4_s4:2
+    raó 10: llindar de validació, cost relatiu 0.779 [0.743, 0.820], alertes al dia 693 [630, 760], recall 0.326 [0.297, 0.354]; capacitat de 240 al dia, cost relatiu 0.819 [0.797, 0.841]
+    raó 50: llindar de validació, cost relatiu 0.595 [0.552, 0.646], alertes al dia 5188 [4802, 5621], recall 0.600 [0.569, 0.626]; capacitat de 240 al dia, cost relatiu 0.798 [0.779, 0.816]
+    raó 100: llindar de validació, cost relatiu 0.471 [0.431, 0.520], alertes al dia 10013 [9298, 10784], recall 0.721 [0.694, 0.745]; capacitat de 240 al dia, cost relatiu 0.795 [0.776, 0.813]
+    raó 500: llindar de validació, cost relatiu 0.257 [0.233, 0.284], alertes al dia 18264 [17211, 19453], recall 0.814 [0.793, 0.834]; capacitat de 240 al dia, cost relatiu 0.793 [0.774, 0.810]
+  e4_s4:3
+    raó 10: llindar de validació, cost relatiu 0.783 [0.747, 0.829], alertes al dia 737 [647, 836], recall 0.330 [0.301, 0.356]; capacitat de 240 al dia, cost relatiu 0.800 [0.781, 0.825]
+    raó 50: llindar de validació, cost relatiu 0.602 [0.556, 0.660], alertes al dia 5001 [4442, 5628], recall 0.587 [0.555, 0.615]; capacitat de 240 al dia, cost relatiu 0.780 [0.763, 0.801]
+    raó 100: llindar de validació, cost relatiu 0.473 [0.435, 0.518], alertes al dia 7817 [7197, 8560], recall 0.676 [0.648, 0.703]; capacitat de 240 al dia, cost relatiu 0.777 [0.761, 0.798]
+    raó 500: llindar de validació, cost relatiu 0.254 [0.230, 0.282], alertes al dia 23026 [21709, 24419], recall 0.836 [0.816, 0.853]; capacitat de 240 al dia, cost relatiu 0.775 [0.760, 0.796]
+  e4_s4:4
+    raó 10: llindar de validació, cost relatiu 0.779 [0.749, 0.817], alertes al dia 536 [481, 592], recall 0.298 [0.270, 0.323]; capacitat de 240 al dia, cost relatiu 0.818 [0.798, 0.842]
+    raó 50: llindar de validació, cost relatiu 0.593 [0.551, 0.645], alertes al dia 5203 [4843, 5619], recall 0.602 [0.572, 0.628]; capacitat de 240 al dia, cost relatiu 0.796 [0.779, 0.817]
+    raó 100: llindar de validació, cost relatiu 0.471 [0.433, 0.518], alertes al dia 8911 [8146, 9817], recall 0.700 [0.673, 0.723]; capacitat de 240 al dia, cost relatiu 0.794 [0.777, 0.813]
+    raó 500: llindar de validació, cost relatiu 0.255 [0.230, 0.283], alertes al dia 31600 [29892, 33366], recall 0.869 [0.851, 0.885]; capacitat de 240 al dia, cost relatiu 0.792 [0.775, 0.811]
+  e4_s5:0
+    raó 10: llindar de validació, cost relatiu 0.586 [0.549, 0.626], alertes al dia 445 [404, 488], recall 0.457 [0.420, 0.490]; capacitat de 240 al dia, cost relatiu 0.674 [0.659, 0.693]
+    raó 50: llindar de validació, cost relatiu 0.433 [0.398, 0.477], alertes al dia 3455 [3305, 3596], recall 0.690 [0.658, 0.717]; capacitat de 240 al dia, cost relatiu 0.664 [0.650, 0.679]
+    raó 100: llindar de validació, cost relatiu 0.348 [0.316, 0.386], alertes al dia 7748 [7368, 8168], recall 0.798 [0.772, 0.819]; capacitat de 240 al dia, cost relatiu 0.662 [0.649, 0.677]
+    raó 500: llindar de validació, cost relatiu 0.216 [0.193, 0.243], alertes al dia 17371 [16218, 18542], recall 0.851 [0.830, 0.868]; capacitat de 240 al dia, cost relatiu 0.661 [0.648, 0.676]
+  e4_s5:1
+    raó 10: llindar de validació, cost relatiu 0.594 [0.555, 0.640], alertes al dia 657 [603, 715], recall 0.488 [0.449, 0.521]; capacitat de 240 al dia, cost relatiu 0.688 [0.674, 0.706]
+    raó 50: llindar de validació, cost relatiu 0.438 [0.400, 0.483], alertes al dia 4639 [4454, 4815], recall 0.732 [0.702, 0.756]; capacitat de 240 al dia, cost relatiu 0.676 [0.662, 0.693]
+    raó 100: llindar de validació, cost relatiu 0.347 [0.315, 0.383], alertes al dia 7059 [6760, 7388], recall 0.785 [0.758, 0.807]; capacitat de 240 al dia, cost relatiu 0.675 [0.661, 0.691]
+    raó 500: llindar de validació, cost relatiu 0.209 [0.187, 0.235], alertes al dia 14761 [13790, 15861], recall 0.848 [0.826, 0.866]; capacitat de 240 al dia, cost relatiu 0.673 [0.659, 0.690]
+  e4_s5:2
+    raó 10: llindar de validació, cost relatiu 0.587 [0.549, 0.631], alertes al dia 552 [510, 594], recall 0.475 [0.437, 0.509]; capacitat de 240 al dia, cost relatiu 0.689 [0.674, 0.704]
+    raó 50: llindar de validació, cost relatiu 0.431 [0.395, 0.474], alertes al dia 3896 [3728, 4048], recall 0.709 [0.678, 0.734]; capacitat de 240 al dia, cost relatiu 0.677 [0.662, 0.691]
+    raó 100: llindar de validació, cost relatiu 0.339 [0.306, 0.374], alertes al dia 7063 [6801, 7324], recall 0.793 [0.768, 0.816]; capacitat de 240 al dia, cost relatiu 0.676 [0.661, 0.689]
+    raó 500: llindar de validació, cost relatiu 0.207 [0.185, 0.233], alertes al dia 12646 [11827, 13564], recall 0.841 [0.819, 0.860]; capacitat de 240 al dia, cost relatiu 0.675 [0.660, 0.687]
+  e4_s5:3
+    raó 10: llindar de validació, cost relatiu 0.584 [0.546, 0.627], alertes al dia 510 [464, 559], recall 0.471 [0.432, 0.506]; capacitat de 240 al dia, cost relatiu 0.672 [0.659, 0.690]
+    raó 50: llindar de validació, cost relatiu 0.438 [0.401, 0.484], alertes al dia 3961 [3760, 4140], recall 0.705 [0.672, 0.731]; capacitat de 240 al dia, cost relatiu 0.661 [0.649, 0.676]
+    raó 100: llindar de validació, cost relatiu 0.342 [0.310, 0.378], alertes al dia 6463 [6214, 6712], recall 0.779 [0.753, 0.801]; capacitat de 240 al dia, cost relatiu 0.660 [0.647, 0.675]
+    raó 500: llindar de validació, cost relatiu 0.218 [0.195, 0.244], alertes al dia 16296 [15098, 17470], recall 0.845 [0.823, 0.862]; capacitat de 240 al dia, cost relatiu 0.659 [0.646, 0.674]
+  e4_s5:4
+    raó 10: llindar de validació, cost relatiu 0.580 [0.542, 0.623], alertes al dia 503 [461, 550], recall 0.473 [0.435, 0.507]; capacitat de 240 al dia, cost relatiu 0.672 [0.659, 0.688]
+    raó 50: llindar de validació, cost relatiu 0.433 [0.397, 0.476], alertes al dia 3563 [3431, 3698], recall 0.695 [0.664, 0.722]; capacitat de 240 al dia, cost relatiu 0.661 [0.648, 0.676]
+    raó 100: llindar de validació, cost relatiu 0.337 [0.306, 0.374], alertes al dia 6850 [6541, 7170], recall 0.790 [0.765, 0.813]; capacitat de 240 al dia, cost relatiu 0.660 [0.647, 0.675]
+    raó 500: llindar de validació, cost relatiu 0.206 [0.183, 0.231], alertes al dia 13205 [12483, 14028], recall 0.845 [0.824, 0.864]; capacitat de 240 al dia, cost relatiu 0.659 [0.646, 0.673]
+
+E. Recall per tipologia (micro, ponderat pels positius; la tipologia només serveix per avaluar)
+  e3:0
+    240 al dia: amb intent 0.353 [0.322, 0.379], sense intent 0.009 [0.003, 0.016]
+       BIPARTITE: 112 positius, recall 0.223 [0.157, 0.317]
+       CYCLE: 149 positius, recall 0.309 [0.224, 0.403]
+       FAN-IN: 159 positius, recall 0.421 [0.336, 0.497]
+       FAN-OUT: 148 positius, recall 0.419 [0.347, 0.522]
+       GATHER-SCATTER: 282 positius, recall 0.404 [0.335, 0.460]
+       RANDOM: 103 positius, recall 0.214 [0.080, 0.371]
+       SCATTER-GATHER: 313 positius, recall 0.396 [0.335, 0.453]
+       STACK: 297 positius, recall 0.306 [0.224, 0.377]
+       sense_tipologia: 960 positius, recall 0.009 [0.003, 0.016]
+    1000 al dia: amb intent 0.596 [0.566, 0.627], sense intent 0.047 [0.035, 0.063]
+       BIPARTITE: 112 positius, recall 0.509 [0.428, 0.615]
+       CYCLE: 149 positius, recall 0.591 [0.447, 0.710]
+       FAN-IN: 159 positius, recall 0.654 [0.557, 0.732]
+       FAN-OUT: 148 positius, recall 0.676 [0.610, 0.764]
+       GATHER-SCATTER: 282 positius, recall 0.599 [0.529, 0.667]
+       RANDOM: 103 positius, recall 0.534 [0.395, 0.659]
+       SCATTER-GATHER: 313 positius, recall 0.604 [0.539, 0.663]
+       STACK: 297 positius, recall 0.572 [0.494, 0.649]
+       sense_tipologia: 960 positius, recall 0.047 [0.035, 0.063]
+  e4:0
+    240 al dia: amb intent 0.543 [0.506, 0.584], sense intent 0.016 [0.007, 0.023]
+       BIPARTITE: 112 positius, recall 0.536 [0.426, 0.658]
+       CYCLE: 149 positius, recall 0.497 [0.373, 0.635]
+       FAN-IN: 159 positius, recall 0.585 [0.484, 0.660]
+       FAN-OUT: 148 positius, recall 0.574 [0.478, 0.724]
+       GATHER-SCATTER: 282 positius, recall 0.543 [0.475, 0.604]
+       RANDOM: 103 positius, recall 0.456 [0.295, 0.624]
+       SCATTER-GATHER: 313 positius, recall 0.556 [0.477, 0.633]
+       STACK: 297 positius, recall 0.549 [0.469, 0.625]
+       sense_tipologia: 960 positius, recall 0.016 [0.007, 0.023]
+    1000 al dia: amb intent 0.797 [0.773, 0.823], sense intent 0.097 [0.080, 0.119]
+       BIPARTITE: 112 positius, recall 0.804 [0.720, 0.872]
+       CYCLE: 149 positius, recall 0.738 [0.605, 0.876]
+       FAN-IN: 159 positius, recall 0.818 [0.734, 0.886]
+       FAN-OUT: 148 positius, recall 0.818 [0.750, 0.896]
+       GATHER-SCATTER: 282 positius, recall 0.798 [0.750, 0.848]
+       RANDOM: 103 positius, recall 0.777 [0.649, 0.883]
+       SCATTER-GATHER: 313 positius, recall 0.799 [0.737, 0.856]
+       STACK: 297 positius, recall 0.805 [0.762, 0.848]
+       sense_tipologia: 960 positius, recall 0.097 [0.080, 0.119]
+  e4_s4:0
+    240 al dia: amb intent 0.360 [0.329, 0.392], sense intent 0.013 [0.006, 0.020]
+       BIPARTITE: 112 positius, recall 0.223 [0.149, 0.318]
+       CYCLE: 149 positius, recall 0.309 [0.216, 0.420]
+       FAN-IN: 159 positius, recall 0.447 [0.362, 0.521]
+       FAN-OUT: 148 positius, recall 0.426 [0.335, 0.520]
+       GATHER-SCATTER: 282 positius, recall 0.426 [0.347, 0.482]
+       RANDOM: 103 positius, recall 0.252 [0.140, 0.378]
+       SCATTER-GATHER: 313 positius, recall 0.428 [0.379, 0.482]
+       STACK: 297 positius, recall 0.259 [0.190, 0.351]
+       sense_tipologia: 960 positius, recall 0.013 [0.006, 0.020]
+    1000 al dia: amb intent 0.592 [0.555, 0.627], sense intent 0.055 [0.040, 0.070]
+       BIPARTITE: 112 positius, recall 0.473 [0.382, 0.569]
+       CYCLE: 149 positius, recall 0.564 [0.432, 0.691]
+       FAN-IN: 159 positius, recall 0.654 [0.560, 0.727]
+       FAN-OUT: 148 positius, recall 0.682 [0.586, 0.785]
+       GATHER-SCATTER: 282 positius, recall 0.599 [0.531, 0.654]
+       RANDOM: 103 positius, recall 0.573 [0.442, 0.703]
+       SCATTER-GATHER: 313 positius, recall 0.668 [0.603, 0.721]
+       STACK: 297 positius, recall 0.495 [0.408, 0.581]
+       sense_tipologia: 960 positius, recall 0.055 [0.040, 0.070]
+  e4_s4:1
+    240 al dia: amb intent 0.324 [0.295, 0.354], sense intent 0.008 [0.003, 0.015]
+       BIPARTITE: 112 positius, recall 0.205 [0.136, 0.287]
+       CYCLE: 149 positius, recall 0.302 [0.211, 0.422]
+       FAN-IN: 159 positius, recall 0.403 [0.315, 0.482]
+       FAN-OUT: 148 positius, recall 0.385 [0.291, 0.519]
+       GATHER-SCATTER: 282 positius, recall 0.351 [0.288, 0.413]
+       RANDOM: 103 positius, recall 0.214 [0.110, 0.339]
+       SCATTER-GATHER: 313 positius, recall 0.345 [0.284, 0.404]
+       STACK: 297 positius, recall 0.296 [0.221, 0.366]
+       sense_tipologia: 960 positius, recall 0.008 [0.003, 0.015]
+    1000 al dia: amb intent 0.545 [0.511, 0.579], sense intent 0.047 [0.033, 0.063]
+       BIPARTITE: 112 positius, recall 0.438 [0.333, 0.547]
+       CYCLE: 149 positius, recall 0.550 [0.419, 0.692]
+       FAN-IN: 159 positius, recall 0.616 [0.524, 0.702]
+       FAN-OUT: 148 positius, recall 0.608 [0.508, 0.732]
+       GATHER-SCATTER: 282 positius, recall 0.546 [0.479, 0.598]
+       RANDOM: 103 positius, recall 0.524 [0.385, 0.659]
+       SCATTER-GATHER: 313 positius, recall 0.565 [0.493, 0.634]
+       STACK: 297 positius, recall 0.498 [0.419, 0.586]
+       sense_tipologia: 960 positius, recall 0.047 [0.033, 0.063]
+  e4_s4:2
+    240 al dia: amb intent 0.325 [0.299, 0.356], sense intent 0.014 [0.006, 0.021]
+       BIPARTITE: 112 positius, recall 0.188 [0.114, 0.272]
+       CYCLE: 149 positius, recall 0.282 [0.182, 0.395]
+       FAN-IN: 159 positius, recall 0.440 [0.341, 0.513]
+       FAN-OUT: 148 positius, recall 0.358 [0.280, 0.470]
+       GATHER-SCATTER: 282 positius, recall 0.355 [0.288, 0.422]
+       RANDOM: 103 positius, recall 0.204 [0.090, 0.333]
+       SCATTER-GATHER: 313 positius, recall 0.364 [0.301, 0.422]
+       STACK: 297 positius, recall 0.293 [0.226, 0.376]
+       sense_tipologia: 960 positius, recall 0.014 [0.006, 0.021]
+    1000 al dia: amb intent 0.559 [0.523, 0.591], sense intent 0.056 [0.041, 0.072]
+       BIPARTITE: 112 positius, recall 0.509 [0.415, 0.589]
+       CYCLE: 149 positius, recall 0.564 [0.422, 0.690]
+       FAN-IN: 159 positius, recall 0.635 [0.529, 0.712]
+       FAN-OUT: 148 positius, recall 0.581 [0.487, 0.703]
+       GATHER-SCATTER: 282 positius, recall 0.553 [0.498, 0.616]
+       RANDOM: 103 positius, recall 0.485 [0.347, 0.638]
+       SCATTER-GATHER: 313 positius, recall 0.594 [0.515, 0.668]
+       STACK: 297 positius, recall 0.515 [0.427, 0.602]
+       sense_tipologia: 960 positius, recall 0.056 [0.041, 0.072]
+  e4_s4:3
+    240 al dia: amb intent 0.357 [0.326, 0.385], sense intent 0.008 [0.003, 0.016]
+       BIPARTITE: 112 positius, recall 0.205 [0.135, 0.286]
+       CYCLE: 149 positius, recall 0.336 [0.232, 0.450]
+       FAN-IN: 159 positius, recall 0.440 [0.340, 0.521]
+       FAN-OUT: 148 positius, recall 0.426 [0.341, 0.527]
+       GATHER-SCATTER: 282 positius, recall 0.411 [0.343, 0.471]
+       RANDOM: 103 positius, recall 0.233 [0.114, 0.365]
+       SCATTER-GATHER: 313 positius, recall 0.415 [0.348, 0.466]
+       STACK: 297 positius, recall 0.276 [0.212, 0.347]
+       sense_tipologia: 960 positius, recall 0.008 [0.003, 0.016]
+    1000 al dia: amb intent 0.569 [0.537, 0.605], sense intent 0.055 [0.042, 0.073]
+       BIPARTITE: 112 positius, recall 0.429 [0.350, 0.527]
+       CYCLE: 149 positius, recall 0.557 [0.426, 0.689]
+       FAN-IN: 159 positius, recall 0.679 [0.577, 0.766]
+       FAN-OUT: 148 positius, recall 0.642 [0.569, 0.755]
+       GATHER-SCATTER: 282 positius, recall 0.578 [0.521, 0.644]
+       RANDOM: 103 positius, recall 0.485 [0.346, 0.620]
+       SCATTER-GATHER: 313 positius, recall 0.617 [0.554, 0.672]
+       STACK: 297 positius, recall 0.505 [0.418, 0.587]
+       sense_tipologia: 960 positius, recall 0.055 [0.042, 0.073]
+  e4_s4:4
+    240 al dia: amb intent 0.331 [0.301, 0.361], sense intent 0.007 [0.003, 0.014]
+       BIPARTITE: 112 positius, recall 0.179 [0.114, 0.265]
+       CYCLE: 149 positius, recall 0.315 [0.215, 0.433]
+       FAN-IN: 159 positius, recall 0.390 [0.310, 0.467]
+       FAN-OUT: 148 positius, recall 0.378 [0.283, 0.505]
+       GATHER-SCATTER: 282 positius, recall 0.379 [0.314, 0.440]
+       RANDOM: 103 positius, recall 0.262 [0.141, 0.394]
+       SCATTER-GATHER: 313 positius, recall 0.374 [0.314, 0.431]
+       STACK: 297 positius, recall 0.273 [0.205, 0.345]
+       sense_tipologia: 960 positius, recall 0.007 [0.003, 0.014]
+    1000 al dia: amb intent 0.561 [0.527, 0.594], sense intent 0.053 [0.036, 0.066]
+       BIPARTITE: 112 positius, recall 0.482 [0.381, 0.581]
+       CYCLE: 149 positius, recall 0.577 [0.441, 0.711]
+       FAN-IN: 159 positius, recall 0.610 [0.523, 0.674]
+       FAN-OUT: 148 positius, recall 0.622 [0.510, 0.768]
+       GATHER-SCATTER: 282 positius, recall 0.585 [0.525, 0.635]
+       RANDOM: 103 positius, recall 0.505 [0.349, 0.660]
+       SCATTER-GATHER: 313 positius, recall 0.588 [0.514, 0.653]
+       STACK: 297 positius, recall 0.495 [0.420, 0.596]
+       sense_tipologia: 960 positius, recall 0.053 [0.036, 0.066]
+  e4_s5:0
+    240 al dia: amb intent 0.539 [0.503, 0.580], sense intent 0.013 [0.006, 0.020]
+       BIPARTITE: 112 positius, recall 0.560 [0.438, 0.670]
+       CYCLE: 149 positius, recall 0.539 [0.387, 0.699]
+       FAN-IN: 159 positius, recall 0.524 [0.424, 0.609]
+       FAN-OUT: 148 positius, recall 0.561 [0.468, 0.680]
+       GATHER-SCATTER: 282 positius, recall 0.532 [0.462, 0.610]
+       RANDOM: 103 positius, recall 0.450 [0.270, 0.624]
+       SCATTER-GATHER: 313 positius, recall 0.531 [0.442, 0.603]
+       STACK: 297 positius, recall 0.575 [0.500, 0.648]
+       sense_tipologia: 960 positius, recall 0.013 [0.006, 0.020]
+    1000 al dia: amb intent 0.794 [0.769, 0.820], sense intent 0.114 [0.094, 0.134]
+       BIPARTITE: 112 positius, recall 0.821 [0.726, 0.887]
+       CYCLE: 149 positius, recall 0.765 [0.615, 0.905]
+       FAN-IN: 159 positius, recall 0.761 [0.678, 0.832]
+       FAN-OUT: 148 positius, recall 0.797 [0.735, 0.874]
+       GATHER-SCATTER: 282 positius, recall 0.773 [0.723, 0.826]
+       RANDOM: 103 positius, recall 0.806 [0.696, 0.894]
+       SCATTER-GATHER: 313 positius, recall 0.834 [0.776, 0.877]
+       STACK: 297 positius, recall 0.788 [0.738, 0.836]
+       sense_tipologia: 960 positius, recall 0.114 [0.094, 0.134]
+  e4_s5:1
+    240 al dia: amb intent 0.518 [0.475, 0.563], sense intent 0.013 [0.006, 0.022]
+       BIPARTITE: 112 positius, recall 0.509 [0.386, 0.635]
+       CYCLE: 149 positius, recall 0.483 [0.336, 0.648]
+       FAN-IN: 159 positius, recall 0.535 [0.437, 0.609]
+       FAN-OUT: 148 positius, recall 0.574 [0.480, 0.680]
+       GATHER-SCATTER: 282 positius, recall 0.493 [0.428, 0.571]
+       RANDOM: 103 positius, recall 0.398 [0.241, 0.585]
+       SCATTER-GATHER: 313 positius, recall 0.521 [0.436, 0.592]
+       STACK: 297 positius, recall 0.566 [0.483, 0.652]
+       sense_tipologia: 960 positius, recall 0.013 [0.006, 0.022]
+    1000 al dia: amb intent 0.792 [0.767, 0.818], sense intent 0.107 [0.090, 0.134]
+       BIPARTITE: 112 positius, recall 0.812 [0.718, 0.888]
+       CYCLE: 149 positius, recall 0.765 [0.629, 0.896]
+       FAN-IN: 159 positius, recall 0.761 [0.672, 0.825]
+       FAN-OUT: 148 positius, recall 0.824 [0.757, 0.885]
+       GATHER-SCATTER: 282 positius, recall 0.801 [0.741, 0.843]
+       RANDOM: 103 positius, recall 0.757 [0.663, 0.858]
+       SCATTER-GATHER: 313 positius, recall 0.808 [0.745, 0.860]
+       STACK: 297 positius, recall 0.785 [0.736, 0.841]
+       sense_tipologia: 960 positius, recall 0.107 [0.090, 0.134]
+  e4_s5:2
+    240 al dia: amb intent 0.516 [0.481, 0.557], sense intent 0.015 [0.008, 0.024]
+       BIPARTITE: 112 positius, recall 0.566 [0.434, 0.687]
+       CYCLE: 149 positius, recall 0.534 [0.373, 0.688]
+       FAN-IN: 159 positius, recall 0.483 [0.410, 0.565]
+       FAN-OUT: 148 positius, recall 0.504 [0.424, 0.606]
+       GATHER-SCATTER: 282 positius, recall 0.509 [0.436, 0.588]
+       RANDOM: 103 positius, recall 0.450 [0.265, 0.621]
+       SCATTER-GATHER: 313 positius, recall 0.493 [0.428, 0.559]
+       STACK: 297 positius, recall 0.563 [0.498, 0.648]
+       sense_tipologia: 960 positius, recall 0.015 [0.008, 0.024]
+    1000 al dia: amb intent 0.780 [0.757, 0.807], sense intent 0.114 [0.095, 0.135]
+       BIPARTITE: 112 positius, recall 0.795 [0.693, 0.888]
+       CYCLE: 149 positius, recall 0.732 [0.584, 0.881]
+       FAN-IN: 159 positius, recall 0.742 [0.655, 0.816]
+       FAN-OUT: 148 positius, recall 0.791 [0.721, 0.867]
+       GATHER-SCATTER: 282 positius, recall 0.780 [0.734, 0.827]
+       RANDOM: 103 positius, recall 0.755 [0.646, 0.864]
+       SCATTER-GATHER: 313 positius, recall 0.799 [0.755, 0.842]
+       STACK: 297 positius, recall 0.801 [0.747, 0.847]
+       sense_tipologia: 960 positius, recall 0.114 [0.095, 0.135]
+  e4_s5:3
+    240 al dia: amb intent 0.542 [0.499, 0.583], sense intent 0.014 [0.006, 0.021]
+       BIPARTITE: 112 positius, recall 0.554 [0.433, 0.665]
+       CYCLE: 149 positius, recall 0.537 [0.382, 0.701]
+       FAN-IN: 159 positius, recall 0.535 [0.458, 0.614]
+       FAN-OUT: 148 positius, recall 0.561 [0.490, 0.667]
+       GATHER-SCATTER: 282 positius, recall 0.525 [0.459, 0.604]
+       RANDOM: 103 positius, recall 0.437 [0.264, 0.595]
+       SCATTER-GATHER: 313 positius, recall 0.543 [0.449, 0.618]
+       STACK: 297 positius, recall 0.586 [0.506, 0.656]
+       sense_tipologia: 960 positius, recall 0.014 [0.006, 0.021]
+    1000 al dia: amb intent 0.795 [0.766, 0.818], sense intent 0.116 [0.093, 0.135]
+       BIPARTITE: 112 positius, recall 0.821 [0.707, 0.909]
+       CYCLE: 149 positius, recall 0.765 [0.632, 0.899]
+       FAN-IN: 159 positius, recall 0.767 [0.670, 0.832]
+       FAN-OUT: 148 positius, recall 0.838 [0.764, 0.897]
+       GATHER-SCATTER: 282 positius, recall 0.780 [0.725, 0.824]
+       RANDOM: 103 positius, recall 0.757 [0.662, 0.855]
+       SCATTER-GATHER: 313 positius, recall 0.818 [0.758, 0.860]
+       STACK: 297 positius, recall 0.798 [0.745, 0.842]
+       sense_tipologia: 960 positius, recall 0.116 [0.093, 0.135]
+  e4_s5:4
+    240 al dia: amb intent 0.544 [0.499, 0.592], sense intent 0.012 [0.005, 0.019]
+       BIPARTITE: 112 positius, recall 0.569 [0.432, 0.704]
+       CYCLE: 149 positius, recall 0.558 [0.408, 0.720]
+       FAN-IN: 159 positius, recall 0.510 [0.405, 0.591]
+       FAN-OUT: 148 positius, recall 0.567 [0.492, 0.684]
+       GATHER-SCATTER: 282 positius, recall 0.542 [0.470, 0.627]
+       RANDOM: 103 positius, recall 0.481 [0.302, 0.655]
+       SCATTER-GATHER: 313 positius, recall 0.522 [0.443, 0.593]
+       STACK: 297 positius, recall 0.579 [0.493, 0.663]
+       sense_tipologia: 960 positius, recall 0.012 [0.005, 0.019]
+    1000 al dia: amb intent 0.799 [0.774, 0.824], sense intent 0.116 [0.097, 0.138]
+       BIPARTITE: 112 positius, recall 0.821 [0.722, 0.890]
+       CYCLE: 149 positius, recall 0.772 [0.632, 0.899]
+       FAN-IN: 159 positius, recall 0.748 [0.668, 0.812]
+       FAN-OUT: 148 positius, recall 0.804 [0.735, 0.888]
+       GATHER-SCATTER: 282 positius, recall 0.795 [0.744, 0.840]
+       RANDOM: 103 positius, recall 0.767 [0.673, 0.885]
+       SCATTER-GATHER: 313 positius, recall 0.821 [0.763, 0.869]
+       STACK: 297 positius, recall 0.818 [0.773, 0.862]
+       sense_tipologia: 960 positius, recall 0.116 [0.097, 0.138]
+
+F. Llindar de validació de 240 alertes al dia aplicat sense canvis a la prova (deriva del volum)
+  e3:0: alertes al dia 246 [216, 278] (F1=202 F2=188 F3=347), precisió 0.463 [0.406, 0.525], recall 0.224 [0.199, 0.245]
+  e4:0: alertes al dia 235 [205, 265] (F1=268 F2=171 F3=267), precisió 0.723 [0.675, 0.768], recall 0.335 [0.303, 0.365]
+  e4_s4:0: alertes al dia 236 [209, 265] (F1=211 F2=182 F3=316), precisió 0.485 [0.429, 0.543], recall 0.228 [0.202, 0.251]
+  e4_s4:1: alertes al dia 226 [199, 254] (F1=179 F2=186 F3=313), precisió 0.438 [0.379, 0.501], recall 0.202 [0.180, 0.224]
+  e4_s4:2: alertes al dia 231 [204, 260] (F1=184 F2=199 F3=311), precisió 0.445 [0.381, 0.506], recall 0.208 [0.183, 0.229]
+  e4_s4:3: alertes al dia 236 [209, 267] (F1=185 F2=190 F3=335), precisió 0.472 [0.414, 0.533], recall 0.222 [0.197, 0.244]
+  e4_s4:4: alertes al dia 227 [200, 255] (F1=188 F2=186 F3=307), precisió 0.438 [0.378, 0.503], recall 0.203 [0.178, 0.224]
+  e4_s5:0: alertes al dia 237 [208, 267] (F1=272 F2=172 F3=267), precisió 0.707 [0.659, 0.750], recall 0.330 [0.300, 0.360]
+  e4_s5:1: alertes al dia 232 [204, 263] (F1=254 F2=175 F3=268), precisió 0.683 [0.633, 0.730], recall 0.313 [0.282, 0.342]
+  e4_s5:2: alertes al dia 268 [236, 303] (F1=335 F2=211 F3=258), precisió 0.672 [0.623, 0.717], recall 0.351 [0.316, 0.384]
+  e4_s5:3: alertes al dia 238 [208, 270] (F1=269 F2=179 F3=266), precisió 0.717 [0.668, 0.762], recall 0.336 [0.305, 0.367]
+  e4_s5:4: alertes al dia 240 [209, 271] (F1=279 F2=175 F3=265), precisió 0.724 [0.679, 0.768], recall 0.342 [0.310, 0.372]
+
+G. Diferències aparellades respecte de e4:0 (model menys referència; interval del 95 %)
+  (cal una segona llavor del model de referència per a la regla placebo)
+  e3:0 menys e4:0
+    ap_std: -0.1784 [-0.1974, -0.1579], P(model > referència) = 0.00; real
+    precisio240: -0.2533 [-0.2862, -0.2233], P(model > referència) = 0.00; real
+    recall240: -0.1209 [-0.1400, -0.1052], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2533 [-0.2862, -0.2233], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1708 [+0.1524, +0.1878], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1317 [+0.1146, +0.1513], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1221 [+0.1063, +0.1414], P(model > referència) = 1.00; real
+  e4_s4:0 menys e4:0
+    ap_std: -0.1755 [-0.1987, -0.1531], P(model > referència) = 0.00; real
+    precisio240: -0.2417 [-0.2745, -0.2067], P(model > referència) = 0.00; real
+    recall240: -0.1152 [-0.1322, -0.0975], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2417 [-0.2745, -0.2067], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1625 [+0.1407, +0.1846], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1462 [+0.1281, +0.1668], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1163 [+0.0985, +0.1336], P(model > referència) = 1.00; real
+  e4_s4:1 menys e4:0
+    ap_std: -0.2022 [-0.2220, -0.1800], P(model > referència) = 0.00; real
+    precisio240: -0.2917 [-0.3235, -0.2575], P(model > referència) = 0.00; real
+    recall240: -0.1382 [-0.1541, -0.1226], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2917 [-0.3235, -0.2575], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1963 [+0.1747, +0.2154], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1329 [+0.1170, +0.1502], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1396 [+0.1238, +0.1557], P(model > referència) = 1.00; real
+  e4_s4:2 menys e4:0
+    ap_std: -0.1986 [-0.2191, -0.1764], P(model > referència) = 0.00; real
+    precisio240: -0.2858 [-0.3142, -0.2517], P(model > referència) = 0.00; real
+    recall240: -0.1358 [-0.1498, -0.1190], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2858 [-0.3142, -0.2517], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1889 [+0.1691, +0.2085], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1295 [+0.1137, +0.1489], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1371 [+0.1202, +0.1513], P(model > referència) = 1.00; real
+  e4_s4:3 menys e4:0
+    ap_std: -0.1831 [-0.2043, -0.1616], P(model > referència) = 0.00; real
+    precisio240: -0.2483 [-0.2801, -0.2178], P(model > referència) = 0.00; real
+    recall240: -0.1182 [-0.1350, -0.1032], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2483 [-0.2801, -0.2178], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1936 [+0.1699, +0.2189], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1310 [+0.1125, +0.1496], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1194 [+0.1042, +0.1363], P(model > referència) = 1.00; real
+  e4_s4:4 menys e4:0
+    ap_std: -0.1985 [-0.2185, -0.1768], P(model > referència) = 0.00; real
+    precisio240: -0.2833 [-0.3142, -0.2494], P(model > referència) = 0.00; real
+    recall240: -0.1345 [-0.1502, -0.1188], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.2833 [-0.3142, -0.2494], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.1896 [+0.1682, +0.2097], P(model > referència) = 1.00; real
+    cost_relatiu_r100: +0.1296 [+0.1113, +0.1500], P(model > referència) = 1.00; real
+    cost_capacitat_r100: +0.1359 [+0.1200, +0.1517], P(model > referència) = 1.00; real
+  e4_s5:0 menys e4:0
+    ap_std: +0.0019 [-0.0118, +0.0146], P(model > referència) = 0.60; no es distingeix
+    precisio240: -0.0077 [-0.0317, +0.0145], P(model > referència) = 0.23; no es distingeix
+    recall240: -0.0041 [-0.0157, +0.0064], P(model > referència) = 0.20; no es distingeix
+    recall_normalitzat240: -0.0077 [-0.0317, +0.0145], P(model > referència) = 0.23; no es distingeix
+    cost_relatiu_r10: -0.0043 [-0.0178, +0.0080], P(model > referència) = 0.25; no es distingeix
+    cost_relatiu_r100: +0.0069 [-0.0038, +0.0189], P(model > referència) = 0.89; no es distingeix
+    cost_capacitat_r100: +0.0042 [-0.0064, +0.0159], P(model > referència) = 0.80; no es distingeix
+  e4_s5:1 menys e4:0
+    ap_std: -0.0129 [-0.0273, +0.0002], P(model > referència) = 0.03; no es distingeix
+    precisio240: -0.0350 [-0.0631, -0.0092], P(model > referència) = 0.00; real
+    recall240: -0.0165 [-0.0290, -0.0049], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.0350 [-0.0631, -0.0092], P(model > referència) = 0.00; real
+    cost_relatiu_r10: +0.0041 [-0.0095, +0.0191], P(model > referència) = 0.73; no es distingeix
+    cost_relatiu_r100: +0.0054 [-0.0050, +0.0176], P(model > referència) = 0.84; no es distingeix
+    cost_capacitat_r100: +0.0166 [+0.0049, +0.0293], P(model > referència) = 1.00; real
+  e4_s5:2 menys e4:0
+    ap_std: -0.0159 [-0.0323, -0.0011], P(model > referència) = 0.02; real
+    precisio240: -0.0367 [-0.0607, -0.0064], P(model > referència) = 0.00; real
+    recall240: -0.0177 [-0.0281, -0.0035], P(model > referència) = 0.00; real
+    recall_normalitzat240: -0.0367 [-0.0607, -0.0064], P(model > referència) = 0.00; real
+    cost_relatiu_r10: -0.0029 [-0.0184, +0.0121], P(model > referència) = 0.36; no es distingeix
+    cost_relatiu_r100: -0.0030 [-0.0138, +0.0076], P(model > referència) = 0.30; no es distingeix
+    cost_capacitat_r100: +0.0179 [+0.0035, +0.0283], P(model > referència) = 1.00; real
+  e4_s5:3 menys e4:0
+    ap_std: -0.0055 [-0.0182, +0.0064], P(model > referència) = 0.20; no es distingeix
+    precisio240: -0.0033 [-0.0276, +0.0154], P(model > referència) = 0.30; no es distingeix
+    recall240: -0.0018 [-0.0130, +0.0076], P(model > referència) = 0.30; no es distingeix
+    recall_normalitzat240: -0.0033 [-0.0276, +0.0154], P(model > referència) = 0.30; no es distingeix
+    cost_relatiu_r10: -0.0063 [-0.0180, +0.0060], P(model > referència) = 0.15; no es distingeix
+    cost_relatiu_r100: -0.0000 [-0.0122, +0.0128], P(model > referència) = 0.52; no es distingeix
+    cost_capacitat_r100: +0.0018 [-0.0077, +0.0131], P(model > referència) = 0.70; no es distingeix
+  e4_s5:4 menys e4:0
+    ap_std: -0.0003 [-0.0150, +0.0148], P(model > referència) = 0.47; no es distingeix
+    precisio240: -0.0027 [-0.0314, +0.0198], P(model > referència) = 0.33; no es distingeix
+    recall240: -0.0017 [-0.0146, +0.0095], P(model > referència) = 0.31; no es distingeix
+    recall_normalitzat240: -0.0027 [-0.0314, +0.0198], P(model > referència) = 0.33; no es distingeix
+    cost_relatiu_r10: -0.0100 [-0.0241, +0.0038], P(model > referència) = 0.08; no es distingeix
+    cost_relatiu_r100: -0.0041 [-0.0157, +0.0079], P(model > referència) = 0.26; no es distingeix
+    cost_capacitat_r100: +0.0017 [-0.0096, +0.0147], P(model > referència) = 0.69; no es distingeix
+
+H. Eficiència
+  e3:0: entrenament 186.2 s, puntuació 1861793 files per segon, arbres [154,107,258], mida 1.45 MB, kg de CO2 1.95e-03, recall normalitzat a 240 0.4667 [0.3950, 0.5325]
+  e4:0: entrenament 168.7 s, puntuació 901523 files per segon, arbres [33,178,370], mida 2.66 MB, kg de CO2 1.79e-03, recall normalitzat a 240 0.7200 [0.6437, 0.7808]
+  e4_s4:0: entrenament 211.9 s, puntuació 870318 files per segon, arbres [670,346,213], mida 4.29 MB, kg de CO2 2.26e-03, recall normalitzat a 240 0.4783 [0.4083, 0.5458]
+  e4_s4:1: entrenament 13.7 s, puntuació 2482025 files per segon, arbres [52,161,157], mida 1.25 MB, kg de CO2 1.07e-04, recall normalitzat a 240 0.4283 [0.3650, 0.4892]
+  e4_s4:2: entrenament 13.2 s, puntuació 2735804 files per segon, arbres [92,210,62], mida 1.19 MB, kg de CO2 1.01e-04, recall normalitzat a 240 0.4342 [0.3725, 0.4992]
+  e4_s4:3: entrenament 17.1 s, puntuació 2333563 files per segon, arbres [168,273,270], mida 1.82 MB, kg de CO2 1.45e-04, recall normalitzat a 240 0.4717 [0.4033, 0.5350]
+  e4_s4:4: entrenament 13.1 s, puntuació 2778134 files per segon, arbres [124,117,104], mida 1.07 MB, kg de CO2 1.02e-04, recall normalitzat a 240 0.4367 [0.3716, 0.4975]
+  e4_s5:0: entrenament 122.7 s, puntuació 1972274 files per segon, arbres [47,49,112], mida 0.82 MB, kg de CO2 1.27e-03, recall normalitzat a 240 0.7123 [0.6398, 0.7793]
+  e4_s5:1: entrenament 11.5 s, puntuació 2856786 files per segon, arbres [55,43,150], mida 1.01 MB, kg de CO2 8.42e-05, recall normalitzat a 240 0.6850 [0.6200, 0.7408]
+  e4_s5:2: entrenament 10.8 s, puntuació 2690416 files per segon, arbres [38,35,130], mida 0.90 MB, kg de CO2 7.69e-05, recall normalitzat a 240 0.6833 [0.6196, 0.7538]
+  e4_s5:3: entrenament 11.0 s, puntuació 3210466 files per segon, arbres [54,44,141], mida 0.96 MB, kg de CO2 7.96e-05, recall normalitzat a 240 0.7167 [0.6400, 0.7763]
+  e4_s5:4: entrenament 11.2 s, puntuació 2737233 files per segon, arbres [38,55,142], mida 0.97 MB, kg de CO2 8.12e-05, recall normalitzat a 240 0.7173 [0.6524, 0.7720]
+
+I. Tram final (política d'informar de tots dos): AP de l'últim plec amb el tram i sense
+  e3:0: AP del nucli 0.3158, AP amb el tram final 0.5525 (tram: 1108 files, 655 positius)
+  e4:0: AP del nucli 0.5129, AP amb el tram final 0.6865 (tram: 1108 files, 655 positius)
+  e4_s4:0: AP del nucli 0.3288, AP amb el tram final 0.5540 (tram: 1108 files, 655 positius)
+  e4_s4:1: AP del nucli 0.3231, AP amb el tram final 0.5593 (tram: 1108 files, 655 positius)
+  e4_s4:2: AP del nucli 0.3142, AP amb el tram final 0.5423 (tram: 1108 files, 655 positius)
+  e4_s4:3: AP del nucli 0.3223, AP amb el tram final 0.5525 (tram: 1108 files, 655 positius)
+  e4_s4:4: AP del nucli 0.3296, AP amb el tram final 0.5559 (tram: 1108 files, 655 positius)
+  e4_s5:0: AP del nucli 0.4994, AP amb el tram final 0.6684 (tram: 1108 files, 655 positius)
+  e4_s5:1: AP del nucli 0.4980, AP amb el tram final 0.6658 (tram: 1108 files, 655 positius)
+  e4_s5:2: AP del nucli 0.4879, AP amb el tram final 0.6562 (tram: 1108 files, 655 positius)
+  e4_s5:3: AP del nucli 0.4922, AP amb el tram final 0.6584 (tram: 1108 files, 655 positius)
+  e4_s5:4: AP del nucli 0.5102, AP amb el tram final 0.6730 (tram: 1108 files, 655 positius)

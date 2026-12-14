@@ -411,3 +411,141 @@ entrades:
     dispositiu cpu l''estudi d''Optuna reprodueix l''antic prova a prova («bloc5 diagnostic-escala»).'
   data_registre: '2026-12-14'
   empremta: 94d12ce3e9fb2420a5524a065ffa68b3e1a2be6eee875e3d5ef5c4d2f62ba39a
+- id: D12
+  titol: Sensibilitats S1, S2 i S3 de l'E3 i l'E4
+  data_original: '2026-11-25'
+  commit_original: 30f2611
+  despres_de_congelar: true
+  resultats_prova_coneguts: true
+  canvi: 'Tres anàlisis de sensibilitat de l''E3 i l''E4 (models e3_s1, e4_s1, e3_s2, e4_s2, e3_s3 i e4_s3),
+    cadascun amb cinc llavors. S1: es treuen 12 variables d''historial il·limitat (src_new_cp_1h, src_new_cp_6h,
+    src_new_cp_24h, src_gap_prev, dst_new_cp_1h, dst_new_cp_6h, dst_new_cp_24h, dst_gap_prev, g3_pair_n,
+    g3_pair_gap, g3_rev_n, g3_rev_gap), de manera que l''E3 queda amb 34 variables i l''E4 amb 38, i es
+    repeteix l''estudi d''Optuna de D11 per plec. S2: es repeteix l''estudi d''Optuna amb les mateixes
+    columnes i l''espai ampliat (max_depth fins a 12; min_child_weight fins a 300; reg_lambda fins a 300;
+    la resta igual). S3: es reajusten les cinc llavors amb parada anticipada de 150 rondes i els hiperparàmetres
+    de la llavor 0 del model principal, sense cerca nova. plecs, 40 proves, mostrejador TPE amb llavor
+    42, podador per mediana, primera prova igual que xgb_mini, màxim de 1000 arbres, scale_pos_weight
+    i objectiu de D11. Les llavors 1 a 4 de S1 i S2 reutilitzen els hiperparàmetres de la llavor 0 de
+    la pròpia variant. Signatura SHA-256 de sensitivity.SPEC12: e0e26fac05718ab5b25b41d477d35a17b5a624a3a6f47fa86e1a924750013093.'
+  motiu: A l'escala principal l'E3 i l'E4 trien la profunditat màxima permesa (8) en cinc dels sis estudis
+    (tres plecs per model) i, al plec F2, l'E3 s'acosta als límits de min_child_weight (94 de 100) i reg_lambda
+    (93 de 100), de manera que l'espai de D11 pot limitar el salt de l'E3 a l'E4 (Bergstra & Bengio, 2012).
+    Dotze variables creixen amb la durada de l'historial i poden derivar entre plecs (Gama et al., 2014).
+    L'E3 del plec F1 va donar resultats molt dispars entre llavors (AP estandarditzada de 0.164 a 0.239)
+    amb un nombre d'arbres entre 35 i 491, cosa que apunta a l'aturada anticipada de 50 rondes (Prechelt,
+    1998).
+  impacte: 'Cap sobre el protocol v1 ni sobre D11: l''escala principal es manté com a resultat de referència
+    i les variants es reporten com a sensibilitats, siguin quins siguin els resultats, sense substituir-la
+    ni escollir-ne la millor (Simmons et al., 2011). Es coneixien els resultats de prova de l''E2, l''E3
+    i l''E4 (cinc llavors) quan es va escriure aquest registre; els hiperparàmetres de les variants s''escullen
+    igualment només amb la validació. Regles de decisió fixades abans d''executar: l''AP estandarditzada
+    d''una llavor és la mitjana dels tres plecs; el soroll d''una família és el màxim menys el mínim de
+    les cinc llavors; una variant canvia el nivell d''un model si la diferència de mitjanes de cinc llavors
+    supera el soroll més gran de les dues famílies; l''ordre E2, E3, E4 és robust si amb una variant E3
+    menys E2 i E4 menys E3 superen tots dos el soroll més gran de les famílies implicades. Aquesta lectura
+    és la de la mitjana de tres plecs; la dispersió per plec es reporta a part, sense regla de decisió:
+    a l''escala principal el rang entre llavors de l''AP estandarditzada de l''E3 al plec F1 és 0.0753
+    i es compararà amb el de S3.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia camps de regles ni de prediccions (les regles de decisió són dins de l''impacte i es mantenen
+    sense canvis). La numeració dels blocs és l''antiga: el Bloc 8 antic és el Bloc 5 d''aquest repositori,
+    el Bloc 6 antic n''és el Bloc 4a i el Bloc 5 antic (models en el format del protocol) n''és el Bloc
+    3c. Noms nous de les variables: src_new_cp_W és g2_origen_contraparts_noves_W, dst_new_cp_W és g2_desti_contraparts_noves_W,
+    src_gap_prev és g2_origen_recencia, dst_gap_prev és g2_desti_recencia, g3_pair_n és g3_parella_n,
+    g3_pair_gap és g3_parella_recencia, g3_rev_n és g3_inversa_n i g3_rev_gap és g3_inversa_recencia.
+    Les xifres citades al motiu són les del repositori antic. L''especificació nova és variants.ESPECIFICACIO_D12
+    (els mateixos valors, claus en català i la signatura nova de D11); la seva signatura SHA-256 és af35be15107f13ea0bd2846491fd4797fcf503c73e4d955b26db8a64894c2cd2.
+    Els models s''entrenen a la GPU (D0).'
+  data_registre: '2026-12-14'
+  empremta: 95973a6f6ec25cb160182513be0ab578a96766deeaa735aab8a253721ee11b45
+- id: D13
+  titol: Descomposició S4 i S5 de l'E4
+  data_original: '2026-12-11'
+  commit_original: 0811fd5
+  despres_de_congelar: true
+  resultats_prova_coneguts: true
+  canvi: 'Dos models de descomposició de l''E4 (e4_s4 i e4_s5), cadascun amb cinc llavors. S4: es treuen
+    només les quatre variables d''historial del parell (g3_pair_n, g3_pair_gap, g3_rev_n, g3_rev_gap),
+    de manera que l''E4 queda amb 46 variables. S5: es treuen només les vuit variables d''historial del
+    Grup 2 (src_new_cp_1h, src_new_cp_6h, src_new_cp_24h, src_gap_prev, dst_new_cp_1h, dst_new_cp_6h,
+    dst_new_cp_24h, dst_gap_prev), de manera que l''E4 queda amb 42 variables. En totes dues es repeteix
+    l''estudi d''Optuna de D11 per plec amb l''especificació de D11 sense cap canvi (plecs, 40 proves,
+    mostrejador TPE amb llavor 42, podador per mediana, primera prova igual que xgb_mini, màxim de 1000
+    arbres, parada anticipada de 50 rondes, espai de cerca, scale_pos_weight i objectiu de D11); les llavors
+    1 a 4 reutilitzen els hiperparàmetres de la llavor 0 de la pròpia variant. Signatura SHA-256 de decomposition.SPEC13:
+    010d3f6c38d825137bf15bca78fb9e4349d3d38960067718cbcd09c914ced25c.'
+  motiu: 'A D12 la variant S1 va treure alhora les vuit variables d''historial del Grup 2 i les quatre
+    del parell: l''AP estandarditzada mitjana de cinc llavors va caure de 0.2496 a 0.1829 a l''E3 i de
+    0.4158 a 0.1851 a l''E4, i E4 menys E3 va quedar en +0.0022, dins del soroll. No es pot atribuir la
+    caiguda de l''E4 a un dels dos grups. Separar-los diu si el salt de l''E3 a l''E4 depèn de l''historial
+    del parell, que és el que les dades sintètiques poden haver fet més fàcil de detectar (Altman et al.,
+    2023).'
+  impacte: 'Cap sobre el protocol v1, D11 ni D12: l''escala principal es manté com a resultat de referència
+    i les variants es reporten com a sensibilitats, siguin quins siguin els resultats (Simmons et al.,
+    2011). Es coneixien els resultats de prova de l''E2, l''E3 i l''E4 i de les variants de D12 quan es
+    va escriure aquest registre; els hiperparàmetres s''escullen igualment només amb la validació. Regles
+    de decisió fixades abans d''executar: l''AP estandarditzada d''una llavor és la mitjana dels tres
+    plecs; el soroll d''una família és el màxim menys el mínim de les cinc llavors; una variant canvia
+    el nivell de l''E4 si la diferència de mitjanes de cinc llavors amb l''E4 principal supera el soroll
+    més gran de les dues famílies; les variables del parell expliquen el salt de l''E3 a l''E4 si e4_s4
+    canvia el nivell de l''E4 i la seva mitjana menys la de l''E3 principal no supera el soroll més gran
+    de les dues famílies; les variables d''historial del Grup 2 són necessàries a l''E4 si e4_s5 en canvia
+    el nivell. Sense regla de decisió, només descriptiu: la suma de les caigudes de S4 i S5 es compara
+    amb la de S1 (0.2308).'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i el punt decimal; l''original
+    no tenia camps de regles ni de prediccions (les regles de decisió són dins de l''impacte i es mantenen
+    sense canvis). La numeració dels blocs és l''antiga: el Bloc 8 antic és el Bloc 5 d''aquest repositori,
+    el Bloc 6 antic n''és el Bloc 4a i el Bloc 5 antic (models en el format del protocol) n''és el Bloc
+    3c. Noms nous de les variables: src_new_cp_W és g2_origen_contraparts_noves_W, dst_new_cp_W és g2_desti_contraparts_noves_W,
+    src_gap_prev és g2_origen_recencia, dst_gap_prev és g2_desti_recencia, g3_pair_n és g3_parella_n,
+    g3_pair_gap és g3_parella_recencia, g3_rev_n és g3_inversa_n i g3_rev_gap és g3_inversa_recencia.
+    Les xifres citades al motiu són les del repositori antic. L''especificació nova és variants.ESPECIFICACIO_D13;
+    la seva signatura SHA-256 és 31f7d3e3143b85cb6b7122a3f42b2d5e0e48ceab7d5ecf7a8154a072c9691be2. Al
+    repositori nou, la caiguda de S1 de la comparació descriptiva es calcula amb els models nous. Els
+    models s''entrenen a la GPU (D0).'
+  data_registre: '2026-12-14'
+  empremta: 08ae841cac0b1611c2ec7800d6a58c3535146fa3c6c9ef9673813873ccaac205
+- id: D18
+  titol: Excepció de paritat de l'estudi d'e4_s2 a la GPU (Bloc 5c)
+  data_original: null
+  commit_original: null
+  canvi: La tasca «bloc5 paritat-5c» aplica la regla R2 de D0 a e4_s2 com fins ara, però si falla i la
+    diferència entre les mitjanes de cinc llavors no supera dues vegades el soroll més gran de les dues
+    famílies, en mostra el resultat com a [AVÍS] en lloc de [ERROR]. L'excepció només s'aplica a e4_s2.
+    Tots els altres models i variants continuen amb la regla R2 sense canvis, i el model continua entrenant-se
+    a la GPU (D0).
+  motiu: 'La primera execució del Bloc 5c sobre les dades reals (2026-12-14) va donar la regla R2 correcta
+    a set de les vuit variants, però e4_s2 va donar una AP estandarditzada mitjana de 0.4040 contra 0.4188
+    a l''antic (diferència -0.0148, soroll més gran 0.0130). Diagnòstic segons les regles R3 i R4 de D0.
+    Primer, «bloc5 diagnostic-escala --mode estudi-cpu» va reproduir exactament a la CPU els tres estudis
+    antics d''e4_s2 (F1, F2 i F3: les 40 proves amb les seves 12 columnes i el model triat, de 61, 266
+    i 156 arbres, a les proves 19, 35 i 39): el codi nou fa el mateix que l''antic. Segon, «bloc5 diagnostic-escala
+    --mode parametres-antics» va entrenar el model nou a la GPU amb els hiperparàmetres antics de cada
+    plec i va donar 0.4165 contra 0.4188 (diferència -0.0023, soroll 0.0152): la regla R2 es compleix.
+    La diferència ve, doncs, de l''estudi d''Optuna a la GPU, que segueix un altre camí i tria uns altres
+    hiperparàmetres. S2 és l''única variant amb l''espai de cerca ampliat (arbres fins a profunditat 12),
+    on les diferències entre els histogrames de la GPU i de la CPU pesen més. Com que les llavors 1 a
+    4 reutilitzen els hiperparàmetres de la llavor 0, el soroll de la família només mesura la variació
+    entre llavors i no la de la tria d''hiperparàmetres, de manera que un estudi diferent desplaça tota
+    la família.'
+  impacte: 'Cap conclusió de D12 ni de D13 no canvia: S2 continua sense canviar el nivell de l''E4 i l''ordre
+    E2, E3, E4 continua sent robust amb S2. L''entrada es registra després de conèixer la discrepància
+    i del diagnòstic, i no afecta cap altre model. A la memòria cal dir que les famílies de cinc llavors
+    amb un sol estudi mesuren el soroll de llavor però no el de la cerca d''hiperparàmetres, i que a e4_s2
+    la cerca a la GPU dona una AP estandarditzada 0.0148 més baixa que la cerca antiga a la CPU.'
+  regles:
+    R1: L'excepció només s'aplica a e4_s2; si la diferència supera dues vegades el soroll més gran, la
+      comparació dona ERROR (R4 de D0).
+    R2: L'excepció és vàlida mentre «bloc5 diagnostic-escala --model e4_s2 --mode estudi-cpu» reprodueixi
+      els tres plecs i «--mode parametres-antics» compleixi la regla R2.
+  prediccions:
+    P1: Amb l'excepció, «bloc5 paritat-5c» dona 18 OK, 2 avisos i cap error. Probabilitat 0.97.
+  data_registre: '2026-12-14'
+  empremta: 9aff0f2ca2b67912fa4b2e6ec897aee9d18fe57c4fd181b4fa400016702fc868

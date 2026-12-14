@@ -1,0 +1,21 @@
+{
+  "protocol": "protocol-v1",
+  "repliques": 1000,
+  "hores_bloc_negatius": 1.0,
+  "pi_ref": 0.0010920163347984445,
+  "referencia": "e3:0",
+  "models": [
+    "e3:0",
+    "e3_s1:0",
+    "e3_s1:1",
+    "e3_s1:2",
+    "e3_s1:3",
+    "e3_s1:4",
+    "e4:0",
+    "e4_s1:0",
+    "e4_s1:1",
+    "e4_s1:2",
+    "e4_s1:3",
+    "e4_s1:4"
+  ]
+}

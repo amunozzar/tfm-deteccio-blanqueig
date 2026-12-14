@@ -17,3 +17,33 @@ def informe_5b(arguments: list[str]) -> int:
     return informe_protocol(
         ["--models", *models, "--referencia", "xgb_mini:0", "--sufix", "_5b"] + list(arguments)
     )
+
+
+def llavors(model: str, n: int = 5) -> list[str]:
+    return [f"{model}:{s}" for s in range(n)]
+
+
+CONJUNTS_5C = {
+    "12": (["e1:0", "e2:0"], "e1:0"),
+    "23": (llavors("e2") + llavors("e3"), "e2:0"),
+    "34": (llavors("e3") + llavors("e4"), "e3:0"),
+    "s1": (["e3:0", *llavors("e3_s1"), "e4:0", *llavors("e4_s1")], "e3:0"),
+    "s2": (["e3:0", *llavors("e3_s2"), "e4:0", *llavors("e4_s2")], "e3:0"),
+    "s3": (["e3:0", *llavors("e3_s3"), "e4:0", *llavors("e4_s3")], "e3:0"),
+    "d": (["e3:0", "e4:0", *llavors("e4_s4"), *llavors("e4_s5")], "e4:0"),
+}
+
+
+def informe_5c(arguments: list[str]) -> int:
+    """Tasca «bloc5 informe-5c --conjunt X»: informes del Bloc 5c (parelles de l'escala amb cinc
+    llavors i variants de D12 i D13)."""
+    import argparse
+
+    lector = argparse.ArgumentParser(prog="bloc5 informe-5c")
+    lector.add_argument("--conjunt", choices=list(CONJUNTS_5C), required=True)
+    opcions, resta = lector.parse_known_args(arguments)
+    models, referencia = CONJUNTS_5C[opcions.conjunt]
+    return informe_protocol(
+        ["--models", *models, "--referencia", referencia, "--sufix", f"_5c_{opcions.conjunt}"]
+        + list(resta)
+    )

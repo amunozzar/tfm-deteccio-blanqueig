@@ -34,6 +34,13 @@ TOLERANCIA_MODELS = 1e-6
 # numèric, i aquesta diferència mou els empats de l'informe.
 ENTRADA_EXCEPCIO_E1 = "D17"
 TOLERANCIA_INFORME_E1 = 1e-4
+# D18: l'estudi d'e4_s2 a la GPU tria uns altres hiperparàmetres que l'estudi antic a la CPU; el
+# codi reprodueix exactament els estudis antics a la CPU i, amb els hiperparàmetres antics, passa la
+# regla R2. Per a aquest model, una regla R2 fallida dona AVÍS si la diferència no passa de dues
+# vegades el soroll.
+ENTRADA_EXCEPCIO_ESTUDI = "D18"
+MODELS_EXCEPCIO_ESTUDI = ("e4_s2",)
+FACTOR_EXCEPCIO_ESTUDI = 2.0
 PLECS = ("F1", "F2", "F3")
 VECTORS = {"va": "validacio", "te": "prova", "tail": "tram"}
 COLUMNES_REGLES = {
@@ -330,6 +337,22 @@ def regla_r2(nous: dict, vells: dict) -> tuple[bool, str]:
     return abs(diferencia) <= soroll, detall
 
 
+def regla_r2_estudi(model: str, nous: dict, vells: dict):
+    """Regla R2 amb l'excepció de D18 per als models que hi consten."""
+    resultat = regla_r2(nous, vells)
+    if resultat[0] or model not in MODELS_EXCEPCIO_ESTUDI or not nous or not vells:
+        return resultat
+    soroll = max(max(d.values()) - min(d.values()) for d in (nous, vells))
+    diferencia = abs(float(np.mean(list(nous.values())) - np.mean(list(vells.values()))))
+    if diferencia <= FACTOR_EXCEPCIO_ESTUDI * soroll:
+        return (
+            "AVÍS",
+            f"{resultat[1]}; dins de {FACTOR_EXCEPCIO_ESTUDI:g} vegades el soroll "
+            f"({ENTRADA_EXCEPCIO_ESTUDI}: estudi a la GPU diferent, codi idèntic a la CPU)",
+        )
+    return resultat
+
+
 def context_prova():
     from tfm_aml.avaluacio.context import construeix_context
     from tfm_aml.avaluacio.plecs import fes_plecs
@@ -379,6 +402,26 @@ def paritat_5b(arguments: list[str]) -> int:
     return mostra(comprovacions)
 
 
+def models_diagnostic() -> list[str]:
+    from tfm_aml.models import gbdt, variants
+
+    noms = list(gbdt.MODELS)
+    for decisio in variants.DECISIONS.values():
+        for v in decisio["variants"]:
+            noms += [f"{base}_{v}" for base in decisio["models"]]
+    return noms
+
+
+def resol_model(nom: str) -> tuple[list[str], dict]:
+    """Columnes i descripció de variant (buida per als models de l'escala) d'un nom de model."""
+    from tfm_aml.models import gbdt, variants
+
+    if nom in gbdt.MODELS:
+        return gbdt.columnes(nom), {}
+    base, variant = nom.split("_", 1)
+    return variants.columnes(base, variant), variants.descripcio(base, variant)
+
+
 def diagnostic_escala(arguments: list[str]) -> int:
     """Tasca «bloc5 diagnostic-escala».
 
@@ -386,6 +429,9 @@ def diagnostic_escala(arguments: list[str]) -> int:
     amb l'antic (el codi nou ha de reproduir-lo exactament). No desa cap resultat del protocol.
     --mode parametres-antics: regla R3 de D0. Entrena el model nou (GPU) als tres plecs i a les
     llavors indicades amb els hiperparàmetres antics de cada plec i hi aplica la regla R2.
+    Admet els models de l'escala (e2, e3, e4) i les variants de D12 a D14 (per exemple e4_s2):
+    cada variant fa servir les seves variables, el seu espai de cerca, les seves rondes de parada i
+    la seva ponderació.
     """
     import argparse
 
@@ -393,7 +439,7 @@ def diagnostic_escala(arguments: list[str]) -> int:
     from tfm_aml.models.escala import carrega_matriu
 
     lector = argparse.ArgumentParser(prog="bloc5 diagnostic-escala")
-    lector.add_argument("--model", choices=gbdt.MODELS, required=True)
+    lector.add_argument("--model", choices=models_diagnostic(), required=True)
     lector.add_argument("--mode", choices=["estudi-cpu", "parametres-antics"], required=True)
     lector.add_argument("--plec", default="F1", choices=list(PLECS))
     lector.add_argument("--llavors", type=int, default=5)
@@ -401,9 +447,15 @@ def diagnostic_escala(arguments: list[str]) -> int:
     opcions = lector.parse_args(arguments)
     antic = ruta_antic()
     ctx, plecs, pi_ref = context_prova()
-    x = carrega_matriu(gbdt.columnes(opcions.model), ctx)
+    columnes, variant = resol_model(opcions.model)
+    x = carrega_matriu(columnes, ctx)
     informes_antics = antic / "reports" / "protocol" / "protocol-v1" / opcions.model
     if opcions.mode == "estudi-cpu":
+        if variant.get("mode", "ajust") != "ajust":
+            raise SystemExit(
+                f"{opcions.model} no fa cap estudi: reajusta amb els paràmetres del model "
+                "principal."
+            )
         plec = {p.nom: p for p in plecs}[opcions.plec]
         r = gbdt.ajusta(
             x[plec.entrenament],
@@ -412,6 +464,9 @@ def diagnostic_escala(arguments: list[str]) -> int:
             ctx.y[plec.validacio],
             dispositiu="cpu",
             avis=registre.info,
+            espai=variant.get("espai"),
+            rondes_parada=variant.get("rondes_parada"),
+            scale_pos_weight=variant.get("scale_pos_weight"),
         )
         vell = pl.read_csv(
             antic / "reports" / "ladder" / "protocol-v1" / opcions.model / f"{plec.nom}_trials.csv"
@@ -455,6 +510,8 @@ def diagnostic_escala(arguments: list[str]) -> int:
                 parametres,
                 llavor,
                 dispositiu=opcions.dispositiu,
+                rondes_parada=variant.get("rondes_parada"),
+                scale_pos_weight=variant.get("scale_pos_weight"),
             )
             from tfm_aml.avaluacio.metriques import Puntuacions
 
@@ -467,3 +524,44 @@ def diagnostic_escala(arguments: list[str]) -> int:
     return mostra(
         [(f"{opcions.model}: regla R2 amb els hiperparàmetres antics", regla_r2(nous, vells))]
     )
+
+
+# Bloc 5c: variants de D12 i D13
+
+
+MODELS_5C = ("e3_s1", "e4_s1", "e3_s2", "e4_s2", "e3_s3", "e4_s3", "e4_s4", "e4_s5")
+
+
+def paritat_5c(arguments: list[str]) -> int:
+    """Tasca «bloc5 paritat-5c»: regla R2 per a les variants i comparació de les conclusions de
+    D12 i D13 calculades amb les puntuacions noves i amb les antigues."""
+    import argparse
+
+    from tfm_aml.models.decisions import Families, aplica
+
+    lector = argparse.ArgumentParser(prog="bloc5 paritat-5c")
+    lector.add_argument("--models", nargs="+", default=list(MODELS_5C))
+    opcions = lector.parse_args(arguments)
+    antic = ruta_antic()
+    ctx, plecs, pi_ref = context_prova()
+    arrel_antiga = antic / "data" / "processed" / "protocol" / "protocol-v1"
+    nova = Families(RUTA_PUNTUACIONS_PROTOCOL / ETIQUETA, "prova", ctx, plecs, pi_ref)
+    vella = Families(arrel_antiga, "te", ctx, plecs, pi_ref)
+    comprovacions = []
+    for model in opcions.models:
+        nous = dict(enumerate(nova.familia(model)["punts"]))
+        vells = dict(enumerate(vella.familia(model)["punts"]))
+        comprovacions.append((f"{model}: regla R2", regla_r2_estudi(model, nous, vells)))
+    if set(opcions.models) == set(MODELS_5C):
+        conclusions_noves, _ = aplica(nova)
+        conclusions_velles, _ = aplica(vella)
+        for nom, valor in conclusions_noves.items():
+            antiga = conclusions_velles[nom]
+            marca = True if valor == antiga else "AVÍS"
+            comprovacions.append(
+                (
+                    f"Conclusió: {nom}",
+                    (marca, f"nova {'sí' if valor else 'no'}, antiga {'sí' if antiga else 'no'}"),
+                )
+            )
+    return mostra(comprovacions)

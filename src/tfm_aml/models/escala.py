@@ -79,12 +79,14 @@ def executa_plec(
     tast: bool = False,
 ):
     """Un plec i una llavor. variant: None (escala principal, D11) o la descripció d'una variant
-    (D12 a D14) amb claus decisio, signatura, ajusta (bool), espai, rondes_parada,
-    scale_pos_weight i carpeta_parametres."""
+    (D12 a D14, vegeu variants.descripcio): amb mode «ajust», la llavor 0 fa un estudi nou i les
+    altres reutilitzen els seus hiperparàmetres; amb mode «reajust», cap llavor no fa cap estudi i
+    els hiperparàmetres surten de carpeta_parametres."""
     variant = variant or {}
     x_e, y_e = x[plec.entrenament], ctx.y[plec.entrenament]
     x_v, y_v = x[plec.validacio], ctx.y[plec.validacio]
-    ajust = variant.get("ajusta", llavor == 0)
+    mode = variant.get("mode", "ajust")
+    ajust = mode == "ajust" and llavor == 0
     caixa: dict = {}
     with mesura_emissions("protocol", caixa):
         if ajust:
@@ -252,6 +254,35 @@ def escala(arguments: list[str]) -> int:
         proves,
         opcions.plecs,
         tast=opcions.tast,
+    )
+    registre.info(f"Temps total: {time.perf_counter() - inici:.0f} s")
+    return 0
+
+
+def variant(arguments: list[str]) -> int:
+    """Tasca «bloc5 variant»: una variant de D12 o D13 (cinc llavors per defecte)."""
+    from tfm_aml.models import variants
+
+    lector = argparse.ArgumentParser(prog="bloc5 variant")
+    lector.add_argument("--model", choices=["e3", "e4"], required=True)
+    lector.add_argument("--variant", choices=list(variants.VARIANTS), required=True)
+    lector.add_argument("--llavors", type=int, default=5)
+    lector.add_argument("--dispositiu", default="cuda", choices=["cuda", "cpu"])
+    lector.add_argument("--forca", action="store_true")
+    opcions = lector.parse_args(arguments)
+    nom = variants.nom_model(opcions.model, opcions.variant)
+    descripcio = variants.descripcio(opcions.model, opcions.variant)
+    assegura_especificacio(gbdt.DECISIO, gbdt.signatura())
+    assegura_especificacio(descripcio["decisio"], descripcio["signatura"])
+    inici = time.perf_counter()
+    executa_model(
+        nom,
+        variants.columnes(opcions.model, opcions.variant),
+        opcions.llavors,
+        opcions.dispositiu,
+        opcions.forca,
+        int(gbdt.ESPECIFICACIO["proves"]),
+        variant=descripcio,
     )
     registre.info(f"Temps total: {time.perf_counter() - inici:.0f} s")
     return 0
