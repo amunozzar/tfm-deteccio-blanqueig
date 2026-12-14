@@ -1,0 +1,82 @@
+{
+  "hores_tram": 36.0,
+  "dispositiu": "cuda",
+  "resultats": [
+    {
+      "delta_s": 60,
+      "files": 1499941,
+      "desada_dolentes": [],
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 46.05715039999632,
+      "tx_per_s": 32566.951862486916,
+      "lots": 2160,
+      "p95_lot_s": 0.02601141499799268,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    },
+    {
+      "delta_s": 300,
+      "files": 1499941,
+      "desada_dolentes": null,
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 40.0548415000012,
+      "tx_per_s": 37447.1835071412,
+      "lots": 432,
+      "p95_lot_s": 0.11924318000237691,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    },
+    {
+      "delta_s": 900,
+      "files": 1499941,
+      "desada_dolentes": null,
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 32.20278639999742,
+      "tx_per_s": 46577.988046404585,
+      "lots": 144,
+      "p95_lot_s": 0.3512795050031852,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    },
+    {
+      "delta_s": 3600,
+      "files": 1499941,
+      "desada_dolentes": null,
+      "variables": {
+        "dolentes": [],
+        "diferencia_maxima": 0.0,
+        "exactes": true
+      },
+      "segons": 27.015509500000917,
+      "tx_per_s": 55521.47739430748,
+      "lots": 36,
+      "p95_lot_s": 1.026388849999421,
+      "puntuacions": {
+        "properes": true,
+        "diferencia_maxima": 0.0
+      },
+      "correcta": true
+    }
+  ]
+}

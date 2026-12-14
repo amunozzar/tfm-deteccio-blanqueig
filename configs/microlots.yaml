@@ -1,0 +1,38 @@
+versio: 1
+estat: delta_triat
+delta_referencia_s: 60
+delta_s: 900
+decisio: D9
+tolerancia: 0.1
+claus:
+- recall240
+- lift
+regla: el delta més gran tal que ell i tots els més petits mantenen el recall a 240
+  i el lift dins de la tolerància
+evidencia:
+  plec: F1
+  dades_fins_a: 2022-09-06 00:00
+  llavors: 10
+  arbres: 300
+  dispositiu: cuda
+  relatius:
+    '60':
+      recall240: 1.0
+      lift: 1.0
+    '300':
+      recall240: 1.0129
+      lift: 1.001
+    '900':
+      recall240: 0.9983
+      lift: 0.9837
+    '3600':
+      recall240: 0.9293
+      lift: 0.8981
+  admissibles:
+    '60': true
+    '300': true
+    '900': true
+    '3600': false
+  soroll_referencia:
+    recall240: 0.0386
+    lift: 0.0556

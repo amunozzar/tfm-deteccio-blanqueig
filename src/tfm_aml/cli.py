@@ -201,7 +201,22 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
         "paritat": (
             "tfm_aml.variables.paritat",
             "paritat",
-            "Compara el Bloc 4 amb el projecte antic",
+            "Compara el Bloc 4a amb el projecte antic",
+        ),
+        "flux": (
+            "tfm_aml.variables.flux",
+            "flux",
+            "Paritat entre la matriu per lots i el motor de servei per a cada delta",
+        ),
+        "delta": (
+            "tfm_aml.variables.sensibilitat_delta",
+            "delta",
+            "Sensibilitat al delta dels microlots (D9) i delta d'operació",
+        ),
+        "paritat-microlots": (
+            "tfm_aml.variables.paritat",
+            "paritat_microlots",
+            "Compara el Bloc 4b amb el projecte antic",
         ),
     },
 }

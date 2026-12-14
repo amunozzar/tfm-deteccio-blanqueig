@@ -263,3 +263,39 @@ entrades:
     és recencia.'
   data_registre: '2026-12-14'
   empremta: 69f7398d9f24453b19927556a3d37c8483ce0c057a4c34c4ebaeeffe26054e79
+- id: D9
+  titol: Sensibilitat al delta dels microlots i regla del delta d'operació
+  data_original: '2026-11-24'
+  commit_original: a24f787
+  despres_de_congelar: true
+  resultats_prova_coneguts: false
+  canvi: 'Experiment de sensibilitat al delta del micro-batch (Bloc 7). Per a delta en 60, 300, 900 i
+    3600 s es reconstrueixen les variables dels Grups 2 i 3 amb la mateixa definició de lot que el servei
+    (lots estrictament anteriors) i es reentrena xgboost amb els paràmetres de la línia de base, 300 arbres
+    fixos, sense aturada anticipada i diverses llavors. S''entrena NOMÉS amb el train de F1 i s''avalua
+    NOMÉS a la validació de F1; es carreguen únicament files amb ts anterior al final de la validació
+    de F1, de manera que cap fila de prova de cap plec entra a la funció. Regla d''operació: el delta
+    d''operació és el més gran tal que ell i tots els més petits tenen el recall a 240 alertes/dia i el
+    lift mitjans (entre llavors) com a mínim el 90 % dels del delta de referència de 60 s. Es reporta
+    a més la latència de detecció (mitjana i p95), el recall per tipologia, el rendiment i la vista de
+    lot.'
+  motiu: La validació dels plecs F2 i F3 coincideix amb el període de prova de F1 i F2 (origen mòbil).
+    Triar el delta amb aquestes validacions faria servir etiquetes de períodes que després es puntuen
+    com a prova; F1 és l'únic plec la validació del qual precedeix tots els períodes de prova, la mateixa
+    restricció que va seguir D7. El nombre d'arbres és fix perquè la selecció d'arbres amb la validació
+    faria dependre el model del delta. La tolerància del 10 % és una decisió de disseny que es fixa abans
+    de veure cap resultat.
+  impacte: 'Cap sobre el protocol v1: no canvia plecs, mètriques, llindars ni pressupost, i no s''ha mirat
+    cap resultat de prova. Només fixa el delta d''operació del servei a configs/microbatch.yaml. El delta
+    de referència (60 s, idèntic a la matriu del Bloc 6) segueix sent l''avaluació dels Blocs 8 i 9; els
+    altres delta s''informen com a sensibilitat. Es marca after_freeze: true per transparència, no perquè
+    afecti el que es mesura.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts; l''original no tenia regles
+    ni prediccions. La numeració dels blocs és l''antiga: el Bloc 7 antic (microlots) és el Bloc 4b d''aquest
+    repositori, i els Blocs 8 i 9 antics hi són els Blocs 5 i 6. El fitxer configs/microbatch.yaml antic
+    hi és configs/microlots.yaml. Noms nous: recall240 és recall a 240 alertes per dia.'
+  data_registre: '2026-12-14'
+  empremta: 1453379840ee1acb108183c40978b0572713eb776dba66c77dfc00aeb4048074

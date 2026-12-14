@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import polars as pl
 import yaml
 
@@ -486,6 +487,189 @@ def paritat(arguments: list[str]) -> int:
     comprovacions.append(("Fuites: cribratge univariant", compara_cribratge(antic)))
     comprovacions.append(("Fuites: PSI", compara_psi(antic)))
     comprovacions.extend(compara_informe_fuites(antic))
+    recompte = {"OK": 0, "AVÍS": 0, "ERROR": 0}
+    for nom, (resultat, detall) in comprovacions:
+        marca = estat(resultat)
+        recompte[marca] += 1
+        registre.info(f"[{marca}] {nom}: {detall}")
+    registre.info(
+        f"Comprovacions: {recompte['OK']} OK, {recompte['AVÍS']} avisos, "
+        f"{recompte['ERROR']} errors."
+    )
+    if recompte["ERROR"]:
+        registre.info("Regla R4: cal aturar-se i identificar la causa.")
+    return 1 if recompte["ERROR"] else 0
+
+
+# Bloc 4b: microlots
+
+
+CLAUS_LLAVOR = {
+    "rec240": "recall240",
+    "lift": "lift",
+    "ap": "ap",
+    "prec240": "precisio240",
+    "rec1000": "recall1000",
+    "n_detected": "detectats",
+    "wait_mean_s": "espera_mitjana_s",
+    "wait_p95_s": "espera_p95_s",
+    "batch_n_batches": "lot_n",
+    "batch_prev": "lot_prevalenca",
+    "batch_auc": "lot_auc",
+    "batch_ap": "lot_ap",
+    "batch_loc": "lot_localitza",
+}
+
+
+def compara_flux(antic: Path) -> Resultat:
+    """Paritat del flux: mateixos trams, lots i exactitud que l'antic per als delta comuns."""
+    from tfm_aml.variables.flux import RUTA_MICROLOTS
+
+    vell = json.loads(
+        (antic / "reports" / "microbatch" / "parity.json").read_text(encoding="utf-8")
+    )
+    nou = json.loads((RUTA_MICROLOTS / "paritat_flux.json").read_text(encoding="utf-8"))
+    if float(vell["span_hours"]) != float(nou["hores_tram"]):
+        return False, f"trams diferents: antic {vell['span_hours']} h i nou {nou['hores_tram']} h"
+    nous = {r["delta_s"]: r for r in nou["resultats"]}
+    if not all(r["correcta"] for r in nou["resultats"]):
+        return False, "la paritat del flux nova falla per a algun delta"
+    comparats, diferencies = [], []
+    for r in vell["results"]:
+        d = r["delta_s"]
+        if d not in nous:
+            continue
+        comparats.append(d)
+        a, b = r, nous[d]
+        if [a["rows"], a["batches"], a["features"]["exact"], a["stored_bad"]] != [
+            b["files"],
+            b["lots"],
+            b["variables"]["exactes"],
+            b["desada_dolentes"],
+        ]:
+            diferencies.append(f"delta {d}")
+    if not comparats:
+        return False, "cap delta en comú amb l'antic"
+    if diferencies:
+        return False, "diferències a " + ", ".join(diferencies)
+    return True, (
+        f"delta comuns {comparats}: mateixes files i lots, variables idèntiques; "
+        f"{len(nous)} delta nous correctes"
+    )
+
+
+def compara_delta_meta(vell: dict, nou: dict) -> Resultat:
+    mv, mn = vell["meta"], nou["meta"]
+    claus = [
+        ("rows", "files"),
+        ("rows_train", "files_entrenament"),
+        ("rows_val", "files_validacio"),
+        ("pos_train", "positius_entrenament"),
+        ("pos_val", "positius_validacio"),
+        ("val_days", "dies_validacio"),
+        ("data_until", "dades_fins_a"),
+        ("typologies", "tipologies"),
+        ("seeds", "llavors"),
+        ("trees", "arbres"),
+        ("bench_rows", "files_banc"),
+    ]
+    diferencies = diferencies_valors([mn[b] for _, b in claus], [mv[a] for a, _ in claus], "", 1e-9)
+    return resultat_diferencies(diferencies, f"{mn['files']} files i {mn['llavors']} llavors")
+
+
+def compara_delta_decisio(vell: dict, nou: dict) -> Resultat:
+    dv, dn = vell["decision"], nou["decisio"]
+    admissibles_v = {int(k): v for k, v in dv["admissible"].items()}
+    admissibles_n = {int(k): v for k, v in dn["admissibles"].items()}
+    if dv["operating"] != dn["operacio"] or admissibles_v != admissibles_n:
+        return False, (
+            f"la decisió canvia: antic {dv['operating']} s {admissibles_v}, "
+            f"nou {dn['operacio']} s {admissibles_n}"
+        )
+    return True, f"delta d'operació {dn['operacio']} s i mateixos delta admissibles"
+
+
+def compara_delta_soroll(vell: dict, nou: dict):
+    """R2 per al recall a 240 i el lift de cada delta: la diferència de mitjanes no supera el
+    soroll (rang entre llavors) més gran dels dos projectes."""
+    linies, correcte = [], True
+    for d, rv in vell["deltas"].items():
+        rn = nou["deltas"].get(str(d), nou["deltas"].get(int(d)))
+        if rn is None:
+            return False, f"falta el delta {d}"
+        for clau_v, clau_n in (("rec240", "recall240"), ("lift", "lift")):
+            a = np.array([r[clau_v] for r in rv["per_seed"]])
+            b = np.array([r[clau_n] for r in rn["per_llavor"]])
+            soroll = max(np.ptp(a), np.ptp(b))
+            diferencia = b.mean() - a.mean()
+            correcte = correcte and abs(diferencia) <= soroll
+            linies.append(f"{d} s {clau_n} {diferencia:+.4f} (soroll {soroll:.4f})")
+    return correcte, "; ".join(linies)
+
+
+def diferencia_llavor(nou, antic, cami: str) -> list[str]:
+    """Com diferencies_valors, però dos NaN es consideren iguals."""
+    if isinstance(nou, float) and isinstance(antic, float) and np.isnan(nou) and np.isnan(antic):
+        return []
+    return diferencies_valors(nou, antic, cami, TOLERANCIA_MODELS)
+
+
+def compara_delta_cpu(vell: dict, nou: dict) -> Resultat:
+    """R1 llavor a llavor (només si la tasca s'ha executat a la CPU)."""
+    diferencies = []
+    for d, rv in vell["deltas"].items():
+        rn = nou["deltas"].get(str(d), nou["deltas"].get(int(d)))
+        for i, (a, b) in enumerate(zip(rv["per_seed"], rn["per_llavor"], strict=True)):
+            for clau_v, clau_n in CLAUS_LLAVOR.items():
+                diferencies += diferencia_llavor(b[clau_n], a[clau_v], f"{d} s llavor {i} {clau_n}")
+            for clau_v, valor in a.items():
+                if clau_v.startswith(("rec240_typ_", "rec1000_typ_")):
+                    clau_n = metrica_tipologia(clau_v)
+                    diferencies += diferencia_llavor(b[clau_n], valor, f"{d} s llavor {i} {clau_n}")
+    return resultat_diferencies(diferencies, "totes les llavors i mètriques coincideixen")
+
+
+def metrica_tipologia(antiga: str) -> str:
+    pressupost, tipologia = antiga[3:].split("_typ_")
+    return f"recall{pressupost}_tipologia_{tipologia}"
+
+
+def paritat_microlots(arguments: list[str]) -> int:
+    """Tasca «bloc4 paritat-microlots»: compara el Bloc 4b amb el projecte antic."""
+    from tfm_aml.variables.flux import RUTA_MICROLOTS
+    from tfm_aml.variables.sensibilitat_delta import RUTA_CONFIG
+
+    antic = ruta_antic()
+    vell = json.loads(
+        (antic / "reports" / "microbatch" / "delta_sensitivity.json").read_text(encoding="utf-8")
+    )
+    nou = json.loads((RUTA_MICROLOTS / "sensibilitat_delta.json").read_text(encoding="utf-8"))
+    comprovacions = [
+        ("Flux: fora de línia i servei", compara_flux(antic)),
+        ("Delta: dades i disseny", compara_delta_meta(vell, nou)),
+        ("Delta: decisió D9", compara_delta_decisio(vell, nou)),
+    ]
+    configuracio_antiga = yaml.safe_load(
+        (antic / "configs" / "microbatch.yaml").read_text(encoding="utf-8")
+    )
+    configuracio_nova = yaml.safe_load(RUTA_CONFIG.read_text(encoding="utf-8"))
+    comprovacions.append(
+        (
+            "Delta: configs/microlots.yaml",
+            (
+                configuracio_antiga["delta_s"] == configuracio_nova["delta_s"],
+                f"delta {configuracio_nova['delta_s']} s "
+                f"(antic {configuracio_antiga['delta_s']} s)",
+            ),
+        )
+    )
+    if nou["meta"]["dispositiu"] == "cpu":
+        comprovacions.append(("Delta: mètriques per llavor (CPU)", compara_delta_cpu(vell, nou)))
+    else:
+        correcte, detall = compara_delta_soroll(vell, nou)
+        comprovacions.append(
+            ("Delta: recall a 240 i lift (GPU, regla R2)", ("AVÍS" if correcte else False, detall))
+        )
     recompte = {"OK": 0, "AVÍS": 0, "ERROR": 0}
     for nom, (resultat, detall) in comprovacions:
         marca = estat(resultat)
