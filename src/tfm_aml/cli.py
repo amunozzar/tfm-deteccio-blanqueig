@@ -305,6 +305,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "paritat_5d",
             "Regla R2 d'e4_s6, calibratge contra l'antic i conclusions de D14",
         ),
+        "explica": (
+            "tfm_aml.models.explicabilitat",
+            "explica_tasca",
+            "Explicabilitat SHAP d'e4_s6 i de l'E4 (--antic: models antics a la CPU)",
+        ),
+        "figures": (
+            "tfm_aml.memoria.figures_escala",
+            "figures_tasca",
+            "Figures de l'escala per a la memòria (--pr: corbes precisió-recall)",
+        ),
+        "paritat-5e": (
+            "tfm_aml.models.paritat",
+            "paritat_5e",
+            "Explicabilitat: taules antigues amb el codi nou i conclusions del resultat nou",
+        ),
     },
 }
 

@@ -679,3 +679,196 @@ def paritat_5d(arguments: list[str]) -> int:
         )
     comprovacions.append(("Calibratge al motor de servei", resultat))
     return mostra(comprovacions)
+
+
+# Bloc 5e: explicabilitat
+
+CORRESPONDENCIA_EXPLICABILITAT = {
+    "fold": "plec",
+    "subset": "subconjunt",
+    "feature": "variable",
+    "family": "familia",
+    "mean_abs": "mitjana_abs",
+    "mean": "mitjana",
+    "share": "quota",
+    "example": "exemple",
+    "row": "fila",
+    "label": "etiqueta",
+    "score": "puntuacio",
+    "prob": "probabilitat",
+    "top": "principals",
+    "rest": "resta",
+}
+FAMILIES_ANTIGUES = {"G1 transaccio": "G1 transacció"}
+
+
+def taula_explicabilitat_antiga(antic: Path, nom: str) -> pl.DataFrame:
+    from tfm_aml.variables.paritat import nom_nou
+
+    ruta = antic / "reports" / "explain" / ETIQUETA / nom
+    if not ruta.exists():
+        raise SystemExit(f"No hi ha {ruta}.")
+    t = pl.read_csv(ruta).rename(
+        {k: v for k, v in CORRESPONDENCIA_EXPLICABILITAT.items()}, strict=False
+    )
+    if "familia" in t.columns:
+        t = t.with_columns(pl.col("familia").replace(FAMILIES_ANTIGUES))
+    if "variable" in t.columns:
+        t = t.with_columns(pl.col("variable").map_elements(nom_nou, return_dtype=pl.String))
+    if "principals" in t.columns:
+        t = t.with_columns(
+            pl.col("principals").map_elements(
+                lambda s: json.dumps([[nom_nou(c), v, p] for c, v, p in json.loads(s)]),
+                return_dtype=pl.String,
+            )
+        )
+    return t
+
+
+def compara_principals(nova: pl.DataFrame, vella: pl.DataFrame) -> Resultat:
+    """Variables, valors i contribucions principals de cada exemple."""
+    if nova.height != vella.height:
+        return False, f"{nova.height} exemples i l'antic en té {vella.height}"
+    pitjor = 0.0
+    for a, b in zip(nova["principals"].to_list(), vella["principals"].to_list(), strict=True):
+        pa, pb = json.loads(a), json.loads(b)
+        if [p[0] for p in pa] != [p[0] for p in pb]:
+            return (
+                False,
+                f"variables principals diferents: {[p[0] for p in pa]} i {[p[0] for p in pb]}",
+            )
+        for (_, va, ca), (_, vb, cb) in zip(pa, pb, strict=True):
+            for u, w in ((va, vb), (ca, cb)):
+                pitjor = max(pitjor, abs(u - w) / max(abs(w), 1e-12))
+    return pitjor <= TOLERANCIA_MODELS, f"diferència relativa màxima {pitjor:.2e}"
+
+
+def conclusions_explicabilitat(nova_imp, nova_fam, vella_imp, vella_fam) -> list:
+    """Ordre de les famílies per subconjunt i variable amb més pes de cada model (mitjana dels
+    plecs)."""
+    from tfm_aml.models import explicabilitat as ex
+
+    def mitjanes(t, model, subconjunt, clau, per):
+        files = t.filter((pl.col("model") == model) & (pl.col("subconjunt") == subconjunt))
+        return dict(files.group_by(per).agg(pl.col(clau).mean()).select(per, clau).iter_rows())
+
+    sortida = []
+    for model in ex.MODELS:
+        for s in ex.SUBCONJUNTS:
+            qn = mitjanes(nova_fam, model, s, "quota", "familia")
+            qv = mitjanes(vella_fam, model, s, "quota", "familia")
+            on = sorted(qn, key=lambda f: -qn[f])
+            ov = sorted(qv, key=lambda f: -qv[f])
+            maxim = max(abs(qn[f] - qv.get(f, 0.0)) for f in qn)
+            text = (
+                f"nova {', '.join(on)}; antiga {', '.join(ov)}; "
+                f"diferència màxima de quota {maxim:.3f}"
+            )
+            sortida.append(
+                (
+                    f"Conclusió: ordre de les famílies, {model}, {s}",
+                    (True if on == ov else "AVÍS", text),
+                )
+            )
+        gn = mitjanes(nova_imp, model, "mostra", "mitjana_abs", "variable")
+        gv = mitjanes(vella_imp, model, "mostra", "mitjana_abs", "variable")
+        an, av = max(gn, key=gn.get), max(gv, key=gv.get)
+        deu = len(
+            set(sorted(gn, key=lambda c: -gn[c])[:10]) & set(sorted(gv, key=lambda c: -gv[c])[:10])
+        )
+        sortida.append(
+            (
+                f"Conclusió: variable amb més pes, {model}",
+                (
+                    True if an == av else "AVÍS",
+                    f"nova {an}, antiga {av}; {deu} de les deu primeres comunes",
+                ),
+            )
+        )
+    return sortida
+
+
+def paritat_5e(arguments: list[str]) -> int:
+    """Tasca «bloc5 paritat-5e»: els models antics reconstruïts amb el codi nou a la CPU han de
+    donar les taules antigues (regla R1); el resultat nou (GPU) es compara per conclusions."""
+    import argparse
+
+    from tfm_aml.models import explicabilitat as ex
+
+    argparse.ArgumentParser(prog="bloc5 paritat-5e").parse_args(arguments)
+    antic = ruta_antic()
+    refeta = ex.RUTA_EXPLICABILITAT / "antic"
+    nova = ex.RUTA_EXPLICABILITAT / ETIQUETA
+    for carpeta, tasca in ((refeta, "bloc5 explica --antic"), (nova, "bloc5 explica")):
+        if not (carpeta / "resum.json").exists():
+            raise SystemExit(f"No hi ha {carpeta}: executa abans «{tasca}».")
+    comprovacions = []
+    claus = {
+        "importancia_llarga.csv": (
+            "importance_long.csv",
+            ["model", "plec", "subconjunt", "variable"],
+        ),
+        "families.csv": ("families.csv", ["model", "plec", "subconjunt", "familia"]),
+    }
+    vells = {}
+    for nom_nou_fitxer, (nom_antic, ordre) in claus.items():
+        a = taula_explicabilitat_antiga(antic, nom_antic).sort(ordre)
+        b = pl.read_csv(refeta / nom_nou_fitxer).sort(ordre)
+        vells[nom_nou_fitxer] = a
+        comprovacions.append(
+            (
+                f"Codi nou amb els models antics: {nom_nou_fitxer}",
+                compara_taules(b, a, {}, TOLERANCIA_MODELS),
+            )
+        )
+    a = taula_explicabilitat_antiga(antic, "examples.csv")
+    b = pl.read_csv(refeta / "exemples.csv")
+    comprovacions.append(
+        (
+            "Codi nou amb els models antics: exemples.csv",
+            compara_taules(b.drop("principals"), a.drop("principals"), {}, TOLERANCIA_MODELS),
+        )
+    )
+    comprovacions.append(
+        ("Codi nou amb els models antics: variables principals", compara_principals(b, a))
+    )
+    resum_antic = json.loads(
+        (antic / "reports" / "explain" / ETIQUETA / "summary.json").read_text()
+    )
+    resum_refet = json.loads((refeta / "resum.json").read_text(encoding="utf-8"))
+    claus_resum = {
+        "n_trees": "arbres",
+        "n_explained": "explicades",
+        "n_alerts": "alertes",
+        "n_pos": "positius",
+    }
+    iguals = all(
+        all(cv[k] == cn[v] for k, v in claus_resum.items())
+        for cv, cn in zip(resum_antic["checks"], resum_refet["comprovacions"], strict=True)
+    )
+    error = max(c["error_additiu"] for c in resum_refet["comprovacions"])
+    comprovacions.append(
+        (
+            "Codi nou amb els models antics: arbres, explicades, alertes i positius",
+            (iguals, f"{len(resum_refet['comprovacions'])} plecs; error additiu màxim {error:.1e}"),
+        )
+    )
+    resum_nou = json.loads((nova / "resum.json").read_text(encoding="utf-8"))
+    error = max(c["error_additiu"] for c in resum_nou["comprovacions"])
+    diferencia = max(c["diferencia_puntuacio"] for c in resum_nou["comprovacions"])
+    comprovacions.append(
+        (
+            "Models nous: reconstrucció i additivitat",
+            (
+                error <= ex.TOLERANCIA_ADDITIVA and diferencia <= ex.TOLERANCIA_PUNTUACIO,
+                f"diferència de puntuació màxima {diferencia:.1e}, error additiu màxim {error:.1e}",
+            ),
+        )
+    )
+    comprovacions += conclusions_explicabilitat(
+        pl.read_csv(nova / "importancia_llarga.csv"),
+        pl.read_csv(nova / "families.csv"),
+        vells["importancia_llarga.csv"],
+        vells["families.csv"],
+    )
+    return mostra(comprovacions)

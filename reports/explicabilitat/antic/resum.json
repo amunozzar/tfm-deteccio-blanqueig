@@ -1,0 +1,82 @@
+{
+  "font": "antiga",
+  "models": [
+    "e4_s6",
+    "e4"
+  ],
+  "llavor": 0,
+  "comprovacions": [
+    {
+      "model": "e4_s6",
+      "plec": "F1",
+      "arbres": 485,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 1.609057653695345e-05,
+      "explicades": 20995,
+      "alertes": 449,
+      "positius": 883
+    },
+    {
+      "model": "e4_s6",
+      "plec": "F2",
+      "arbres": 579,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 1.9627390429377556e-05,
+      "explicades": 20867,
+      "alertes": 298,
+      "positius": 817
+    },
+    {
+      "model": "e4_s6",
+      "plec": "F3",
+      "arbres": 368,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 2.0430881704669446e-05,
+      "explicades": 20880,
+      "alertes": 440,
+      "positius": 823
+    },
+    {
+      "model": "e4",
+      "plec": "F1",
+      "arbres": 25,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 1.4799297787249088e-06,
+      "explicades": 21050,
+      "alertes": 478,
+      "positius": 883
+    },
+    {
+      "model": "e4",
+      "plec": "F2",
+      "arbres": 120,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 6.1528116930276155e-06,
+      "explicades": 20875,
+      "alertes": 276,
+      "positius": 817
+    },
+    {
+      "model": "e4",
+      "plec": "F3",
+      "arbres": 146,
+      "diferencia_puntuacio": 0.0,
+      "error_additiu": 9.25156200537458e-06,
+      "explicades": 20915,
+      "alertes": 450,
+      "positius": 823
+    }
+  ],
+  "estabilitat": {
+    "e4_s6": {
+      "F1-F2": 0.9391195973349691,
+      "F1-F3": 0.9112610986415217,
+      "F2-F3": 0.9637677679600462
+    },
+    "e4": {
+      "F1-F2": 0.8801171699336331,
+      "F1-F3": 0.8736824416069686,
+      "F2-F3": 0.9741656662665067
+    }
+  }
+}

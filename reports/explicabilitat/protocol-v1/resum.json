@@ -1,0 +1,88 @@
+{
+  "font": "nova",
+  "models": [
+    "e4_s6",
+    "e4"
+  ],
+  "llavor": 0,
+  "comprovacions": [
+    {
+      "model": "e4_s6",
+      "plec": "F1",
+      "arbres": 311,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.4603137969970703e-06,
+      "error_additiu": 1.6818754374980927e-05,
+      "explicades": 21020,
+      "alertes": 489,
+      "positius": 883
+    },
+    {
+      "model": "e4_s6",
+      "plec": "F2",
+      "arbres": 145,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.1324882507324219e-06,
+      "error_additiu": 9.671668522059917e-06,
+      "explicades": 20850,
+      "alertes": 269,
+      "positius": 817
+    },
+    {
+      "model": "e4_s6",
+      "plec": "F3",
+      "arbres": 286,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.2516975402832031e-06,
+      "error_additiu": 1.517334021627903e-05,
+      "explicades": 20882,
+      "alertes": 460,
+      "positius": 823
+    },
+    {
+      "model": "e4",
+      "plec": "F1",
+      "arbres": 33,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.1920928955078125e-07,
+      "error_additiu": 1.948326826095581e-06,
+      "explicades": 21017,
+      "alertes": 446,
+      "positius": 883
+    },
+    {
+      "model": "e4",
+      "plec": "F2",
+      "arbres": 178,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.1920928955078125e-07,
+      "error_additiu": 8.219474693760276e-06,
+      "explicades": 20877,
+      "alertes": 285,
+      "positius": 817
+    },
+    {
+      "model": "e4",
+      "plec": "F3",
+      "arbres": 370,
+      "diferencia_puntuacio": 0.0,
+      "diferencia_memoria": 1.1920928955078125e-07,
+      "error_additiu": 1.7195976397488266e-05,
+      "explicades": 20904,
+      "alertes": 445,
+      "positius": 823
+    }
+  ],
+  "estabilitat": {
+    "e4_s6": {
+      "F1-F2": 0.9175171112773058,
+      "F1-F3": 0.8874375720322705,
+      "F2-F3": 0.9538239909488915
+    },
+    "e4": {
+      "F1-F2": 0.916996806910337,
+      "F1-F3": 0.8885687534074611,
+      "F2-F3": 0.9611044417767106
+    }
+  }
+}
