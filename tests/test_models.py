@@ -104,3 +104,34 @@ def test_la_logistica_tria_la_c_amb_la_validacio_i_desempata_per_la_mes_petita()
 def test_la_logistica_no_admet_variables_fora_del_grup_1():
     with pytest.raises(ValueError):
         logistica.construeix(1.0, ["g2_origen_sortides_1h"])
+
+
+def test_l_escala_veu_10_42_i_50_variables_en_l_ordre_de_la_matriu():
+    from tfm_aml.models import gbdt
+    from tfm_aml.variables.matriu import columnes_variables
+
+    totes = columnes_variables(gbdt.FINESTRES)
+    assert [len(gbdt.columnes(m)) for m in gbdt.MODELS] == [10, 42, 50]
+    assert gbdt.columnes("e4") == totes
+    assert gbdt.columnes("e3") == totes[:42]
+
+
+def test_l_especificacio_de_l_escala_es_la_registrada_a_d11():
+    from tfm_aml.models import gbdt
+
+    d11 = [e for e in llegeix() if e["id"] == "D11"]
+    assert d11 and gbdt.signatura() in json.dumps(d11[0], ensure_ascii=False)
+    assert gbdt.dins_espai(gbdt.ESPECIFICACIO["partida"])
+
+
+def test_un_estudi_curt_a_la_cpu_comenca_per_la_configuracio_de_partida():
+    from tfm_aml.models import gbdt
+
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(3000, 4)).astype(np.float32)
+    y = (x[:, 0] + rng.normal(size=3000) > 2.0).astype(int)
+    r = gbdt.ajusta(x[:2000], y[:2000], x[2000:], y[2000:], proves=3, dispositiu="cpu")
+    assert r["proves"] == 3 and r["files_proves"][0]["max_depth"] == 6
+    assert r["ap_validacio"] >= r["ap_partida"]
+    s = gbdt.reajusta(x[:2000], y[:2000], x[2000:], y[2000:], r["parametres"], 1, "cpu")
+    assert s["arbres"] >= 1 and s["s_validacio"].shape == (1000,)

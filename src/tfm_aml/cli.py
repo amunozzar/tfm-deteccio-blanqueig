@@ -245,6 +245,26 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "diagnostic_e1",
             "Diagnòstic de la diferència de l'E1 amb el projecte antic (regla R4)",
         ),
+        "escala": (
+            "tfm_aml.models.escala",
+            "escala",
+            "E2, E3 o E4 amb Optuna per plec (D11); --llavors 5 afegeix les llavors 1 a 4",
+        ),
+        "informe-5b": (
+            "tfm_aml.models.tasques",
+            "informe_5b",
+            "Informe del protocol amb tota l'escala, de xgb_mini a l'E4",
+        ),
+        "paritat-5b": (
+            "tfm_aml.models.paritat",
+            "paritat_5b",
+            "Regla R2 de D0 per a e2, e3 i e4",
+        ),
+        "diagnostic-escala": (
+            "tfm_aml.models.paritat",
+            "diagnostic_escala",
+            "Estudi a la CPU contra l'antic o regla R3 amb els hiperparàmetres antics",
+        ),
     },
 }
 

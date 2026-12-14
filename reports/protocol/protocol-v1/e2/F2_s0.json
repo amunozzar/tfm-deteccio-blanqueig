@@ -1,0 +1,42 @@
+{
+  "segons_entrenament": 20.904780999997456,
+  "segons_puntuacio": 0.1532020999948145,
+  "bytes_model": 210563,
+  "kg_co2": 0.0001789718923199609,
+  "n_arbres": 85,
+  "dispositiu": "cuda",
+  "parametres": {
+    "max_depth": 4,
+    "learning_rate": 0.051514768778997855,
+    "min_child_weight": 5.220706157266522,
+    "subsample": 0.7788854779373575,
+    "colsample_bytree": 0.604499471519426,
+    "reg_lambda": 0.21164729629232715,
+    "reg_alpha": 2.9674956300514093
+  },
+  "ap_validacio": 0.08133145005438794,
+  "segons_millor": 0.6051306000008481,
+  "proves": 40,
+  "podades": 9,
+  "millor_prova": 36,
+  "ap_partida": 0.07227148865827238,
+  "signatura_d11": "06ca30d163d691a8b56220bb7339098f6a529fcd3db302a9cf953fa2a7e60738",
+  "n_variables": 10,
+  "model": "e2",
+  "llavor": 0,
+  "plec": "F2",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1651911,
+  "positius_entrenament": 1677,
+  "n_validacio": 809174,
+  "positius_validacio": 883,
+  "n_prova": 866417,
+  "files_per_segon": 5655385.925057986,
+  "llindars": {
+    "r10": 0.9411173462867737,
+    "r50": 0.9091953039169312,
+    "r100": 0.8770187497138977,
+    "r500": 0.6823821067810059,
+    "k240": 0.9474445581436157
+  }
+}

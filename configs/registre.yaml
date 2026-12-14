@@ -372,3 +372,42 @@ entrades:
     P1: Amb l'excepció, «bloc5 paritat-5a» dona 5 OK i 1 AVÍS, sense cap ERROR. Probabilitat 0.95.
   data_registre: '2026-12-14'
   empremta: 1ebc659cc0ee301a1aab98306b9735938d9c7bda77608aca962ee4dac0570415
+- id: D11
+  titol: 'E2, E3 i E4: XGBoost amb cerca d''hiperparàmetres per plec'
+  data_original: '2026-11-25'
+  commit_original: 91eabc1
+  despres_de_congelar: true
+  resultats_prova_coneguts: false
+  canvi: 'E2, E3 i E4 de l''escala d''ablació (Bloc 8): XGBoost sobre el Grup 1 (E2), els Grups 1 i 2
+    (E3) i els Grups 1, 2 i 3 (E4) de la matriu del Bloc 6. Els hiperparàmetres s''escullen per plec amb
+    Optuna (mostrejador TPE amb llavor 42, podador per mediana) maximitzant l''AP de la validació del
+    propi plec, amb 40 proves per plec i el mateix espai per als tres models (max_depth 3 a 8; learning_rate
+    0.03 a 0.3 (escala logarítmica); min_child_weight 1.0 a 100.0 (escala logarítmica); subsample 0.5
+    a 1.0; colsample_bytree 0.4 a 1.0; reg_lambda 0.1 a 100.0 (escala logarítmica); reg_alpha 0.001 a
+    10.0 (escala logarítmica)). La primera prova de cada estudi és la configuració de xgb_mini. scale_pos_weight
+    és negatius/positius del train del plec, parada anticipada de 50 rondes sobre l''AUC-PR de la validació
+    i un màxim de 1000 arbres. El model final de cada plec és el de la millor prova, sense reajustar.
+    Les llavors addicionals reutilitzen els hiperparàmetres de la llavor 0. Signatura SHA-256 de gbdt.SPEC:
+    be1e47c2397b5b6a3b4cd53cd378806695eceeeda3e5b95b26237987fb448a17.'
+  motiu: 'Cada esglaó de l''escala ha de canviar una sola cosa: l''E2 canvia només el model respecte de
+    l''E1, l''E3 afegeix les finestres i l''E4 el graf. El mateix espai, el mateix nombre de proves i
+    la mateixa llavor del mostrejador per als tres models eviten que una diferència entre esglaons reflecteixi
+    una cerca més afortunada. La cerca usa la validació del propi plec i no la d''altres plecs perquè
+    la validació de F2 i de F3 és el període de prova de F1 i de F2; D4 ja calibra el nombre d''arbres
+    per plec.'
+  impacte: 'Cap sobre el protocol v1: no canvia plecs, mètriques, llindars ni pressupost, i els llindars
+    es calculen amb la validació. En registrar-la es coneixien els resultats de prova de xgb_mini, ach,
+    random, E0 i E1, però cap no ha intervingut en l''espai de cerca ni en el nombre de proves, i no es
+    coneix cap resultat de prova d''E2, E3 ni E4. Un canvi de l''espai, del nombre de proves o de l''objectiu
+    exigeix una entrada nova i no es pot presentar com a E2, E3 o E4.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts; l''original no tenia regles
+    ni prediccions. La numeració dels blocs és l''antiga: el Bloc 8 antic és el Bloc 5 d''aquest repositori
+    i el Bloc 6 antic n''és el Bloc 4a. L''especificació gbdt.SPEC antiga és gbdt.ESPECIFICACIO, amb els
+    mateixos valors i les claus en català; la seva signatura SHA-256 és 06ca30d163d691a8b56220bb7339098f6a529fcd3db302a9cf953fa2a7e60738.
+    Els models s''entrenen a la GPU per D0; el dispositiu no forma part de l''especificació, i amb el
+    dispositiu cpu l''estudi d''Optuna reprodueix l''antic prova a prova («bloc5 diagnostic-escala»).'
+  data_registre: '2026-12-14'
+  empremta: 94d12ce3e9fb2420a5524a065ffa68b3e1a2be6eee875e3d5ef5c4d2f62ba39a

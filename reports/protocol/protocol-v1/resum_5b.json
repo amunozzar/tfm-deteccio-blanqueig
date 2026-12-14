@@ -1,0 +1,15 @@
+{
+  "protocol": "protocol-v1",
+  "repliques": 1000,
+  "hores_bloc_negatius": 1.0,
+  "pi_ref": 0.0010920163347984445,
+  "referencia": "xgb_mini:0",
+  "models": [
+    "xgb_mini:0",
+    "e0:0",
+    "e1:0",
+    "e2:0",
+    "e3:0",
+    "e4:0"
+  ]
+}

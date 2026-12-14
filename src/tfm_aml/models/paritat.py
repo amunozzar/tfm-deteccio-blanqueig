@@ -291,3 +291,179 @@ def diagnostic_e1(arguments: list[str]) -> int:
     registre.info(f"  G desades antigues i codi nou amb 1 fil: {diferencia(antiga, c)}")
     registre.info(f"  H desades antigues i codi antic ara: {diferencia(antiga, d)}")
     return 0
+
+
+# Bloc 5b: escala E2, E3 i E4 (regles R2 i R3 de D0)
+
+
+def ap_std_per_llavor(arrel: Path, model: str, clau_prova: str, ctx, plecs, pi_ref) -> dict:
+    """AP estandarditzada mitjana entre plecs de cada llavor disponible, calculada amb les
+    puntuacions desades (sense bootstrap)."""
+    from tfm_aml.avaluacio.metriques import Puntuacions
+
+    llavors = sorted(
+        int(f.stem.split("_s")[1]) for f in (arrel / model).glob(f"{plecs[0].nom}_s*.npz")
+    )
+    resultat = {}
+    for llavor in llavors:
+        valors = []
+        for plec in plecs:
+            s = np.load(arrel / model / f"{plec.nom}_s{llavor}.npz")[clau_prova]
+            p = Puntuacions(s, ctx.y[plec.prova])
+            valors.append(p.estadistics(pi_ref=pi_ref)["ap_std"])
+        resultat[llavor] = float(np.mean(valors))
+    return resultat
+
+
+def regla_r2(nous: dict, vells: dict) -> tuple[bool, str]:
+    soroll_nou = max(nous.values()) - min(nous.values()) if nous else 0.0
+    soroll_vell = max(vells.values()) - min(vells.values()) if vells else 0.0
+    if not nous or not vells:
+        return False, "falten llavors"
+    diferencia = float(np.mean(list(nous.values())) - np.mean(list(vells.values())))
+    soroll = max(soroll_nou, soroll_vell)
+    detall = (
+        f"AP estandarditzada nova {np.mean(list(nous.values())):.4f} ({len(nous)} llavors), "
+        f"antiga {np.mean(list(vells.values())):.4f} ({len(vells)} llavors), diferència "
+        f"{diferencia:+.4f}, soroll {soroll:.4f} (nou {soroll_nou:.4f}, antic {soroll_vell:.4f})"
+    )
+    return abs(diferencia) <= soroll, detall
+
+
+def context_prova():
+    from tfm_aml.avaluacio.context import construeix_context
+    from tfm_aml.avaluacio.plecs import fes_plecs
+    from tfm_aml.avaluacio.protocol import protocol_congelat
+
+    protocol = protocol_congelat()
+    ctx = construeix_context(amb_variables=False)
+    return ctx, fes_plecs(ctx.hores, protocol), float(protocol["referencia"]["pi_ref"])
+
+
+def compara_estudis(antic: Path, model: str) -> Resultat:
+    """Estudis nous: 40 proves per plec, primera prova = partida, i nombre d'arbres en rang."""
+    from tfm_aml.models.escala import RUTA_PROVES
+
+    detalls = []
+    for plec in PLECS:
+        nou = pl.read_csv(RUTA_PROVES / ETIQUETA / model / f"{plec}_proves.csv")
+        vell = pl.read_csv(
+            antic / "reports" / "ladder" / "protocol-v1" / model / f"{plec}_trials.csv"
+        )
+        if nou.height != vell.height:
+            return False, f"{plec}: {nou.height} proves (antic {vell.height})"
+        completes = int((nou["estat"] == "COMPLETE").sum())
+        detalls.append(
+            f"{plec} {completes} completes (antic {int((vell['state'] == 'COMPLETE').sum())})"
+        )
+    return True, "; ".join(detalls)
+
+
+def paritat_5b(arguments: list[str]) -> int:
+    """Tasca «bloc5 paritat-5b»: regla R2 de D0 per a e2, e3 i e4."""
+    import argparse
+
+    lector = argparse.ArgumentParser(prog="bloc5 paritat-5b")
+    lector.add_argument("--models", nargs="+", default=["e2", "e3", "e4"])
+    opcions = lector.parse_args(arguments)
+    antic = ruta_antic()
+    ctx, plecs, pi_ref = context_prova()
+    arrel_antiga = antic / "data" / "processed" / "protocol" / "protocol-v1"
+    arrel_nova = RUTA_PUNTUACIONS_PROTOCOL / ETIQUETA
+    comprovacions = []
+    for model in opcions.models:
+        comprovacions.append((f"{model}: estudis d'Optuna", compara_estudis(antic, model)))
+        nous = ap_std_per_llavor(arrel_nova, model, "prova", ctx, plecs, pi_ref)
+        vells = ap_std_per_llavor(arrel_antiga, model, "te", ctx, plecs, pi_ref)
+        comprovacions.append((f"{model}: regla R2", regla_r2(nous, vells)))
+    return mostra(comprovacions)
+
+
+def diagnostic_escala(arguments: list[str]) -> int:
+    """Tasca «bloc5 diagnostic-escala».
+
+    --mode estudi-cpu: torna a fer l'estudi d'Optuna d'un plec a la CPU i el compara prova a prova
+    amb l'antic (el codi nou ha de reproduir-lo exactament). No desa cap resultat del protocol.
+    --mode parametres-antics: regla R3 de D0. Entrena el model nou (GPU) als tres plecs i a les
+    llavors indicades amb els hiperparàmetres antics de cada plec i hi aplica la regla R2.
+    """
+    import argparse
+
+    from tfm_aml.models import gbdt
+    from tfm_aml.models.escala import carrega_matriu
+
+    lector = argparse.ArgumentParser(prog="bloc5 diagnostic-escala")
+    lector.add_argument("--model", choices=gbdt.MODELS, required=True)
+    lector.add_argument("--mode", choices=["estudi-cpu", "parametres-antics"], required=True)
+    lector.add_argument("--plec", default="F1", choices=list(PLECS))
+    lector.add_argument("--llavors", type=int, default=5)
+    lector.add_argument("--dispositiu", default="cuda", choices=["cuda", "cpu"])
+    opcions = lector.parse_args(arguments)
+    antic = ruta_antic()
+    ctx, plecs, pi_ref = context_prova()
+    x = carrega_matriu(gbdt.columnes(opcions.model), ctx)
+    informes_antics = antic / "reports" / "protocol" / "protocol-v1" / opcions.model
+    if opcions.mode == "estudi-cpu":
+        plec = {p.nom: p for p in plecs}[opcions.plec]
+        r = gbdt.ajusta(
+            x[plec.entrenament],
+            ctx.y[plec.entrenament],
+            x[plec.validacio],
+            ctx.y[plec.validacio],
+            dispositiu="cpu",
+            avis=registre.info,
+        )
+        vell = pl.read_csv(
+            antic / "reports" / "ladder" / "protocol-v1" / opcions.model / f"{plec.nom}_trials.csv"
+        )
+        nou = pl.DataFrame(r["files_proves"]).rename(
+            {
+                "prova": "trial",
+                "estat": "state",
+                "ap_validacio": "ap_val",
+                "darrer_aucpr": "last_aucpr",
+                "arbres": "n_trees",
+            }
+        )
+        columnes = [c for c in vell.columns if c != "fit_s"]
+        resultat = compara_taules(nou.select(columnes), vell.select(columnes), {}, 1e-9)
+        info = json.loads((informes_antics / f"{plec.nom}_s0.json").read_text(encoding="utf-8"))
+        iguals = r["parametres"] == info["params"] and r["arbres"] == info["n_trees"]
+        comprovacions = [
+            (f"{opcions.model} {plec.nom}: proves a la CPU", resultat),
+            (
+                f"{opcions.model} {plec.nom}: model triat",
+                (
+                    iguals,
+                    f"{r['arbres']} arbres (antic {info['n_trees']}), millor prova "
+                    f"{r['millor_prova']}",
+                ),
+            ),
+        ]
+        return mostra(comprovacions)
+    nous = {}
+    for llavor in range(opcions.llavors):
+        valors = []
+        for plec in plecs:
+            fitxer = informes_antics / f"{plec.nom}_s0.json"
+            parametres = json.loads(fitxer.read_text(encoding="utf-8"))["params"]
+            r = gbdt.reajusta(
+                x[plec.entrenament],
+                ctx.y[plec.entrenament],
+                x[plec.validacio],
+                ctx.y[plec.validacio],
+                parametres,
+                llavor,
+                dispositiu=opcions.dispositiu,
+            )
+            from tfm_aml.avaluacio.metriques import Puntuacions
+
+            s = gbdt.puntua(r["model"], x[plec.prova], r["arbres"])
+            valors.append(Puntuacions(s, ctx.y[plec.prova]).estadistics(pi_ref=pi_ref)["ap_std"])
+            registre.info(f"  {plec.nom} llavor {llavor}: {r['arbres']} arbres")
+        nous[llavor] = float(np.mean(valors))
+    arrel_antiga = antic / "data" / "processed" / "protocol" / "protocol-v1"
+    vells = ap_std_per_llavor(arrel_antiga, opcions.model, "te", ctx, plecs, pi_ref)
+    return mostra(
+        [(f"{opcions.model}: regla R2 amb els hiperparàmetres antics", regla_r2(nous, vells))]
+    )

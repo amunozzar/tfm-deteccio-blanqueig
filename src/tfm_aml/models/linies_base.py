@@ -167,7 +167,8 @@ def informe_regles(resultats, y, noms) -> list[dict]:
     return files
 
 
-def desa_plec(model, plec, s_validacio, s_prova, s_tram, info, ctx) -> dict:
+def desa_plec(model, plec, s_validacio, s_prova, s_tram, info, ctx, llavor: int = 0) -> dict:
+    """Llindars només amb la validació, puntuacions en float32 i informació del plec."""
     informes, puntuacions = carpetes(model)
 
     def f32(a):
@@ -177,12 +178,12 @@ def desa_plec(model, plec, s_validacio, s_prova, s_tram, info, ctx) -> dict:
     llindars = ajusta_llindars(
         s_validacio.astype(np.float64), ctx.y[plec.validacio], plec.dies_validacio
     )
-    info = completa_info(info, model, 0, plec, ctx, llindars)
+    info = completa_info(info, model, llavor, plec, ctx, llindars)
     vectors = {"validacio": s_validacio, "prova": s_prova}
     if s_tram is not None:
         vectors["tram"] = s_tram
-    np.savez_compressed(puntuacions / f"{plec.nom}_s0.npz", **vectors)
-    (informes / f"{plec.nom}_s0.json").write_text(
+    np.savez_compressed(puntuacions / f"{plec.nom}_s{llavor}.npz", **vectors)
+    (informes / f"{plec.nom}_s{llavor}.json").write_text(
         json.dumps(info, indent=2) + "\n", encoding="utf-8"
     )
     return llindars
