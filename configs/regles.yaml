@@ -1,0 +1,127 @@
+versio: 1
+estat: ajustat
+descripcio: E0 de l'escala d'ablació. Sis regles de senyal d'alerta clàssiques sobre variables de la pròpia
+  fila o de finestres estrictament anteriors (matriu del Bloc 4a). Cap etiqueta ni tipologia. Els llindars
+  q són quantils de les files d'entrenament de F1 i valen igual a tots els plecs. La puntuació és la suma
+  dels pesos de les regles activades. Traducció de configs/rules.yaml del projecte antic (D10) amb els
+  noms de columna nous i els mateixos llindars.
+ajust:
+  plec: F1
+  files: entrenament
+  etiquetes: false
+  metode_quantil: higher
+  massa_cua_una_condicio: 0.0001
+  nota: les regles d'una sola condició busquen una cua d'unes 37 files per dia a F1, de manera que tot
+    el motor tingui l'ordre de magnitud de la capacitat (240 alertes per dia)
+regles:
+- id: R1
+  nom: import_molt_alt
+  senyal: Operació d'un import inusualment alt respecte de tot el flux de transaccions.
+  pes: 1
+  totes:
+  - columna: import_pagat_usd
+    op: '>='
+    q: 0.9999
+    valor: 382864263.8964938
+- id: R2
+  nom: estructuracio
+  senyal: Import just per sota d'un llindar d'import alt (entre el 90 % i el 100 % del quantil 0.99) d'un
+    compte que ja ha fet sortides recents, típic del fraccionament per evitar controls.
+  pes: 1
+  totes:
+  - columna: import_pagat_usd
+    op: '>='
+    q: 0.99
+    mult: 0.9
+    valor: 3055451.9631931167
+  - columna: import_pagat_usd
+    op: <
+    q: 0.99
+    valor: 3394946.6257701297
+  - columna: g2_origen_sortides_24h
+    op: '>='
+    q: 0.95
+    minim: 1
+    valor: 9491.0
+- id: R3
+  nom: velocitat
+  senyal: 'Moviment ràpid de fons: molts moviments en 24 h al compte d''origen (sortides) o al compte
+    de destí (entrades).'
+  pes: 1
+  alguna:
+  - columna: g2_origen_sortides_24h
+    op: '>='
+    q: 0.9999
+    valor: 26354.0
+  - columna: g2_desti_entrades_24h
+    op: '>='
+    q: 0.9999
+    valor: 435.0
+- id: R4
+  nom: rafega_contraparts_noves
+  senyal: Compte d'origen que en 6 h ha operat amb moltes contraparts noves, típic de comptes de pas o
+    de dispersió.
+  pes: 1
+  totes:
+  - columna: g2_origen_contraparts_noves_6h
+    op: '>='
+    q: 0.9999
+    valor: 2449.0
+- id: R5
+  nom: canvi_moneda_import_alt
+  senyal: Operació amb canvi de moneda i import alt.
+  pes: 1
+  totes:
+  - columna: g1_moneda_diferent
+    op: ==
+    valor: 1
+  - columna: import_pagat_usd
+    op: '>='
+    q: 0.999
+    valor: 64981577.28780636
+- id: R6
+  nom: canal_alt_risc
+  senyal: Canal de risc elevat (efectiu o criptoactius) amb import alt.
+  pes: 1
+  totes:
+  - columna: payment_format
+    en:
+    - Bitcoin
+    - Cash
+  - columna: import_pagat_usd
+    op: '>='
+    q: 0.999
+    valor: 64981577.28780636
+resum_ajust:
+  files: 1040667
+  dies: 2.3333333333333335
+  regles:
+    R1:
+      activacions: 105
+      fraccio: 0.00010089682866853663
+      per_dia: 45.0
+    R2:
+      activacions: 48
+      fraccio: 4.612426453418817e-05
+      per_dia: 20.57142857142857
+    R3:
+      activacions: 216
+      fraccio: 0.00020755919040384675
+      per_dia: 92.57142857142857
+    R4:
+      activacions: 107
+      fraccio: 0.00010281867302412779
+      per_dia: 45.857142857142854
+    R5:
+      activacions: 73
+      fraccio: 7.014731897907784e-05
+      per_dia: 31.285714285714285
+    R6:
+      activacions: 223
+      fraccio: 0.00021428564564841587
+      per_dia: 95.57142857142857
+  unio:
+    activacions: 743
+    fraccio: 0.000713965178102121
+    per_dia: 318.4285714285714
+signatura: 5e57b0892d3d8984b45388f692bb63196da52fa997fdb62ec7df42ac73dfed55

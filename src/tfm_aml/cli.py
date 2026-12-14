@@ -219,6 +219,33 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Compara el Bloc 4b amb el projecte antic",
         ),
     },
+    "bloc5": {
+        "comprova-regles": (
+            "tfm_aml.models.linies_base",
+            "comprova_regles",
+            "Reajusta les regles de l'E0 sense etiquetes i les compara amb les registrades (D10)",
+        ),
+        "executa": (
+            "tfm_aml.models.linies_base",
+            "executa",
+            "Puntua l'E0 (--model e0) o l'E1 (--model e1) als tres plecs",
+        ),
+        "informe-5a": (
+            "tfm_aml.models.tasques",
+            "informe_5a",
+            "Informe del protocol amb xgb_mini, e0 i e1",
+        ),
+        "paritat-5a": (
+            "tfm_aml.models.paritat",
+            "paritat_5a",
+            "Compara el Bloc 5a amb el Bloc 8a antic",
+        ),
+        "diagnostic-e1": (
+            "tfm_aml.models.paritat",
+            "diagnostic_e1",
+            "Diagnòstic de la diferència de l'E1 amb el projecte antic (regla R4)",
+        ),
+    },
 }
 
 

@@ -299,3 +299,76 @@ entrades:
     hi és configs/microlots.yaml. Noms nous: recall240 és recall a 240 alertes per dia.'
   data_registre: '2026-12-14'
   empremta: 1453379840ee1acb108183c40978b0572713eb776dba66c77dfc00aeb4048074
+- id: D10
+  titol: 'E0: motor de regles transparent ajustat sense etiquetes'
+  data_original: '2026-11-25'
+  commit_original: e928ac8
+  despres_de_congelar: true
+  resultats_prova_coneguts: false
+  canvi: 'E0 de l''escala d''ablació (Bloc 8): motor de regles transparent configs/rules.yaml amb sis
+    regles de senyal d''alerta clàssiques (import molt alt, estructuració, velocitat, ràfega de contraparts
+    noves, canvi de moneda amb import alt i canal d''alt risc amb import alt), cadascuna sobre variables
+    de la pròpia fila o de finestres estrictament anteriors de la matriu del Bloc 6. Els llindars són
+    quantils de les files de train de F1 (sense etiquetes), calculats una sola vegada i idèntics a tots
+    els plecs. La puntuació és la suma de pesos (iguals) de les regles activades. Signatura SHA-256 de
+    configs/rules.yaml: 6e6dc98dc7c331154f8f876d016028d0dbe90760cd47de24ee3d7d35a25341de.'
+  motiu: 'Una línia de base de regles ha de ser una pràctica realista i no un model entrenat: un motor
+    de regles de producció no es reentrena a cada plec, de manera que els llindars es fixen una sola vegada
+    amb el període més antic (el train de F1), que precedeix tots els períodes de validació i de prova.
+    Es fixen sense etiquetes perquè el resultat de l''E0 mesuri la regla experta i no un ajust encobert
+    a les dades. Les tipologies del generador no intervenen en la tria de les regles.'
+  impacte: 'Cap sobre el protocol v1: no canvia plecs, mètriques, llindars ni pressupost. No s''ha mirat
+    cap puntuació de l''E0 ni de l''E1 a la validació ni a la prova en registrar-la; els resultats de
+    prova del Bloc 5 (xgb_mini, ach i random) es coneixien abans però no han intervingut en la tria de
+    les regles ni dels quantils. Un canvi posterior de les regles exigeix una entrada nova i no es pot
+    presentar com a E0.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts; l''original no tenia regles
+    ni prediccions. La numeració dels blocs és l''antiga: el Bloc 8 antic és el Bloc 5 d''aquest repositori
+    i el Bloc 6 antic n''és el Bloc 4a. El fitxer configs/rules.yaml antic hi és configs/regles.yaml:
+    les mateixes sis regles i els mateixos llindars, amb els noms de columna nous (amt_usd és import_pagat_usd,
+    src_n_out_24h és g2_origen_sortides_24h, dst_n_in_24h és g2_desti_entrades_24h, src_new_cp_6h és g2_origen_contraparts_noves_6h,
+    cross_cur és g1_moneda_diferent i fmt és payment_format) i les claus en català. Signatura SHA-256
+    de configs/regles.yaml: 5e57b0892d3d8984b45388f692bb63196da52fa997fdb62ec7df42ac73dfed55. La tasca
+    «bloc5 comprova-regles» torna a calcular els llindars sense etiquetes i comprova que donen aquest
+    mateix fitxer.'
+  data_registre: '2026-12-14'
+  empremta: d09ec045b584a0f089f683239dc93c9ff804bf9c5218b8dd2100107150628980
+- id: D17
+  titol: Excepció de paritat de l'informe de l'E1 (Bloc 5a)
+  data_original: null
+  commit_original: null
+  canvi: La tasca «bloc5 paritat-5a» compara les files d'e1:0 de l'informe del protocol (resultats_llargs_5a.csv
+    contra results_long_b8a.csv antic) amb una tolerància relativa de 1e-4 en lloc de 1e-6, i en mostra
+    el resultat com a [AVÍS]. Les puntuacions i els llindars de l'E1 continuen amb la tolerància absoluta
+    de 1e-6 i la C triada a cada plec ha de ser idèntica. Tota la resta del Bloc 5a es continua comparant
+    amb la regla R1 de D0. L'E1 continua executant-se amb el nombre de fils per defecte de la biblioteca
+    de càlcul numèric.
+  motiu: 'La primera execució del Bloc 5a sobre les dades reals (2026-12-14) va donar paritat exacta a
+    les regles, a l''E0 i a la taula per regla, i les puntuacions de l''E1 a menys de 2.7e-7 de les antigues,
+    però l''informe de l''E1 va diferir fins a 7.6e-6 al punt i 2.6e-5 a un límit superior. La tasca «bloc5
+    diagnostic-e1» (plec F1) va donar: el codi nou executat dues vegades, 0; el codi antic i el nou executats
+    ara, 0, tant amb 16 fils com amb 1 fil; el codi nou amb 1 fil i amb 16 fils, 2.06e-6; les puntuacions
+    antigues desades i el codi antic executat ara, 2.61e-8. El codi nou fa, doncs, exactament el mateix
+    que l''antic, i la diferència ve de l''entorn numèric de l''execució antiga (2026-11-25): l''ordre
+    de les sumes de la biblioteca de càlcul numèric depèn dels fils i de la seva versió, i amb uns 800000
+    valors per plec una diferència de 1e-8 en les puntuacions basta per canviar l''ordre de transaccions
+    gairebé empatades. Es mantenen els fils per defecte perquè són els que reprodueixen millor l''execució
+    antiga (2.6e-8, enfront de 2.1e-6 amb un sol fil).'
+  impacte: 'Cap conclusió no canvia: la C triada, les iteracions i totes les mitjanes de l''informe de
+    l''E1 coincideixen fins al quart decimal amb les antigues. L''entrada es registra després de conèixer
+    la discrepància i no afecta cap altre model. La reproductibilitat de l''E1 entre màquines queda limitada
+    a l''ordre de 1e-6 en les puntuacions, i així s''ha de dir a la memòria.'
+  regles:
+    R1: L'excepció només s'aplica a les files d'e1:0 de l'informe; si superen la tolerància relativa de
+      1e-4, la comparació dona ERROR (R4 de D0).
+    R2: Les puntuacions de l'E1 han de continuar a menys de 1e-6 de les antigues i la C triada ha de ser
+      la mateixa a cada plec.
+    R3: L'excepció és vàlida mentre «bloc5 diagnostic-e1» doni 0 a les comparacions B (dues execucions),
+      D i E (codi antic i nou).
+  prediccions:
+    P1: Amb l'excepció, «bloc5 paritat-5a» dona 5 OK i 1 AVÍS, sense cap ERROR. Probabilitat 0.95.
+  data_registre: '2026-12-14'
+  empremta: 1ebc659cc0ee301a1aab98306b9735938d9c7bda77608aca962ee4dac0570415
