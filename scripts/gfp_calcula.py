@@ -9,8 +9,10 @@ configuració que escriu «bloc6 gfp-entrada» a data/interim/gfp i escriu un pa
 Semàntica temporal. El preprocessador insereix les arestes al graf i després en calcula els
 patrons, de manera que una crida amb diverses arestes deixa que una aresta vegi les posteriors del
 mateix lot. Per això les arestes s'envien d'una en una, en ordre de marca de temps; dins del mateix
-minut, en ordre d'id_transaccio ascendent (ordre directe) o descendent (ordre invers). Cada aresta
-veu, doncs, les anteriors i ella mateixa, i les del mateix minut que la precedeixen en l'ordre.
+minut, en ordre d'id_transaccio ascendent (ordre directe), descendent (ordre invers) o aleatori
+(ordre aleatori, D20: una clau splitmix64 de l'id i d'una llavor fixa, que no depèn de cap versió de
+numpy). Cada aresta veu, doncs, les anteriors i ella mateixa, i les del mateix minut que la
+precedeixen en l'ordre.
 
 Prova de truncament: es recalculen des de zero els prefixos que acaben a unes fraccions del total
 (tallant a mig minut) i les variables de les arestes del prefix han de ser idèntiques a les de
@@ -18,6 +20,7 @@ l'execució completa. Si no ho són, l'execució s'atura sense escriure cap vari
 
   ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre directe
   ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre invers
+  ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre aleatori
   ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre directe --pilot     (prova pilot de temps)
 
 Prova pilot: escalfa el graf amb les 24 hores anteriors al 40 % de les dades i mesura el temps de
@@ -25,11 +28,13 @@ Prova pilot: escalfa el graf amb les 24 hores anteriors al 40 % de les dades i m
 """
 
 import argparse
+import hashlib
 import json
 import platform
 import sys
 import time
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import polars as pl
@@ -59,8 +64,34 @@ def parametres(c: dict) -> dict:
     return p
 
 
-def ordena(arestes: pl.DataFrame, ordre: str) -> pl.DataFrame:
+MASCARA = (1 << 64) - 1
+
+
+def barreja(ids: np.ndarray, llavor: int) -> np.ndarray:
+    """Clau pseudoaleatòria splitmix64 de cada id (bijectiva: dos ids no tenen la mateixa clau)."""
+    with np.errstate(over="ignore"):
+        z = ids.astype(np.uint64) + np.uint64((int(llavor) * 0x9E3779B97F4A7C15) & MASCARA)
+        z = (z ^ (z >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+        z = (z ^ (z >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+        return z ^ (z >> np.uint64(31))
+
+
+def ordena(arestes: pl.DataFrame, ordre: str, llavor: Optional[int] = None) -> pl.DataFrame:
+    if ordre == "aleatori":
+        if llavor is None:
+            raise ValueError("L'ordre aleatori necessita la llavor.")
+        clau = barreja(arestes["id_transaccio"].to_numpy(), llavor)
+        return (
+            arestes.with_columns(pl.Series("clau", clau, dtype=pl.UInt64))
+            .sort(["segons", "clau"])
+            .drop("clau")
+        )
     return arestes.sort(["segons", "id_transaccio"], descending=[False, ordre == "invers"])
+
+
+def empremta_ordre(ids) -> str:
+    """SHA-256 de la seqüència d'ids en l'ordre de càlcul."""
+    return hashlib.sha256(np.ascontiguousarray(ids, dtype="<i8").tobytes()).hexdigest()
 
 
 def calcula(matriu: np.ndarray, p: dict, avis=None) -> np.ndarray:
@@ -137,7 +168,7 @@ def pilot(arestes: pl.DataFrame, p: dict, inici: float, n: int, finestra: int) -
 
 def main(arguments=None) -> int:
     lector = argparse.ArgumentParser(prog="gfp_calcula")
-    lector.add_argument("--ordre", choices=["directe", "invers"], required=True)
+    lector.add_argument("--ordre", choices=["directe", "invers", "aleatori"], required=True)
     lector.add_argument("--carpeta", default=str(CARPETA))
     lector.add_argument("--pilot", action="store_true", help="prova pilot de temps")
     lector.add_argument("--inici-pilot", type=float, default=0.4)
@@ -148,8 +179,15 @@ def main(arguments=None) -> int:
     carpeta = Path(opcions.carpeta)
     c = json.loads((carpeta / "configuracio.json").read_text(encoding="utf-8"))
     noms = c["noms"]
+    prefix = c["prefix"].get(opcions.ordre)
+    llavor = c.get("llavor_aleatori")
+    if prefix is None or (opcions.ordre == "aleatori" and llavor is None):
+        raise SystemExit(
+            "La configuració de data/interim/gfp és anterior a l'ordre aleatori: torna a executar "
+            "«bloc6 gfp-entrada» a Windows."
+        )
     p = parametres(c)
-    arestes = ordena(pl.read_parquet(carpeta / "arestes.parquet"), opcions.ordre)
+    arestes = ordena(pl.read_parquet(carpeta / "arestes.parquet"), opcions.ordre, llavor)
     if opcions.pilot:
         return pilot(
             arestes, p, opcions.inici_pilot, opcions.arestes_pilot, int(c["finestra_segons"])
@@ -185,7 +223,6 @@ def main(arguments=None) -> int:
     if any(pr["diferencia"] != 0.0 for pr in proves):
         print("PROVA DE TRUNCAMENT: FALLA (les variables depenen d'arestes posteriors)")
         return 1
-    prefix = c["prefix"][opcions.ordre]
     taula = pl.DataFrame({"id_transaccio": arestes["id_transaccio"]}).hstack(
         pl.DataFrame(x, schema=[f"{prefix}{n}" for n in noms])
     )
@@ -195,6 +232,8 @@ def main(arguments=None) -> int:
         json.dumps(
             {
                 "ordre": opcions.ordre,
+                "llavor": llavor if opcions.ordre == "aleatori" else None,
+                "empremta_ordre": empremta_ordre(arestes["id_transaccio"].to_numpy()),
                 "arestes": len(m),
                 "segons": segons_total,
                 "truncaments": proves,

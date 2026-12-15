@@ -1,0 +1,6 @@
+# Bloc 7 i 8: GNN (E5 i E6) amb PyTorch a la GPU, al mateix entorn .venv de Windows.
+# PyPI només té la versió de torch per a la CPU a Windows; la versió amb CUDA 12.6 s'instal·la des
+# de l'índex de PyTorch, i funciona amb qualsevol controlador de NVIDIA que admeti CUDA 12:
+#   python -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu126
+# Comprovació: python -m tfm_aml bloc7 entorn
+torch==2.14.0

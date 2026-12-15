@@ -8,3 +8,11 @@ Regles de D19:
   regla B (els patrons substitueixen l'historial de la parella): e4_gfp_sp menys e4_s6 -0.0013, soroll més gran 0.0171: sí
   regla C (l'ordre dins del minut influeix): e4_gfp_inv menys e4_gfp -0.0712, soroll més gran 0.0122: sí; l'AP de l'E4b es reporta com una fita superior
   descriptiu (l'E4b perd nivell sense la parella): e4_gfp_sp menys e4_gfp -0.0973, soroll més gran 0.0094: sí
+  e4_gfp_alea: mitjana 0.5308, soroll 0.0210 (0.5426, 0.5327, 0.5354, 0.5215, 0.5216)
+Regles de D20:
+  regla E (l'ordre del fitxer aporta informació més enllà d'un ordre aleatori): e4_gfp menys e4_gfp_alea +0.0464, soroll més gran 0.0210: sí
+  regla F (l'E4b amb ordre aleatori canvia el nivell d'e4_s6): e4_gfp_alea menys e4_s6 +0.0495, soroll més gran 0.0210: sí (millor)
+  descriptiu (e4_gfp_alea canvia el nivell d'e4_gfp_inv): diferència +0.0249, soroll més gran 0.0210: sí
+  referència: e4_gfp_alea és l'E4b de referència per als blocs següents; e4_gfp es reporta com a fita superior
+  diagnòstic: la posició de les il·lícites està associada a l'etiqueta (z -22.98); ordre del flux dins dels intents: no es distingeix
+  lectura de D20: la posició dins del minut està associada a l'etiqueta: e4_gfp aprofita un artefacte del fitxer i no és una fita realista

@@ -643,3 +643,66 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.variants.ESPECIFICACIO_D19) és c6141a37b39cd4507c144e090ce2cd9b6e709eb2ccd47fbaf2cb979941f47842.
   data_registre: '2026-12-15'
   empremta: b5c8dc709ac47b4d3eb79d90cee309be8e25d50012ce14c7d0a18e6250d58218
+- id: D20
+  titol: E4b amb ordre aleatori dins del minut i diagnòstic de l'ordre del fitxer (Bloc 6c)
+  data_original: null
+  commit_original: null
+  canvi: 'Variant nova de l''E4b, e4_gfp_alea: les 52 variables del Graph Feature Preprocessor es tornen
+    a calcular amb la mateixa configuració de D19 (configs/gfp.yaml, signatura be76a108462f1327aae59ca292ea332386b56680c91ab1fd73dca85b1ac2a876)
+    però, dins del minut, en l''ordre d''una clau pseudoaleatòria splitmix64 de l''id_transaccio amb la
+    llavor 20261215 (prefix gfpa_). La clau no depèn de cap versió de numpy, i «bloc6 gfp-comprova» verifica
+    amb l''empremta SHA-256 de la seqüència d''ids que l''script ha fet servir aquest ordre. Mateixa especificació
+    de model que e4_gfp (D11 amb scale_pos_weight = 1, D14), tres plecs i cinc llavors, amb cerca d''hiperparàmetres
+    a la llavor 0. Tasca nova «bloc6 diagnostic-ordre», que descriu l''ordre del fitxer sense entrenar
+    cap model: ordre global de les files, posició de les il·lícites dins del minut, agrupament de comptes
+    i d''il·lícites i ordre del flux dels diners. L''E4b de referència per als blocs següents (E5, E6,
+    explicabilitat i comparacions) és e4_gfp_alea, sigui quin sigui el resultat; e4_gfp es reporta com
+    a fita superior (regla C de D19).'
+  motiu: 'La regla C de D19 va ser sí: amb l''ordre invers dins del minut, l''AP estandarditzada de l''E4b
+    baixa 0,0712, unes sis vegades el soroll, de manera que l''ordre de les files del CSV dins del minut
+    explica una part important de la millora de l''E4b (+0,0959 sobre e4_s6). Aquest ordre pot ser l''ordre
+    real d''arribada (H1) o un artefacte de com es va escriure el fitxer (H2), i les dues ordenacions
+    de D19 no ho distingeixen. Un ordre aleatori dins del minut és l''única referència que no depèn del
+    fitxer: conserva l''efecte de veure una part del mateix minut i elimina la informació de l''ordre.
+    Fixar-lo com a referència abans de veure el diagnòstic evita que la tria depengui dels resultats (Simmons
+    et al., 2011).'
+  impacte: 'Les variables de D19 i els resultats d''e4_gfp, e4_gfp_sp i e4_gfp_inv no canvien. Es coneixen
+    els resultats de D19 (mitjanes de cinc llavors: e4_s6 0,4812, e4_gfp 0,5771, e4_gfp_sp 0,4799 i e4_gfp_inv
+    0,5059), però no les variables de l''ordre aleatori ni el diagnòstic, que es calculen després d''aquest
+    registre. Es fa servir una sola permutació: la variància que hi afegiria una altra llavor de l''ordre
+    no es mesura i es declara com a limitació. El diagnòstic fa servir les etiquetes de tot el període,
+    però només per descriure el fitxer: no tria cap model ni cap hiperparàmetre. Comprovació prèvia amb
+    Snap ML 1.15.6: no és possible una versió exacta que exclogui tot el minut com les variables del Bloc
+    4, perquè transform sempre insereix l''aresta i, encara que els patrons ignoren les arestes amb una
+    marca de temps posterior, les estadístiques de vèrtex les compten; per això no es fa cap variant estricta,
+    i la comparació amb l''E5 i l''E6, que exclouen el minut, ho haurà de declarar.'
+  regles:
+    E: L'ordre del fitxer aporta informació més enllà d'un ordre aleatori si e4_gfp supera e4_gfp_alea
+      més enllà del soroll més gran de les dues famílies (diferència de les mitjanes de cinc llavors de
+      l'AP estandarditzada, mitjana dels tres plecs, contra el màxim menys el mínim).
+    F: L'E4b amb ordre aleatori (e4_gfp_alea) canvia el nivell d'e4_s6 amb el mateix criteri. Es reporta
+      el sentit.
+    G: 'Diagnòstic de l''ordre: (a) la posició dins del minut està associada a l''etiqueta si el valor
+      absolut del z de Wilcoxon estratificat per minut (van Elteren, 1960) supera 3; (b) el fitxer agrupa
+      una propietat si les parelles consecutives del minut que la comparteixen superen el doble de les
+      esperades sota un ordre aleatori; (c) l''ordre segueix el flux dels diners si el límit inferior
+      de l''interval de Wilson del 95 % (Wilson, 1927) de la proporció de parelles entrada i sortida d''un
+      mateix compte amb l''entrada primer supera 0,5, i hi va en contra si el superior no arriba a 0,5.'
+    H: 'Lectura: si E és no, els dos ordres són equivalents; si E és sí i (a) és sí, e4_gfp aprofita un
+      artefacte del fitxer i no és una fita realista; si E és sí, (a) és no i (c) dins dels intents segueix
+      el flux, e4_gfp és la fita d''un sistema que conegués l''ordre exacte d''arribada; en qualsevol
+      altre cas, l''avantatge d''e4_gfp es tracta com un artefacte del fitxer.'
+    I: Si la prova de truncament de l'ordre aleatori no és exacta o l'empremta de l'ordre no és la de
+      la llavor registrada, no s'entrena cap model (R4 de D0).
+  prediccions:
+    P5: La regla E és sí (l'ordre del fitxer aporta informació). Probabilitat 0.65.
+    P6: La regla F és sí, millor (e4_gfp_alea supera e4_s6 més enllà del soroll). Probabilitat 0.85.
+    P7: e4_gfp_alea supera e4_gfp_inv més enllà del soroll (descriptiu). Probabilitat 0.50.
+    P8: 'Diagnòstic (a): la posició dins del minut està associada a l''etiqueta. Probabilitat 0.50.'
+    P9: 'Diagnòstic (b): el fitxer agrupa les il·lícites dins del minut. Probabilitat 0.60.'
+    P10: 'Diagnòstic (c): dins dels intents, l''ordre segueix el flux dels diners. Probabilitat 0.45.'
+    P11: 'Temps: el càlcul de l''ordre aleatori dura entre 18 i 26 minuts (probabilitat 0.75) i l''entrenament
+      d''e4_gfp_alea, entre 6 i 12 minuts (probabilitat 0.75).'
+  nota: La signatura SHA-256 de l'especificació (models.variants.ESPECIFICACIO_D20) és 54ffe214a41351cbe02cdda0e1f4a2946d11055468b2d21cdd9ca9a0da29cf8f.
+  data_registre: '2026-12-15'
+  empremta: 37e8828564ac2c6de9f9df092d0d0f7edf6b14615afe440b4174b163b8a5fa3f

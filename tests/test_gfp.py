@@ -125,3 +125,106 @@ def test_les_regles_de_d19():
     assert r["D19 regla A: l'E4b canvia el nivell d'e4_s6"] is True
     assert r["D19 regla B: els patrons substitueixen la parella"] is False
     assert r["D19 regla C: l'ordre dins del minut influeix"] is False
+
+
+def test_l_ordre_aleatori_de_d20():
+    s = script()
+    ids = np.arange(0, 200_000, dtype=np.int64)
+    assert np.array_equal(s.barreja(ids, gfp.LLAVOR_ALEATORI), gfp.barreja(ids))
+    assert len(np.unique(gfp.barreja(ids))) == len(ids)
+    assert not np.array_equal(gfp.barreja(ids), gfp.barreja(ids, 7))
+    a = pl.DataFrame(
+        {
+            "id_transaccio": list(range(1, 41)),
+            "origen": [0] * 40,
+            "desti": [1] * 40,
+            "segons": [60] * 20 + [120] * 20,
+            "import": [1.0] * 40,
+        }
+    )
+    o = s.ordena(a, "aleatori", gfp.LLAVOR_ALEATORI)
+    assert o["segons"].to_list() == a["segons"].to_list()
+    assert sorted(o["id_transaccio"].to_list()[:20]) == list(range(1, 21))
+    assert o["id_transaccio"].to_list()[:20] != list(range(1, 21))
+    assert s.empremta_ordre(o["id_transaccio"].to_numpy()) == gfp.empremta_ordre_aleatori(a)
+    assert gfp.noms_aleatori()[0].startswith("gfpa_") and len(gfp.noms_aleatori()) == 52
+
+
+def test_la_variant_de_d20():
+    from tfm_aml.models import gbdt, variants
+
+    assert variants.columnes("e4", "gfp_alea") == gbdt.columnes("e4") + gfp.noms_aleatori()
+    assert variants.nom_model("e4", "gfp_alea") == "e4_gfp_alea"
+    d = variants.descripcio("e4", "gfp_alea")
+    assert d["decisio"] == "D20" and d["scale_pos_weight"] == 1.0
+    assert gbdt.signatura(variants.ESPECIFICACIO_D19).startswith("c6141a37b39c")
+
+
+def test_les_regles_de_d20():
+    from tfm_aml.models import e4b
+
+    class Fals:
+        def __init__(self, valors):
+            self.valors = valors
+
+        def familia(self, model):
+            punts = self.valors[model]
+            return {
+                "mitjana": sum(punts) / len(punts),
+                "soroll": max(punts) - min(punts),
+                "punts": punts,
+            }
+
+    f = Fals(
+        {
+            "e4_s6": [0.48, 0.49, 0.47],
+            "e4_gfp": [0.58, 0.585, 0.575],
+            "e4_gfp_inv": [0.50, 0.51, 0.505],
+            "e4_gfp_alea": [0.53, 0.535, 0.525],
+        }
+    )
+    diagnostic = {
+        "posicio": {"associada": False, "z": 1.0},
+        "flux_intents": {"veredicte": "segueix el flux"},
+    }
+    r, linies = e4b.regles_d20(f, diagnostic)
+    assert r["D20 regla E: l'ordre del fitxer aporta informació"] is True
+    assert r["D20 sentit de la regla F"] == "millor"
+    assert "ordre exacte d'arribada" in linies[-1]
+    diagnostic["posicio"]["associada"] = True
+    assert "artefacte" in e4b.lectura_d20(True, diagnostic)
+    assert "equivalents" in e4b.lectura_d20(False, diagnostic)
+
+
+def test_el_diagnostic_de_l_ordre():
+    from datetime import datetime, timedelta
+
+    from tfm_aml.variables import ordre_minut
+
+    files = []
+    for m in range(30):
+        t = datetime(2022, 9, 1) + timedelta(minutes=m)
+        # Les il·lícites són sempre les darreres del minut i la sortida va després de l'entrada.
+        files += [(t, f"a{m}", f"b{m}", 0), (t, f"c{m}", f"d{m}", 0), (t, f"e{m}", f"f{m}", 0)]
+        files += [(t, f"x{m}", f"y{m}", 1), (t, f"y{m}", f"z{m}", 1)]
+    t = pl.DataFrame(
+        files, schema=["timestamp", "compte_origen", "compte_desti", "is_laundering"], orient="row"
+    ).with_row_index("id_transaccio")
+    t = t.with_columns(
+        pl.col("id_transaccio").alias("fila_fitxer"),
+        pl.col("is_laundering").cast(pl.Int8),
+        pl.when(pl.col("is_laundering") == 1)
+        .then(pl.col("id_transaccio") // 5)
+        .otherwise(None)
+        .cast(pl.Int32)
+        .alias("id_intent"),
+    )
+    d = ordre_minut.diagnostic_dades(t)
+    assert d["ordre_global"]["files_enrere"] == 0
+    assert d["posicio"]["associada"] and d["posicio"]["z"] > 3
+    assert d["posicio"]["illicites_darreres"] == 0.5
+    assert d["agrupament"]["illicites"]["agrupa"]
+    assert d["flux_intents"]["parelles"] == 30
+    assert d["flux_intents"]["veredicte"] == "segueix el flux"
+    assert ordre_minut.wilson(0, 0)[0] != ordre_minut.wilson(0, 0)[0]
+    assert len(ordre_minut.linies(d)) == 9

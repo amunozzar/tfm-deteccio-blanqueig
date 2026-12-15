@@ -24,6 +24,11 @@
     "e4_gfp_inv:1",
     "e4_gfp_inv:2",
     "e4_gfp_inv:3",
-    "e4_gfp_inv:4"
+    "e4_gfp_inv:4",
+    "e4_gfp_alea:0",
+    "e4_gfp_alea:1",
+    "e4_gfp_alea:2",
+    "e4_gfp_alea:3",
+    "e4_gfp_alea:4"
   ]
 }

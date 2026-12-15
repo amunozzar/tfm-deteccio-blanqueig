@@ -5,13 +5,15 @@ mòdul en prepara l'entrada, en comprova la sortida i en fixa els noms.
 
   bloc6 gfp-entrada    arestes (id, comptes codificats, segons, import) i configuració a
                        data/interim/gfp
-  bloc6 gfp-comprova   alineació, valors, prova de truncament i resum; uneix les dues ordenacions a
-                       data/processed/variables_gfp.parquet
+  bloc6 gfp-comprova   alineació, valors, prova de truncament i resum; uneix les ordenacions a
+                       data/processed/variables_gfp.parquet (la directa i la inversa sempre;
+                       l'aleatòria de D20 si ja s'ha calculat)
 
 Noms de les variables (52): set patrons comptats en quatre caixes de mida (2, 3 a 4, 5 a 9 i 10 o
 més) i sis estadístiques de l'import de les arestes de cada compte de la transacció (sortides i
-entrades de l'origen i del destí). Prefix gfp_ per a l'ordre directe dins del minut (id ascendent)
-i gfpi_ per a l'ordre invers (id descendent), que només fa servir la prova de sensibilitat.
+entrades de l'origen i del destí). Prefix gfp_ per a l'ordre directe dins del minut (id ascendent),
+gfpi_ per a l'ordre invers (id descendent), que només fa servir la prova de sensibilitat de D19, i
+gfpa_ per a l'ordre aleatori de D20 (clau splitmix64 de l'id amb la llavor LLAVOR_ALEATORI).
 """
 
 import argparse
@@ -29,7 +31,9 @@ registre = missatges.obte(__name__)
 
 CARPETA = RUTA_DADES_INTERMEDIES / "gfp"
 RUTA_GFP = RUTA_DADES_PROCESSADES / "variables_gfp.parquet"
-PREFIXOS = {"directe": "gfp_", "invers": "gfpi_"}
+PREFIXOS = {"directe": "gfp_", "invers": "gfpi_", "aleatori": "gfpa_"}
+LLAVOR_ALEATORI = 20261215
+MASCARA = (1 << 64) - 1
 # Patró de la biblioteca: (nom en català, blocs de sortida en ordre).
 PATRONS = {
     "fan": ("ventall", ("entrada", "sortida")),
@@ -98,6 +102,30 @@ def noms_invers() -> list[str]:
     return noms(prefix=PREFIXOS["invers"])
 
 
+def noms_aleatori() -> list[str]:
+    return noms(prefix=PREFIXOS["aleatori"])
+
+
+def barreja(ids: np.ndarray, llavor: int = LLAVOR_ALEATORI) -> np.ndarray:
+    """La mateixa clau splitmix64 que scripts/gfp_calcula.py (ho comprova una prova)."""
+    with np.errstate(over="ignore"):
+        z = ids.astype(np.uint64) + np.uint64((int(llavor) * 0x9E3779B97F4A7C15) & MASCARA)
+        z = (z ^ (z >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+        z = (z ^ (z >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+        return z ^ (z >> np.uint64(31))
+
+
+def empremta_ordre_aleatori(a: pl.DataFrame) -> str:
+    """SHA-256 de la seqüència d'ids en l'ordre aleatori que ha de fer servir l'script."""
+    clau = barreja(a["id_transaccio"].to_numpy())
+    ids = (
+        a.with_columns(pl.Series("clau", clau, dtype=pl.UInt64))
+        .sort(["segons", "clau"])["id_transaccio"]
+        .to_numpy()
+    )
+    return hashlib.sha256(np.ascontiguousarray(ids, dtype="<i8").tobytes()).hexdigest()
+
+
 # Entrada
 
 
@@ -156,7 +184,13 @@ def entrada(arguments: list[str]) -> int:
     a.write_parquet(CARPETA / "arestes.parquet")
     (CARPETA / "configuracio.json").write_text(
         json.dumps(
-            {**c, "noms": noms(c), "prefix": PREFIXOS, "signatura": signatura(c)},
+            {
+                **c,
+                "noms": noms(c),
+                "prefix": PREFIXOS,
+                "llavor_aleatori": LLAVOR_ALEATORI,
+                "signatura": signatura(c),
+            },
             indent=2,
             ensure_ascii=False,
         ),
@@ -192,6 +226,12 @@ def comprova_ordre(ordre: str, ids: pl.Series, c: dict) -> pl.DataFrame:
         raise SystemExit(f"{ruta.name} es va calcular amb una altra configuració.")
     if any(t["diferencia"] != 0.0 for t in resum["truncaments"]):
         raise SystemExit(f"{ruta.name}: la prova de truncament no és exacta.")
+    if ordre == "aleatori":
+        a = pl.read_parquet(CARPETA / "arestes.parquet")
+        if resum.get("llavor") != LLAVOR_ALEATORI or resum.get(
+            "empremta_ordre"
+        ) != empremta_ordre_aleatori(a):
+            raise SystemExit(f"{ruta.name}: l'ordre aleatori no és el de la llavor registrada.")
     t = pl.read_parquet(ruta)
     esperats = ["id_transaccio", *noms(c, PREFIXOS[ordre])]
     if t.columns != esperats:
@@ -213,6 +253,19 @@ def comprova_ordre(ordre: str, ids: pl.Series, c: dict) -> pl.DataFrame:
     return t
 
 
+def compara(a: pl.DataFrame, b: pl.DataFrame, oa: str, ob: str, c: dict) -> str:
+    iguals = sum(
+        bool((a[x] == b[y]).all())
+        for x, y in zip(noms(c, PREFIXOS[oa]), noms(c, PREFIXOS[ob]), strict=True)
+    )
+    va, vb = a.drop("id_transaccio").to_numpy(), b.drop("id_transaccio").to_numpy()
+    diferents = (va != vb).any(axis=1).mean()
+    return (
+        f"Ordre {oa} contra {ob}: {iguals} de {len(noms(c))} variables idèntiques; "
+        f"{diferents:.2%} de les transaccions tenen alguna variable diferent"
+    )
+
+
 def comprova(arguments: list[str]) -> int:
     """Tasca «bloc6 gfp-comprova»."""
     from tfm_aml.eda.comu import carrega_taula
@@ -223,22 +276,18 @@ def comprova(arguments: list[str]) -> int:
     directe = comprova_ordre("directe", ids, c)
     invers = comprova_ordre("invers", ids, c)
     unida = directe.hstack(invers.drop("id_transaccio"))
+    aleatori = None
+    if (RUTA_DADES_PROCESSADES / "variables_gfp_aleatori.parquet").exists():
+        aleatori = comprova_ordre("aleatori", ids, c)
+        unida = unida.hstack(aleatori.drop("id_transaccio"))
+    else:
+        registre.info("L'ordre aleatori (D20) encara no s'ha calculat: només s'uneixen dos ordres.")
     unida.write_parquet(RUTA_GFP)
     d = directe.drop("id_transaccio")
     nuls = [n for n in d.columns if d[n].max() == d[n].min()]
-    iguals = sum(
-        bool((directe[a] == invers[b]).all())
-        for a, b in zip(noms(c, PREFIXOS["directe"]), noms(c, PREFIXOS["invers"]), strict=True)
-    )
-    diferents = (
-        (directe.drop("id_transaccio").to_numpy() != invers.drop("id_transaccio").to_numpy())
-        .any(axis=1)
-        .mean()
-    )
     registre.info(f"Variables constants (sense informació): {len(nuls)} {nuls}")
-    registre.info(
-        f"Ordre directe contra invers: {iguals} de {len(d.columns)} variables idèntiques; "
-        f"{diferents:.2%} de les transaccions tenen alguna variable diferent"
-    )
+    registre.info(compara(directe, invers, "directe", "invers", c))
+    if aleatori is not None:
+        registre.info(compara(directe, aleatori, "directe", "aleatori", c))
     registre.info(f"Escrit: {RUTA_GFP}")
     return 0

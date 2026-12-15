@@ -1,0 +1,9 @@
+Diagnòstic de l'ordre dins del minut (criteris de D20):
+  0. Files del CSV amb una marca de temps anterior a la fila precedent: 2418736 de 5078345 (47.63%)
+  a. Posició de les il·lícites en 4214 minuts mixtos (4947 il·lícites): posició relativa mitjana 0.328 (lícites 0.501); darreres del minut 0.082 (esperat 0.042); primeres 0.132 (esperat 0.042)
+     z de Wilcoxon estratificat -22.98: la posició està associada a l'etiqueta
+  b. Parelles consecutives amb el mateix compte d'origen: 212392 (esperades 10350.9, ràtio 20.52): el fitxer les agrupa
+  b. Parelles consecutives amb el mateix compte de destí: 123312 (esperades 951.1, ràtio 129.65): el fitxer les agrupa
+  b. Parelles consecutives amb dues il·lícites: 96 (esperades 27.4, ràtio 3.51): el fitxer les agrupa
+  c. Ordre del flux, dins dels intents: 1 de 1 parelles amb l'entrada primer (1.000, interval [0.207, 1.000]): no es distingeix
+  c. Ordre del flux, totes les transaccions: 20990 de 35682 parelles amb l'entrada primer (0.588, interval [0.583, 0.593]): segueix el flux

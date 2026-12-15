@@ -21,6 +21,9 @@ D19, només per a l'E4 (E4b, Bloc 6): e4_s6 més les 52 variables del Graph Feat
   gfp      E4b: les 50 variables de l'E4 i les 52 de l'ordre directe (102 variables).
   gfp_sp   E4b sense les quatre variables de l'historial de la parella (98 variables).
   gfp_inv  E4b amb les variables calculades en ordre invers dins del minut (sensibilitat).
+D20, només per a l'E4 (Bloc 6c): l'E4b amb un ordre dins del minut que no depèn del fitxer.
+  gfp_alea E4b amb les variables calculades en un ordre aleatori dins del minut (llavor fixa).
+           És l'E4b de referència per als blocs següents.
 
 A les variants amb estudi nou, les llavors 1 a 4 reutilitzen els hiperparàmetres de la llavor 0
 de la mateixa variant. Tota la resta és l'especificació de D11.
@@ -184,11 +187,38 @@ ESPECIFICACIO_D19 = {
     "plataforma": "només fora de línia",
     "sense_canvis": SENSE_CANVIS_D19,
 }
+ESPECIFICACIO_D20 = {
+    "versio": 1,
+    "signatura_d11": gbdt.signatura(),
+    "signatura_d14": gbdt.signatura(ESPECIFICACIO_D14),
+    "signatura_d19": gbdt.signatura(ESPECIFICACIO_D19),
+    "signatura_gfp": gfp.signatura(),
+    "models": ["e4"],
+    "llavors": 5,
+    "variants": {
+        "gfp_alea": {
+            "mode": "ajust",
+            "treu": [],
+            "afegeix": gfp.noms_aleatori(),
+            "espai": "D11",
+            "rondes_parada": 50,
+            "scale_pos_weight": 1.0,
+        },
+    },
+    "ordre_aleatori": {"clau": "splitmix64 de id_transaccio", "llavor": gfp.LLAVOR_ALEATORI},
+    "semantica": "arestes d'una en una en ordre de marca de temps; dins del minut, ordre de la "
+    "clau aleatòria; cada aresta veu les anteriors i ella mateixa",
+    "referencia": "e4_gfp_alea és l'E4b de referència per als blocs següents; e4_gfp es reporta "
+    "com a fita superior (regla C de D19)",
+    "plataforma": "només fora de línia",
+    "sense_canvis": SENSE_CANVIS_D19,
+}
 DECISIONS = {
     "D12": ESPECIFICACIO_D12,
     "D13": ESPECIFICACIO_D13,
     "D14": ESPECIFICACIO_D14,
     "D19": ESPECIFICACIO_D19,
+    "D20": ESPECIFICACIO_D20,
 }
 VARIANTS = {v: d for d, e in DECISIONS.items() for v in e["variants"]}
 

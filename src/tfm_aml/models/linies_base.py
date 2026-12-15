@@ -52,7 +52,7 @@ def carrega_columnes(noms) -> pl.DataFrame:
 
     noms = [n for n in dict.fromkeys(noms) if n not in ("id_transaccio", "timestamp")]
     de_la_matriu = set(pl.scan_parquet(matriu.RUTA_MATRIU).collect_schema().names())
-    g = [n for n in noms if n.startswith(("gfp_", "gfpi_"))]
+    g = [n for n in noms if n.startswith(("gfp_", "gfpi_", "gfpa_"))]
     m = [n for n in noms if n in de_la_matriu]
     t = [n for n in noms if n not in de_la_matriu and n not in g]
     prohibides = [n for n in t if n in regles.PROHIBIDES]

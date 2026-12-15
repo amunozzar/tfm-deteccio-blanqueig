@@ -1,0 +1,59 @@
+{
+  "ordre_global": {
+    "files": 5078345,
+    "files_enrere": 2418736,
+    "fraccio": 0.47628439507051906
+  },
+  "posicio": {
+    "minuts_mixtos": 4214,
+    "illicites": 4947,
+    "posicio_relativa_illicites": 0.3282507576926073,
+    "posicio_relativa_licites": 0.5006225552633815,
+    "illicites_darreres": 0.0818677986658581,
+    "esperat_darreres": 0.04213618220156895,
+    "illicites_primeres": 0.1322013341419042,
+    "esperat_primeres": 0.04213618220156895,
+    "z": -22.977846662633905,
+    "associada": true
+  },
+  "agrupament": {
+    "origen": {
+      "observades": 212392,
+      "esperades": 10350.92447990195,
+      "ratio": 20.519133379090395,
+      "agrupa": true
+    },
+    "desti": {
+      "observades": 123312,
+      "esperades": 951.0779339281368,
+      "ratio": 129.65498998667488,
+      "agrupa": true
+    },
+    "illicites": {
+      "observades": 96,
+      "esperades": 27.365320157210075,
+      "ratio": 3.508089781098593,
+      "agrupa": true
+    }
+  },
+  "flux_intents": {
+    "parelles": 1,
+    "entrada_primer": 1,
+    "proporcio": 1.0,
+    "interval": [
+      0.2065493117918027,
+      1.0
+    ],
+    "veredicte": "no es distingeix"
+  },
+  "flux_totes": {
+    "parelles": 35682,
+    "entrada_primer": 20990,
+    "proporcio": 0.5882517796087663,
+    "interval": [
+      0.5831360732080152,
+      0.5933484860045458
+    ],
+    "veredicte": "segueix el flux"
+  }
+}
