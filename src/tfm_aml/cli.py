@@ -374,6 +374,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Informe del protocol amb l'E2, e4_s6, l'E4b de referència i l'E5",
         ),
     },
+    "bloc8": {
+        "ports": ("tfm_aml.models.e6", "ports_tasca", "Numeració de ports estricta de les arestes"),
+        "comprova": (
+            "tfm_aml.models.e6",
+            "comprova",
+            "Proves de fuita de l'E6 amb les dades reals",
+        ),
+        "pilot": ("tfm_aml.models.e6", "pilot", "Durada de l'E6 i de l'E5 i projecció del cost"),
+        "e6": ("tfm_aml.models.e6", "e6", "E6 (Multi-GNN) amb la graella de D22 i cinc llavors"),
+        "e5-15": (
+            "tfm_aml.models.e6",
+            "e5_15",
+            "E5 amb la configuració de D21 i el límit d'èpoques de l'E6",
+        ),
+    },
 }
 
 

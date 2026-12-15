@@ -414,9 +414,13 @@ def pilot(arguments: list[str]) -> int:
 
 
 def desa_graella(files: list[dict], plec: str) -> Path:
+    return desa_proves_model(files, MODEL, plec)
+
+
+def desa_proves_model(files: list[dict], model: str, plec: str) -> Path:
     from tfm_aml.models.escala import desa_proves
 
-    return desa_proves(files, MODEL, plec)
+    return desa_proves(files, model, plec)
 
 
 def cerca(g, xa, ctx, plec, avis) -> tuple[dict, list[dict]]:

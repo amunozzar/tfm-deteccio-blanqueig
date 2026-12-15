@@ -153,28 +153,56 @@ def prepara_determinisme() -> None:
     torch.backends.cudnn.benchmark = False
 
 
+@dataclass
+class Arquitectura:
+    """Com es construeixen els lots i el model. Per defecte, l'E5; l'E6 (Bloc 8) en dona una altra.
+
+    fes_lot(g, dades, objectius, conf) i fabrica(dades, conf, llavor, dispositiu); dades és el que
+    cada arquitectura necessita de les arestes (a l'E5, la matriu d'atributs).
+    """
+
+    fes_lot: Callable
+    fabrica: Callable
+    lot_puntuacio: int = 4096
+
+
+def fabrica_e5(xa, conf: Configuracio, llavor: int, dispositiu) -> nn.Module:
+    return nou_model(xa.shape[1], conf, llavor, dispositiu)
+
+
 @torch.no_grad()
-def puntua(model, g: Graf, xa, index: np.ndarray, conf: Configuracio, lot_puntuacio=4096):
+def puntua(
+    model,
+    g: Graf,
+    xa,
+    index: np.ndarray,
+    conf: Configuracio,
+    lot_puntuacio=4096,
+    arq: Optional[Arquitectura] = None,
+):
     """Probabilitats d'il·lícit de les arestes demanades (en l'ordre donat)."""
+    fes_lot = arq.fes_lot if arq else lot
+    lot_puntuacio = arq.lot_puntuacio if arq else lot_puntuacio
     model.eval()
     sortides = []
     objectius = torch.as_tensor(index, dtype=torch.int64, device=g.dispositiu)
     for inici in range(0, len(objectius), lot_puntuacio):
-        b = lot(g, xa, objectius[inici : inici + lot_puntuacio], conf)
+        b = fes_lot(g, xa, objectius[inici : inici + lot_puntuacio], conf)
         sortides.append(torch.sigmoid(model(b)).float().cpu())
     if not sortides:
         return np.zeros(0, dtype=np.float32)
     return torch.cat(sortides).numpy().astype(np.float32)
 
 
-def epoca(model, opt, perdua, g, xa, y, index, conf, generador) -> float:
+def epoca(model, opt, perdua, g, xa, y, index, conf, generador, fes_lot=None) -> float:
+    fes_lot = fes_lot or lot
     model.train()
     ordre = index[torch.randperm(len(index), generator=generador).numpy()]
     objectius = torch.as_tensor(ordre, dtype=torch.int64, device=g.dispositiu)
     etiquetes = torch.as_tensor(y[ordre], dtype=torch.float32, device=g.dispositiu)
     total, passos = 0.0, 0
     for inici in range(0, len(objectius), conf.lot):
-        b = lot(g, xa, objectius[inici : inici + conf.lot], conf)
+        b = fes_lot(g, xa, objectius[inici : inici + conf.lot], conf)
         valor = perdua(model(b), etiquetes[inici : inici + conf.lot])
         opt.zero_grad(set_to_none=True)
         valor.backward()
@@ -197,9 +225,11 @@ def entrena(
     conf: Configuracio,
     llavor: int,
     avis: Optional[Callable[[str], None]] = None,
+    arq: Optional[Arquitectura] = None,
 ) -> dict:
     """Entrena amb parada anticipada per l'AP de validació i retorna el millor estat."""
-    model = nou_model(xa.shape[1], conf, llavor, g.dispositiu)
+    arq = arq or Arquitectura(lot, fabrica_e5)
+    model = arq.fabrica(xa, conf, llavor, g.dispositiu)
     opt = torch.optim.Adam(model.parameters(), lr=conf.taxa)
     pes = torch.tensor(conf.pes_positius, device=g.dispositiu)
     perdua = nn.BCEWithLogitsLoss(pos_weight=pes)
@@ -207,8 +237,8 @@ def entrena(
     millor = {"ap": -math.inf, "epoca": 0, "estat": None, "s_validacio": None}
     historial, inici = [], time.perf_counter()
     for e in range(1, conf.maxim_epoques + 1):
-        p = epoca(model, opt, perdua, g, xa, y, index_e, conf, generador)
-        s_v = puntua(model, g, xa, index_v, conf)
+        p = epoca(model, opt, perdua, g, xa, y, index_e, conf, generador, arq.fes_lot)
+        s_v = puntua(model, g, xa, index_v, conf, arq=arq)
         ap = float(average_precision_score(y[index_v], s_v))
         historial.append({"epoca": e, "perdua": p, "ap_validacio": ap})
         if avis:
