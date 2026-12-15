@@ -367,6 +367,12 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Durada d'un pas d'entrenament i projecció del cost de la graella",
         ),
         "e5": ("tfm_aml.models.e5", "e5", "E5 (GraphSAGE) amb la graella de D21 i cinc llavors"),
+        "decisions": ("tfm_aml.models.decisions_gnn", "decisions", "Regles J, K i L de D21"),
+        "informe": (
+            "tfm_aml.models.decisions_gnn",
+            "informe",
+            "Informe del protocol amb l'E2, e4_s6, l'E4b de referència i l'E5",
+        ),
     },
 }
 

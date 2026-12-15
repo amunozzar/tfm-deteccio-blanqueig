@@ -1,0 +1,89 @@
+{
+  "segons_entrenament": 151.797344599996,
+  "segons_puntuacio": 4.020978799992008,
+  "bytes_model": 445444,
+  "kg_co2": 0.0022145460605388066,
+  "n_arbres": 7,
+  "dispositiu": "cuda:0",
+  "epoques": 7,
+  "parametres": {
+    "ocult": 128,
+    "taxa": 0.003,
+    "abandonament": 0.0,
+    "pes_positius": 1.0,
+    "veins": [
+      10,
+      10
+    ],
+    "lot": 2048,
+    "maxim_epoques": 8,
+    "paciencia": 2,
+    "finestra": 1440
+  },
+  "ap_validacio": 0.36790345080749254,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdua": 0.008194613380241064,
+      "ap_validacio": 0.10471137703894316
+    },
+    {
+      "epoca": 2,
+      "perdua": 0.005378622244039488,
+      "ap_validacio": 0.2039913946955814
+    },
+    {
+      "epoca": 3,
+      "perdua": 0.004934066845622846,
+      "ap_validacio": 0.32230631809408505
+    },
+    {
+      "epoca": 4,
+      "perdua": 0.0047264666350061,
+      "ap_validacio": 0.3388889703140508
+    },
+    {
+      "epoca": 5,
+      "perdua": 0.004605483796579943,
+      "ap_validacio": 0.3574052766998094
+    },
+    {
+      "epoca": 6,
+      "perdua": 0.004509179511194347,
+      "ap_validacio": 0.3464320426690014
+    },
+    {
+      "epoca": 7,
+      "perdua": 0.004394176350281859,
+      "ap_validacio": 0.36790345080749254
+    },
+    {
+      "epoca": 8,
+      "perdua": 0.004325128028133498,
+      "ap_validacio": 0.34315019980006123
+    }
+  ],
+  "podades": 0,
+  "signatura_d21": "279b61fcde817385ac950f8ad44c51851d5439c1fa8176512caac0adc450d03d",
+  "n_atributs_aresta": 29,
+  "proves": 0,
+  "millor_prova": -1,
+  "ap_partida": NaN,
+  "model": "e5",
+  "llavor": 2,
+  "plec": "F2",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1651911,
+  "positius_entrenament": 1677,
+  "n_validacio": 809174,
+  "positius_validacio": 883,
+  "n_prova": 866417,
+  "files_per_segon": 215474.15271170344,
+  "llindars": {
+    "r10": 0.134493887424469,
+    "r50": 0.03164179250597954,
+    "r100": 0.014578871428966522,
+    "r500": 0.00292010186240077,
+    "k240": 0.28320756554603577
+  }
+}

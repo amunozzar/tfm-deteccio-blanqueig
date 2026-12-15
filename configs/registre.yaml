@@ -706,3 +706,59 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.variants.ESPECIFICACIO_D20) és 54ffe214a41351cbe02cdda0e1f4a2946d11055468b2d21cdd9ca9a0da29cf8f.
   data_registre: '2026-12-15'
   empremta: 37e8828564ac2c6de9f9df092d0d0f7edf6b14615afe440b4174b163b8a5fa3f
+- id: D21
+  titol: 'E5: GraphSAGE amb atributs d''aresta sobre el graf temporal estricte (Bloc 7)'
+  data_original: null
+  commit_original: null
+  canvi: 'Model nou E5 (models.gnn.SageAresta): GraphSAGE de dues capes amb agregació per la mitjana;
+    el missatge de cada veí inclou els atributs de l''aresta (grup 1, preparat com a l''E1 amb l''entrenament
+    de cada plec) i la seva antiguitat a la finestra, i cada compte només rep missatges de les seves arestes
+    d''entrada. Atributs dels comptes: log1p dels graus d''entrada i de sortida a la finestra, dividit
+    per 5. El classificador rep les representacions dels dos comptes i el grup 1 de la transacció. Graf
+    temporal estricte: una transacció del minut m veu les arestes dels minuts [m - 1440, m), mai les del
+    mateix minut; mostreig determinista dels 10 veïns d''entrada més recents a cada capa. Pèrdua d''entropia
+    creuada amb pes w per a les il·lícites. Graella de 16 configuracions a la llavor 0 de cada plec (w
+    {1, 6}, mida oculta {64, 128}, taxa {0.001, 0.003}, abandonament {0, 0.2}), Adam, lots de 2048, com
+    a màxim 8 èpoques amb parada anticipada per l''AP de validació i paciència 2; tria per l''AP de validació
+    (empat: la primera de la graella); les llavors 1 a 4 reutilitzen la configuració triada. Determinisme:
+    algorismes deterministes de torch i CUBLAS_WORKSPACE_CONFIG. Regles de decisió J, K i L amb el criteri
+    del soroll de D0.'
+  motiu: 'Primer model de graf après de l''escala: mesura què aporta aprendre del veïnatge temporal dels
+    comptes respecte de les variables fetes a mà (E2 a E4b), amb la mateixa regla del mateix minut que
+    el Bloc 4 i la plataforma, de manera que l''artefacte de l''ordre del fitxer (D20) no hi pot entrar.
+    Es deixa el pas de missatges invers, els identificadors de l''ego i la numeració de ports per a l''E6
+    (Egressy et al., 2024), perquè la comparació entre l''E5 i l''E6 mesuri què aporten. El pes de les
+    il·lícites entra a la graella (opció C del Bloc 7) perquè una xarxa entrenada per lots rep molt poc
+    senyal de la classe minoritària, a diferència d''un GBDT, i la implementació de referència de Multi-GNN
+    pondera la pèrdua.'
+  impacte: 'Fets anteriors al registre, sense cap etiqueta: «bloc7 comprova-graf» va donar 0 discrepàncies
+    del mostreig i dels graus contra una referència numpy en 2000 nodes, i la puntuació de les transaccions
+    de tres minuts de la prova de F3 no va canviar gens (0.0) en canviar a l''atzar tot el que passa des
+    del seu minut, mentre que sí que va canviar (entre 3.1e-02 i 4.7e-02) en canviar l''hora anterior.
+    Graf: 5078345 arestes, 515088 comptes; en una mostra de transaccions, el compte d''origen no té cap
+    entrada a la finestra en el 39.27 % dels casos i en té més de 10 en el 4.08 %; el destí, en el 17.68
+    % i l''1.21 %. Pilot a la RTX 3080 amb la configuració més gran: 17.9 ms per pas, 210057 files per
+    segon a la puntuació, 2.30 GB de memòria màxima, i una projecció del pitjor cas de 2.5 h (graella
+    2.0 h i llavors 0.5 h). La regla de pressupost fixada abans del pilot (fins a 12 h, es manté l''especificació)
+    manté 8 èpoques i 10 veïns. Es coneixen els resultats dels models anteriors (mitjanes de cinc llavors:
+    E2 0.0680, e4_s6 0.4812, e4_gfp_alea 0.5308), però cap resultat de l''E5. L''E5 no veu el mateix minut
+    i e4_gfp_alea sí (de mitjana la meitat), cosa que afavoreix e4_gfp_alea a la regla L. torch 2.14.0
+    amb CUDA 12.6 (requirements-gnn.txt).'
+  regles:
+    J: L'E5 canvia el nivell de l'E2 si la diferència de les mitjanes de cinc llavors de l'AP estandarditzada
+      (mitjana dels tres plecs) supera el soroll més gran de les dues famílies. Es reporta el sentit.
+    K: L'E5 canvia el nivell d'e4_s6, amb el mateix criteri i el sentit.
+    L: L'E5 canvia el nivell d'e4_gfp_alea, l'E4b de referència, amb el mateix criteri i el sentit; la
+      comparació declara que l'E4b veu una part del mateix minut i l'E5 no.
+    M: 'Descriptiu: la configuració triada a cada plec (pes de les il·lícites, mida, taxa, abandonament
+      i època).'
+  prediccions:
+    P12: 'Regla J: l''E5 supera l''E2 més enllà del soroll. Probabilitat 0.90.'
+    P13: 'Regla K: l''E5 queda per sota d''e4_s6 més enllà del soroll. Probabilitat 0.85.'
+    P14: 'Regla L: l''E5 queda per sota d''e4_gfp_alea més enllà del soroll. Probabilitat 0.92.'
+    P15: L'E5 supera l'E3 (0.2368) en mitjana de cinc llavors. Probabilitat 0.40.
+    P16: La graella tria el pes 6 en almenys dos dels tres plecs. Probabilitat 0.55.
+    P17: La durada total de «bloc7 e5» és d'entre 1 i 3 hores. Probabilitat 0.75.
+  nota: La signatura SHA-256 de l'especificació (models.e5.ESPECIFICACIO_D21) és 279b61fcde817385ac950f8ad44c51851d5439c1fa8176512caac0adc450d03d.
+  data_registre: '2026-12-15'
+  empremta: f0d821820b4c6fbf699e26dd798fe571cdb3a32a5632e9109684ffa98eb177bf
