@@ -52,8 +52,9 @@ def carrega_columnes(noms) -> pl.DataFrame:
 
     noms = [n for n in dict.fromkeys(noms) if n not in ("id_transaccio", "timestamp")]
     de_la_matriu = set(pl.scan_parquet(matriu.RUTA_MATRIU).collect_schema().names())
+    g = [n for n in noms if n.startswith(("gfp_", "gfpi_"))]
     m = [n for n in noms if n in de_la_matriu]
-    t = [n for n in noms if n not in de_la_matriu]
+    t = [n for n in noms if n not in de_la_matriu and n not in g]
     prohibides = [n for n in t if n in regles.PROHIBIDES]
     if prohibides:
         raise SystemExit(f"No es poden carregar aquestes columnes: {prohibides}")
@@ -63,7 +64,17 @@ def carrega_columnes(noms) -> pl.DataFrame:
     )
     if not taula["id_transaccio"].equals(variables["id_transaccio"]):
         raise SystemExit("La matriu de variables no té les mateixes transaccions que la taula.")
-    return taula.hstack(variables.drop("id_transaccio")).select("id_transaccio", "timestamp", *noms)
+    taula = taula.hstack(variables.drop("id_transaccio"))
+    if g:
+        from tfm_aml.variables.gfp import RUTA_GFP
+
+        if not RUTA_GFP.exists():
+            raise SystemExit(f"No hi ha {RUTA_GFP}: executa abans «bloc6 gfp-comprova».")
+        gfp = pl.read_parquet(RUTA_GFP, columns=["id_transaccio", *g]).sort("id_transaccio")
+        if not taula["id_transaccio"].cast(pl.Int64).equals(gfp["id_transaccio"].cast(pl.Int64)):
+            raise SystemExit("Les variables GFP no tenen les mateixes transaccions que la taula.")
+        taula = taula.hstack(gfp.drop("id_transaccio"))
+    return taula.select("id_transaccio", "timestamp", *noms)
 
 
 def comprova_alineacio(hores_context: np.ndarray, taula: pl.DataFrame, inici) -> None:

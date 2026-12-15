@@ -1,5 +1,6 @@
 # Entorn i memòries cau
 .venv/
+.venv-gfp/
 __pycache__/
 *.pyc
 .pytest_cache/

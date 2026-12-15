@@ -1,0 +1,5 @@
+# Entorn auxiliar del Bloc 6 (.venv-gfp, Python 3.11): només calcula les variables del Graph
+# Feature Preprocessor de Snap ML, que no té paquets per a Python 3.13 i necessita numpy 1.
+snapml==1.15.6
+numpy==1.26.4
+polars==2.1.0

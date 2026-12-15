@@ -1,0 +1,18 @@
+# Bloc 6: configuració del Graph Feature Preprocessor de Snap ML (D19).
+# La llegeix variables/gfp.py, que en copia el contingut a data/interim/gfp/configuracio.json
+# perquè l'entorn auxiliar (.venv-gfp, Python 3.11) no depengui del paquet principal.
+# Qualsevol canvi en aquest fitxer canvia la signatura de D19.
+versio: 1
+# Finestra de 24 hores per a tots els patrons i per al graf en memòria, com la D8.
+finestra_segons: 86400
+# Caixes de mida dels patrons: [2], [3, 4], [5, 9] i 10 o més.
+caixes: [2, 3, 5, 10]
+# Patrons, en l'ordre de sortida del preprocessador.
+patrons: [fan, degree, scatter-gather, temp-cycle, lc-cycle]
+# Longitud màxima dels cicles simples (valor per defecte de la biblioteca).
+longitud_cicles_simples: 10
+# Estadístiques de vèrtex: 0 contraparts, 1 transaccions, 2 quocient, 3 mitjana, 4 suma,
+# 8 variància (de l'import pagat en USD).
+estadistiques_vertex: [0, 1, 2, 3, 4, 8]
+columna_import: import_pagat_usd
+fils: 12

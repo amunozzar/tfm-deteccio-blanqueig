@@ -321,6 +321,18 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Explicabilitat: taules antigues amb el codi nou i conclusions del resultat nou",
         ),
     },
+    "bloc6": {
+        "gfp-entrada": (
+            "tfm_aml.variables.gfp",
+            "entrada",
+            "Arestes i configuració per al Graph Feature Preprocessor (entorn auxiliar)",
+        ),
+        "gfp-comprova": (
+            "tfm_aml.variables.gfp",
+            "comprova",
+            "Comprova les variables GFP de les dues ordenacions i les uneix",
+        ),
+    },
 }
 
 
