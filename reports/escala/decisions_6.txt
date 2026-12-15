@@ -1,0 +1,10 @@
+Famílies (AP estandarditzada mitjana dels tres plecs per llavor):
+  e4_s6: mitjana 0.4812, soroll 0.0171 (0.4882, 0.4810, 0.4891, 0.4758, 0.4720)
+  e4_gfp: mitjana 0.5771, soroll 0.0094 (0.5837, 0.5745, 0.5758, 0.5773, 0.5744)
+  e4_gfp_sp: mitjana 0.4799, soroll 0.0085 (0.4832, 0.4809, 0.4747, 0.4797, 0.4809)
+  e4_gfp_inv: mitjana 0.5059, soroll 0.0122 (0.5124, 0.5044, 0.5116, 0.5008, 0.5002)
+Regles de D19:
+  regla A (l'E4b canvia el nivell d'e4_s6): diferència +0.0959, soroll més gran 0.0171: sí (millor)
+  regla B (els patrons substitueixen l'historial de la parella): e4_gfp_sp menys e4_s6 -0.0013, soroll més gran 0.0171: sí
+  regla C (l'ordre dins del minut influeix): e4_gfp_inv menys e4_gfp -0.0712, soroll més gran 0.0122: sí; l'AP de l'E4b es reporta com una fita superior
+  descriptiu (l'E4b perd nivell sense la parella): e4_gfp_sp menys e4_gfp -0.0973, soroll més gran 0.0094: sí

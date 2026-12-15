@@ -1,0 +1,29 @@
+{
+  "protocol": "protocol-v1",
+  "repliques": 1000,
+  "hores_bloc_negatius": 1.0,
+  "pi_ref": 0.0010920163347984445,
+  "referencia": "e4_s6:0",
+  "models": [
+    "e4_s6:0",
+    "e4_s6:1",
+    "e4_s6:2",
+    "e4_s6:3",
+    "e4_s6:4",
+    "e4_gfp:0",
+    "e4_gfp:1",
+    "e4_gfp:2",
+    "e4_gfp:3",
+    "e4_gfp:4",
+    "e4_gfp_sp:0",
+    "e4_gfp_sp:1",
+    "e4_gfp_sp:2",
+    "e4_gfp_sp:3",
+    "e4_gfp_sp:4",
+    "e4_gfp_inv:0",
+    "e4_gfp_inv:1",
+    "e4_gfp_inv:2",
+    "e4_gfp_inv:3",
+    "e4_gfp_inv:4"
+  ]
+}

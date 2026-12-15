@@ -82,3 +82,46 @@ def test_l_exposicio_al_mateix_minut():
     )
     e = gfp.exposicio_mateix_minut(a)
     assert e["exposades"] == 1 and e["arestes"] == 4
+
+
+def test_les_variants_de_d19():
+    from tfm_aml.models import gbdt, variants
+
+    e4 = gbdt.columnes("e4")
+    assert variants.columnes("e4", "gfp") == e4 + gfp.noms_directe()
+    assert variants.columnes("e4", "gfp_inv") == e4 + gfp.noms_invers()
+    sense = variants.columnes("e4", "gfp_sp")
+    assert len(sense) == 98 and not set(variants.HISTORIAL_PARELLA) & set(sense)
+    assert variants.nom_model("e4", "gfp") == "e4_gfp"
+    d = variants.descripcio("e4", "gfp")
+    assert d["decisio"] == "D19" and d["scale_pos_weight"] == 1.0 and d["mode"] == "ajust"
+    assert variants.columnes("e4", "s6") == e4
+
+
+def test_les_regles_de_d19():
+    from tfm_aml.models import e4b
+
+    class Fals:
+        def __init__(self, valors):
+            self.valors = valors
+
+        def familia(self, model):
+            punts = self.valors[model]
+            return {
+                "mitjana": sum(punts) / len(punts),
+                "soroll": max(punts) - min(punts),
+                "punts": punts,
+            }
+
+    f = Fals(
+        {
+            "e4_s6": [0.48, 0.49, 0.47],
+            "e4_gfp": [0.53, 0.54, 0.52],
+            "e4_gfp_sp": [0.40, 0.41, 0.39],
+            "e4_gfp_inv": [0.53, 0.535, 0.525],
+        }
+    )
+    r, _ = e4b.regles_d19(f)
+    assert r["D19 regla A: l'E4b canvia el nivell d'e4_s6"] is True
+    assert r["D19 regla B: els patrons substitueixen la parella"] is False
+    assert r["D19 regla C: l'ordre dins del minut influeix"] is False

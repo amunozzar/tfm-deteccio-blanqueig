@@ -268,7 +268,7 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
         "variant": (
             "tfm_aml.models.escala",
             "variant",
-            "Una variant de D12 (s1, s2, s3), de D13 (s4, s5) o de D14 (s6), amb cinc llavors",
+            "Una variant de D12, D13, D14 o D19, amb cinc llavors",
         ),
         "informe-5c": (
             "tfm_aml.models.tasques",
@@ -331,6 +331,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "tfm_aml.variables.gfp",
             "comprova",
             "Comprova les variables GFP de les dues ordenacions i les uneix",
+        ),
+        "variant": (
+            "tfm_aml.models.escala",
+            "variant",
+            "E4b i variants de D19 (gfp, gfp_sp, gfp_inv), amb cinc llavors",
+        ),
+        "decisions": (
+            "tfm_aml.models.e4b",
+            "decisions",
+            "Regles A, B i C de D19",
+        ),
+        "informe": (
+            "tfm_aml.models.e4b",
+            "informe",
+            "Informe del protocol amb e4_s6, l'E4b i les variants",
         ),
     },
 }

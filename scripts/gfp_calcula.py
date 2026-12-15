@@ -1,7 +1,8 @@
 """Bloc 6: variables del Graph Feature Preprocessor (Snap ML) per a cada transacció (D19).
 
-S'executa a l'entorn auxiliar .venv-gfp (Python 3.11, snapml 1.15.6 i numpy 1.26), perquè Snap ML
-no té paquets per a Python 3.13. No depèn del paquet tfm_aml: llegeix les arestes i la
+S'executa a l'entorn auxiliar venv-gfp de Linux o WSL (Python 3.11, snapml 1.15.6, numpy 1.26 i la
+llibreria del sistema libgomp1): Snap ML no té paquets per a Python 3.13, i el paquet de Windows no
+inclou la part compilada del preprocessador. No depèn del paquet tfm_aml: llegeix les arestes i la
 configuració que escriu «bloc6 gfp-entrada» a data/interim/gfp i escriu un parquet que comprova
 «bloc6 gfp-comprova» a l'entorn principal.
 
@@ -15,9 +16,9 @@ Prova de truncament: es recalculen des de zero els prefixos que acaben a unes fr
 (tallant a mig minut) i les variables de les arestes del prefix han de ser idèntiques a les de
 l'execució completa. Si no ho són, l'execució s'atura sense escriure cap variable.
 
-  python scripts/gfp_calcula.py --ordre directe
-  python scripts/gfp_calcula.py --ordre invers
-  python scripts/gfp_calcula.py --ordre directe --pilot             (prova pilot de temps)
+  ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre directe
+  ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre invers
+  ~/venv-gfp/bin/python scripts/gfp_calcula.py --ordre directe --pilot     (prova pilot de temps)
 
 Prova pilot: escalfa el graf amb les 24 hores anteriors al 40 % de les dades i mesura el temps de
 300000 arestes; projecta el temps total. No escriu cap variable ni fa servir cap etiqueta.

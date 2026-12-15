@@ -1,7 +1,7 @@
 """Bloc 6: variables del Graph Feature Preprocessor (Blanuša et al., 2024) per a l'E4b (D19).
 
-El càlcul es fa a l'entorn auxiliar .venv-gfp amb scripts/gfp_calcula.py; aquest mòdul en prepara
-l'entrada, en comprova la sortida i en fixa els noms.
+El càlcul es fa a l'entorn auxiliar venv-gfp (Linux o WSL) amb scripts/gfp_calcula.py; aquest
+mòdul en prepara l'entrada, en comprova la sortida i en fixa els noms.
 
   bloc6 gfp-entrada    arestes (id, comptes codificats, segons, import) i configuració a
                        data/interim/gfp
@@ -184,7 +184,7 @@ def comprova_ordre(ordre: str, ids: pl.Series, c: dict) -> pl.DataFrame:
     resum_ruta = CARPETA / f"resum_{ordre}.json"
     if not ruta.exists() or not resum_ruta.exists():
         raise SystemExit(
-            f"Falta {ruta.name}: executa abans «.venv-gfp\\Scripts\\python scripts\\gfp_calcula.py "
+            f"Falta {ruta.name}: executa abans a WSL «~/venv-gfp/bin/python scripts/gfp_calcula.py "
             f"--ordre {ordre}»."
         )
     resum = json.loads(resum_ruta.read_text(encoding="utf-8"))

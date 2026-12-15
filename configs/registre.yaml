@@ -590,3 +590,56 @@ entrades:
     (D0); el calibratge i les seves mètriques no depenen del dispositiu.'
   data_registre: '2026-12-14'
   empremta: cda6083c5033e267519cf8eda37c560db0c4b4597b06b25725e544b52697b38e
+- id: D19
+  titol: 'E4b: e4_s6 més les variables del Graph Feature Preprocessor (Bloc 6)'
+  data_original: null
+  commit_original: null
+  canvi: 'Model nou de l''escala, l''E4b (e4_gfp): e4_s6 (especificació de D11 amb scale_pos_weight =
+    1, D14) amb 52 variables més del Graph Feature Preprocessor de Snap ML 1.15.6 (Blanuša et al., 2024),
+    calculades a l''entorn auxiliar venv-gfp de WSL (Python 3.11, numpy 1.26 i libgomp1), perquè Snap
+    ML no té paquets per a Python 3.13 i el paquet de Windows no inclou la part compilada del preprocessador.
+    Configuració (configs/gfp.yaml, signatura SHA-256 be76a108462f1327aae59ca292ea332386b56680c91ab1fd73dca85b1ac2a876):
+    finestra de 24 hores per al graf i per a tots els patrons (com la D8); set patrons (ventall d''entrada
+    i de sortida, grau d''entrada i de sortida, dispersió i concentració, cicle temporal i cicle simple
+    de longitud màxima 10) comptats en quatre caixes de mida (2, 3 a 4, 5 a 9 i 10 o més); i fan, grau,
+    quocient, mitjana, suma i variància de l''import pagat en USD de les sortides i les entrades de l''origen
+    i del destí. Semàntica temporal: les arestes s''envien d''una en una en ordre de marca de temps i,
+    dins del minut, d''id ascendent; cada aresta veu les anteriors i ella mateixa. Variants: e4_gfp_sp
+    (sense les quatre variables de l''historial de la parella) i e4_gfp_inv (variables calculades amb
+    l''ordre d''id descendent dins del minut). Tres plecs, cinc llavors, cerca d''hiperparàmetres amb
+    la llavor 0 com a D11. Només fora de línia: l''E4b no entra a la plataforma.'
+  motiu: La literatura considera que la comparació justa entre models de grafs i models tabulars ha d'incloure
+    un model d'arbres amb variables de subgrafs calculades per una eina especialitzada (Blanuša et al.,
+    2024; Egressy et al., 2024). L'E4b respon si aquests patrons aporten informació més enllà de les variables
+    de graf dissenyades al Bloc 4, i serveix de referència per a l'E5 i l'E6.
+  impacte: 'Diferència declarada respecte del Bloc 4: el preprocessador no pot calcular les variables
+    d''una aresta sense inserir-la, de manera que dins del mateix minut una aresta veu les que la precedeixen
+    en l''ordre d''id, mentre que les variables del Bloc 4 exclouen tot el minut. A les dades, el 10,24
+    % (519.929) de les transaccions comparteixen un compte amb una transacció anterior del mateix minut.
+    La variant e4_gfp_inv mesura si aquesta informació influeix en el resultat. La prova de truncament
+    (prefixos tallats a mig minut) ha de ser exacta. Les variables es van calcular abans d''aquest registre,
+    sense fer servir cap etiqueta: prova pilot de 93 us per aresta (regla fixada abans: mantenir la longitud
+    10 dels cicles simples si la projecció no passava de 4 hores per ordenació); càlcul complet de 1.271
+    s (ordre directe) i 1.250 s (ordre invers), amb els dos truncaments exactes a mig minut; dues variables
+    constants (dispersió i concentració i cicle temporal de mida 10 o més), que es mantenen; el 17,19
+    % de les transaccions té alguna variable diferent entre les dues ordenacions. Es coneixen els resultats
+    de prova de l''E0 a l''E4 i de les variants de D12 a D14.'
+  regles:
+    A: L'E4b (e4_gfp) canvia el nivell d'e4_s6 si la diferència de les mitjanes de cinc llavors de l'AP
+      estandarditzada (mitjana dels tres plecs) supera el soroll més gran de les dues famílies (màxim
+      menys mínim). Es reporta el sentit.
+    B: Els patrons substitueixen l'historial de la parella si e4_gfp_sp no queda per sota d'e4_s6 més
+      enllà del soroll més gran.
+    C: L'ordre dins del minut influeix si e4_gfp_inv canvia el nivell d'e4_gfp amb el mateix criteri.
+      Si és així, l'AP de l'E4b es reporta com una fita superior.
+    D: Si la prova de truncament no és exacta, no s'entrena cap model (R4 de D0). Es va complir abans
+      del registre.
+  prediccions:
+    P1: L'E4b supera e4_s6 més enllà del soroll (regla A, millor). Probabilitat 0.30.
+    P2: Els patrons no substitueixen l'historial de la parella (regla B, no). Probabilitat 0.70.
+    P3: L'ordre dins del minut no influeix (regla C, no). Probabilitat 0.75.
+    P4: L'E4b sense parella (e4_gfp_sp) queda per sota de l'E4b (e4_gfp) més enllà del soroll (descriptiu,
+      amb el mateix criteri). Probabilitat 0.75.
+  nota: La signatura SHA-256 de l'especificació (models.variants.ESPECIFICACIO_D19) és c6141a37b39cd4507c144e090ce2cd9b6e709eb2ccd47fbaf2cb979941f47842.
+  data_registre: '2026-12-15'
+  empremta: b5c8dc709ac47b4d3eb79d90cee309be8e25d50012ce14c7d0a18e6250d58218

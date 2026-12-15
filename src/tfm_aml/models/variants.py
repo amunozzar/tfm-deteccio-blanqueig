@@ -17,6 +17,10 @@ D13, només per a l'E4:
 D14, només per a l'E4:
   S6  l'E4 sense ponderar els positius (scale_pos_weight = 1). Estudi nou per plec. D14 fixa
       també el calibratge isotònic de l'E4 i d'e4_s6 (vegeu models.calibratge).
+D19, només per a l'E4 (E4b, Bloc 6): e4_s6 més les 52 variables del Graph Feature Preprocessor.
+  gfp      E4b: les 50 variables de l'E4 i les 52 de l'ordre directe (102 variables).
+  gfp_sp   E4b sense les quatre variables de l'historial de la parella (98 variables).
+  gfp_inv  E4b amb les variables calculades en ordre invers dins del minut (sensibilitat).
 
 A les variants amb estudi nou, les llavors 1 a 4 reutilitzen els hiperparàmetres de la llavor 0
 de la mateixa variant. Tota la resta és l'especificació de D11.
@@ -26,6 +30,7 @@ from typing import Optional
 
 from tfm_aml.avaluacio.execucio import carpetes
 from tfm_aml.models import gbdt
+from tfm_aml.variables import gfp
 
 HISTORIAL_GRUP2 = (
     "g2_origen_contraparts_noves_1h",
@@ -136,7 +141,55 @@ ESPECIFICACIO_D14 = {
     },
     "sense_canvis": SENSE_CANVIS_D14,
 }
-DECISIONS = {"D12": ESPECIFICACIO_D12, "D13": ESPECIFICACIO_D13, "D14": ESPECIFICACIO_D14}
+SENSE_CANVIS_D19 = (
+    "plecs, 40 proves, mostrejador TPE amb llavor 42, podador per mediana, primera prova igual que "
+    "xgb_mini, màxim de 1000 arbres, parada anticipada de 50 rondes, espai de cerca i objectiu de "
+    "D11, i scale_pos_weight = 1 de D14"
+)
+ESPECIFICACIO_D19 = {
+    "versio": 1,
+    "signatura_d11": gbdt.signatura(),
+    "signatura_d14": gbdt.signatura(ESPECIFICACIO_D14),
+    "signatura_gfp": gfp.signatura(),
+    "models": ["e4"],
+    "llavors": 5,
+    "variants": {
+        "gfp": {
+            "mode": "ajust",
+            "treu": [],
+            "afegeix": gfp.noms_directe(),
+            "espai": "D11",
+            "rondes_parada": 50,
+            "scale_pos_weight": 1.0,
+        },
+        "gfp_sp": {
+            "mode": "ajust",
+            "treu": list(HISTORIAL_PARELLA),
+            "afegeix": gfp.noms_directe(),
+            "espai": "D11",
+            "rondes_parada": 50,
+            "scale_pos_weight": 1.0,
+        },
+        "gfp_inv": {
+            "mode": "ajust",
+            "treu": [],
+            "afegeix": gfp.noms_invers(),
+            "espai": "D11",
+            "rondes_parada": 50,
+            "scale_pos_weight": 1.0,
+        },
+    },
+    "semantica": "arestes d'una en una en ordre de marca de temps; dins del minut, id ascendent "
+    "(gfp i gfp_sp) o descendent (gfp_inv); cada aresta veu les anteriors i ella mateixa",
+    "plataforma": "només fora de línia",
+    "sense_canvis": SENSE_CANVIS_D19,
+}
+DECISIONS = {
+    "D12": ESPECIFICACIO_D12,
+    "D13": ESPECIFICACIO_D13,
+    "D14": ESPECIFICACIO_D14,
+    "D19": ESPECIFICACIO_D19,
+}
 VARIANTS = {v: d for d, e in DECISIONS.items() for v in e["variants"]}
 
 
@@ -155,10 +208,12 @@ def nom_model(base: str, variant: str) -> str:
 
 
 def columnes(base: str, variant: str) -> list[str]:
-    """Columnes del model principal sense les que treu la variant, en el mateix ordre."""
+    """Columnes del model principal sense les que treu la variant, en el mateix ordre, i al final
+    les que afegeix (D19)."""
     _, e = especificacio(variant)
-    treu = set(e["variants"][variant]["treu"])
-    return [c for c in gbdt.columnes(base) if c not in treu]
+    v = e["variants"][variant]
+    treu = set(v["treu"])
+    return [c for c in gbdt.columnes(base) if c not in treu] + list(v.get("afegeix", []))
 
 
 def descripcio(base: str, variant: str) -> dict:

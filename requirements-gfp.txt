@@ -1,5 +1,9 @@
-# Entorn auxiliar del Bloc 6 (.venv-gfp, Python 3.11): només calcula les variables del Graph
-# Feature Preprocessor de Snap ML, que no té paquets per a Python 3.13 i necessita numpy 1.
+# Entorn auxiliar del Bloc 6 (Linux o WSL, Python 3.11): només calcula les variables del Graph
+# Feature Preprocessor de Snap ML. Snap ML no té paquets per a Python 3.13 i el paquet de Windows no
+# inclou la part compilada del preprocessador. Cal la llibreria del sistema libgomp1
+# (sudo apt install -y libgomp1) i numpy 1.
+#   uv venv --python 3.11 ~/venv-gfp
+#   uv pip install --python ~/venv-gfp/bin/python -r requirements-gfp-lock.txt
 snapml==1.15.6
 numpy==1.26.4
 polars==2.1.0
