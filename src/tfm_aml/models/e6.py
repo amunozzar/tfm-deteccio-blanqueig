@@ -5,9 +5,14 @@
                     independents, i invariància de la puntuació de l'E6 davant del futur
   bloc8 pilot       durada d'un pas de l'E6 i de l'E5 a la GPU i projecció del cost; sense etiquetes
   bloc8 e6          la graella de D22 a la llavor 0 de cada plec i les llavors 1 a 4
-  bloc8 e5-15       l'E5 amb la configuració que va triar D21 a cada plec, però amb el límit
-                    d'èpoques de l'E6, perquè la comparació entre tots dos tingui el mateix
-                    pressupost
+  bloc8 e5b         l'E5 amb la configuració que va triar D21 a cada plec, però amb el límit
+                    d'èpoques de l'E6 (model e5b), perquè la comparació entre tots dos tingui el
+                    mateix pressupost
+  bloc8 paritat-e5b les èpoques que comparteixen l'e5b i l'E5 han de tenir el mateix historial
+
+Pressupost: la regla fixada abans del pilot del Bloc 8a (fins a 16 h, 15 èpoques; de 16 a 30 h,
+10 èpoques) va donar una projecció del pitjor cas de 17.9 h, de manera que el límit és de 10 èpoques
+per a l'E6 i per a l'e5b.
 
 Les tasques d'entrenament necessiten D22 tancada.
 """
@@ -34,7 +39,7 @@ ESPECIFICACIO_D22 = {
     "e6": {
         "model": "gnn_multi.MultiAresta: E5 amb pas invers, identificadors de l'ego, numeració "
         "de ports i actualització de les arestes",
-        "fixos": {"veins": [10, 10], "lot": 1024, "maxim_epoques": 15, "paciencia": 3},
+        "fixos": {"veins": [10, 10], "lot": 1024, "maxim_epoques": 10, "paciencia": 3},
         "graella": {
             "pes_positius": [1.0],
             "ocult": [64, 128],
@@ -42,9 +47,9 @@ ESPECIFICACIO_D22 = {
             "abandonament": [0.0, 0.2],
         },
     },
-    "e5_15": {
+    "e5b": {
         "configuracio": "la triada per l'E5 a la llavor 0 de cada plec (D21)",
-        "maxim_epoques": 15,
+        "maxim_epoques": 10,
         "paciencia": 3,
     },
     "ports": "ordre de primera aparició de la contrapart; dins del minut, clau splitmix64 de la "
@@ -102,9 +107,9 @@ def dades_e6(xa, ports_e, ports_s):
     return DadesMulti.de(xa, ports_e, ports_s)
 
 
-def configuracio_e5_15(plec: str):
+def configuracio_e5b(plec: str):
     c = e5.configuracio_llavor0(plec)
-    f = ESPECIFICACIO_D22["e5_15"]
+    f = ESPECIFICACIO_D22["e5b"]
     return replace(c, maxim_epoques=f["maxim_epoques"], paciencia=f["paciencia"])
 
 
@@ -129,12 +134,12 @@ def variants() -> dict:
             configuracions_e6,
             lambda plec: configuracio_llavor0("e6", plec),
         ),
-        "e5_15": Variant(
-            "e5_15",
+        "e5b": Variant(
+            "e5b",
             gnn.Arquitectura(gnn.lot, gnn.fabrica_e5),
             lambda xa, pe, ps: xa,
             None,
-            configuracio_e5_15,
+            configuracio_e5b,
         ),
     }
 
@@ -364,7 +369,8 @@ def pilot(arguments: list[str]) -> int:
     s6, f6 = mesura(g, dades_e6(xa, pe, ps), ctx, plecs, conf6, arquitectura_e6(), opcions.passos)
     memoria = torch.cuda.max_memory_allocated() / 2**30 if disp == "cuda" else 0.0
     gran = max(e5.configuracions(), key=lambda c: (c.ocult, -c.abandonament))
-    conf5 = replace(gran, maxim_epoques=15, paciencia=3)
+    f = ESPECIFICACIO_D22["e5b"]
+    conf5 = replace(gran, maxim_epoques=f["maxim_epoques"], paciencia=f["paciencia"])
     s5, f5 = mesura(g, xa, ctx, plecs, conf5, gnn.Arquitectura(gnn.lot, gnn.fabrica_e5), 100)
     registre.info(
         f"E6 (lot {conf6.lot}, ocult {conf6.ocult}): {s6 * 1000:.1f} ms per pas, {f6:.0f} files "
@@ -376,7 +382,7 @@ def pilot(arguments: list[str]) -> int:
     h_e5 = hores(plecs, s5, f5, conf5, 5)
     registre.info(
         f"Projecció en el pitjor cas ({conf6.maxim_epoques} èpoques sempre): graella de l'E6 "
-        f"{h_graella:.1f} h, llavors 1 a 4 de l'E6 {h_llavors:.1f} h, E5 amb 15 èpoques "
+        f"{h_graella:.1f} h, llavors 1 a 4 de l'E6 {h_llavors:.1f} h, e5b "
         f"{h_e5:.1f} h, total {h_graella + h_llavors + h_e5:.1f} h"
     )
     return 0
@@ -534,6 +540,44 @@ def e6(arguments: list[str]) -> int:
     return entrena_tasca("e6", arguments)
 
 
-def e5_15(arguments: list[str]) -> int:
-    """Tasca «bloc8 e5-15»."""
-    return entrena_tasca("e5_15", arguments)
+def e5b(arguments: list[str]) -> int:
+    """Tasca «bloc8 e5b»."""
+    return entrena_tasca("e5b", arguments)
+
+
+# Paritat de l'e5b amb l'E5
+
+
+def compara_historials(antic: list[dict], nou: list[dict]) -> float:
+    """Diferència relativa màxima de la pèrdua i l'AP de validació a les èpoques comunes."""
+    if len(nou) < len(antic):
+        return float("inf")
+    pitjor = 0.0
+    for a, b in zip(antic, nou[: len(antic)], strict=True):
+        for clau in ("perdua", "ap_validacio"):
+            pitjor = max(pitjor, abs(a[clau] - b[clau]) / max(abs(a[clau]), 1e-12))
+    return pitjor
+
+
+def paritat_e5b(arguments: list[str]) -> int:
+    """Tasca «bloc8 paritat-e5b» (R1 de D0: reals a 1e-9 relatiu)."""
+    import json
+
+    from tfm_aml.avaluacio.execucio import carpetes
+
+    argparse.ArgumentParser(prog="bloc8 paritat-e5b").parse_args(arguments)
+    antic, nou = carpetes("e5")[0], carpetes("e5b")[0]
+    errors = 0
+    for fitxer in sorted(antic.glob("F*_s*.json")):
+        if not (nou / fitxer.name).exists():
+            raise SystemExit(f"Falta {nou / fitxer.name}: executa abans «bloc8 e5b».")
+        a = json.loads(fitxer.read_text(encoding="utf-8"))["historial"]
+        b = json.loads((nou / fitxer.name).read_text(encoding="utf-8"))["historial"]
+        diferencia = compara_historials(a, b)
+        estat = "[OK]" if diferencia <= 1e-9 else "[ERROR]"
+        errors += estat != "[OK]"
+        registre.info(
+            f"{estat} {fitxer.stem}: {len(a)} èpoques comunes, diferència relativa màxima "
+            f"{diferencia:.1e}"
+        )
+    return 1 if errors else 0

@@ -111,6 +111,14 @@ def test_l_e6_apren_un_ventall_de_sortida():
 def test_la_graella_de_d22():
     confs = e6.configuracions_e6()
     assert len(confs) == 8 and {c.pes_positius for c in confs} == {1.0}
-    assert all(c.maxim_epoques == 15 and c.paciencia == 3 for c in confs)
+    assert all(c.maxim_epoques == 10 and c.paciencia == 3 for c in confs)
     assert len(e6.signatura()) == 64
-    assert set(e6.variants()) == {"e6", "e5_15"}
+    assert set(e6.variants()) == {"e6", "e5b"}
+
+
+def test_la_comparacio_d_historials():
+    antic = [{"perdua": 0.5, "ap_validacio": 0.2}, {"perdua": 0.4, "ap_validacio": 0.3}]
+    assert e6.compara_historials(antic, antic + [{"perdua": 0.3, "ap_validacio": 0.35}]) == 0.0
+    assert e6.compara_historials(antic, antic[:1]) == float("inf")
+    altre = [{"perdua": 0.5, "ap_validacio": 0.2}, {"perdua": 0.4, "ap_validacio": 0.31}]
+    assert e6.compara_historials(antic, altre) > 1e-9

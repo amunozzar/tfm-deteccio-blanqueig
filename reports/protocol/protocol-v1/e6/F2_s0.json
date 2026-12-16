@@ -1,0 +1,98 @@
+{
+  "segons_entrenament": 20130.170106799997,
+  "segons_puntuacio": 20.298084299996844,
+  "bytes_model": 1287684,
+  "kg_co2": 0.1376098165419125,
+  "n_arbres": 10,
+  "dispositiu": "cuda:0",
+  "epoques": 10,
+  "parametres": {
+    "ocult": 128,
+    "taxa": 0.003,
+    "abandonament": 0.2,
+    "pes_positius": 1.0,
+    "veins": [
+      10,
+      10
+    ],
+    "lot": 1024,
+    "maxim_epoques": 10,
+    "paciencia": 3,
+    "finestra": 1440
+  },
+  "ap_validacio": 0.4921468376984302,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdua": 0.006328585660963606,
+      "ap_validacio": 0.3131588462112371
+    },
+    {
+      "epoca": 2,
+      "perdua": 0.004721011778464093,
+      "ap_validacio": 0.40451514056358234
+    },
+    {
+      "epoca": 3,
+      "perdua": 0.004578889599431316,
+      "ap_validacio": 0.43888243847605535
+    },
+    {
+      "epoca": 4,
+      "perdua": 0.004417264169220388,
+      "ap_validacio": 0.4538458990981094
+    },
+    {
+      "epoca": 5,
+      "perdua": 0.0043281663405641746,
+      "ap_validacio": 0.4523790746321028
+    },
+    {
+      "epoca": 6,
+      "perdua": 0.004233733965786488,
+      "ap_validacio": 0.4653292759526354
+    },
+    {
+      "epoca": 7,
+      "perdua": 0.004159002897503891,
+      "ap_validacio": 0.47844379736795994
+    },
+    {
+      "epoca": 8,
+      "perdua": 0.004116202361826988,
+      "ap_validacio": 0.4838692239956052
+    },
+    {
+      "epoca": 9,
+      "perdua": 0.004057218153906762,
+      "ap_validacio": 0.4683603377126512
+    },
+    {
+      "epoca": 10,
+      "perdua": 0.004031135517995789,
+      "ap_validacio": 0.4921468376984302
+    }
+  ],
+  "podades": 0,
+  "signatura_d22": "b3d5b3dea8803dae3847dfb8a86200f8c10cf95cbb011685ec6d2bcee29061c1",
+  "proves": 8,
+  "millor_prova": 7,
+  "ap_partida": 0.47033603383519734,
+  "model": "e6",
+  "llavor": 0,
+  "plec": "F2",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1651911,
+  "positius_entrenament": 1677,
+  "n_validacio": 809174,
+  "positius_validacio": 883,
+  "n_prova": 866417,
+  "files_per_segon": 42684.66852313421,
+  "llindars": {
+    "r10": 0.10053276270627975,
+    "r50": 0.018084580078721046,
+    "r100": 0.009411206468939781,
+    "r500": 0.0028118640184402466,
+    "k240": 0.5833482146263123
+  }
+}

@@ -383,10 +383,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
         ),
         "pilot": ("tfm_aml.models.e6", "pilot", "Durada de l'E6 i de l'E5 i projecció del cost"),
         "e6": ("tfm_aml.models.e6", "e6", "E6 (Multi-GNN) amb la graella de D22 i cinc llavors"),
-        "e5-15": (
+        "e5b": (
             "tfm_aml.models.e6",
-            "e5_15",
+            "e5b",
             "E5 amb la configuració de D21 i el límit d'èpoques de l'E6",
+        ),
+        "paritat-e5b": (
+            "tfm_aml.models.e6",
+            "paritat_e5b",
+            "L'e5b reprodueix l'historial de l'E5 a les èpoques comunes",
+        ),
+        "decisions": ("tfm_aml.models.decisions_gnn", "decisions_d22", "Regles N a Q de D22"),
+        "informe": (
+            "tfm_aml.models.decisions_gnn",
+            "informe_d22",
+            "Informe del protocol amb e4_s6, l'E4b, l'E5, l'e5b i l'E6",
         ),
     },
 }

@@ -762,3 +762,60 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.e5.ESPECIFICACIO_D21) és 279b61fcde817385ac950f8ad44c51851d5439c1fa8176512caac0adc450d03d.
   data_registre: '2026-12-15'
   empremta: f0d821820b4c6fbf699e26dd798fe571cdb3a32a5632e9109684ffa98eb177bf
+- id: D22
+  titol: 'E6: l''E5 amb les adaptacions de Multi-GNN, i l''e5b amb el mateix pressupost (Bloc 8)'
+  data_original: null
+  commit_original: null
+  canvi: 'Model nou E6 (models.gnn_multi.MultiAresta): l''E5 de D21 amb pas de missatges invers (missatges
+    separats per a les 10 entrades i les 10 sortides més recents), identificadors de l''ego (indicadors
+    de compte d''origen i de destí de la transacció avaluada a cada node de l''arbre), numeració de ports
+    (ordre de primera aparició de la contrapart; dins del minut, clau splitmix64 de la fila amb la llavor
+    20261215; una parella nova en el mateix minut rep les contraparts anteriors més 1) i actualització
+    de les arestes del primer nivell i de la transacció avaluada. Es manté el graf estricte [m - 1440,
+    m), el mostreig determinista, el grup 1, la mitjana i la pèrdua. Graella de 8 configuracions a la
+    llavor 0 (pes 1, mida {64, 128}, taxa {0.001, 0.003}, abandonament {0, 0.2}), lot de 1024, com a màxim
+    10 èpoques i paciència 3. Model nou e5b: l''E5 amb la configuració que va triar D21 a cada plec i
+    el mateix límit d''èpoques i paciència que l''E6, sense graella. Regles N, O, P i Q amb el criteri
+    del soroll de D0, i paritat de l''e5b amb l''E5 a les èpoques comunes (R1).'
+  motiu: Mesurar què aporten les adaptacions de Multi-GNN (Egressy et al., 2024) respecte de l'E5, que
+    no veia els ventalls de sortida ni podia distingir contraparts repetides, amb exactament el mateix
+    pressupost d'entrenament. L'e5b és necessari perquè l'E5 de D21 tenia un límit de 8 èpoques que en
+    molts entrenaments encara frenava la millora de validació. El pes de les il·lícites es fixa a 1 perquè
+    la validació el va triar als tres plecs de l'E5.
+  impacte: 'Fets anteriors al registre, sense cap etiqueta: «bloc8 comprova» va donar 0 discrepàncies
+    dels veïns i dels graus de sortida contra la referència numpy (2000 nodes) i dels ports contra una
+    implementació directa (600 ports), i la puntuació de l''E6 de tres minuts de la prova de F3 no va
+    canviar gens (0.0) en canviar a l''atzar tot el futur amb els ports recalculats, mentre que sí que
+    va canviar (entre 2.6e-02 i 4.9e-02) en canviar l''hora anterior. Ports: el 28.68 % de les arestes
+    tenen port d''entrada 1 i el 25.79 % port de sortida 1; port de sortida mitjà 303.8 i màxim 14230.
+    Pilot a la RTX 3080: E6 amb lot 1024 i mida 128, 55.4 ms per pas, 41049 files per segon a la puntuació
+    i 5.92 GB de memòria màxima; E5 17.6 ms per pas. La projecció del pitjor cas amb 15 èpoques era de
+    17.9 h (graella 11.2 h, llavors 5.6 h, E5 1.1 h); la regla de pressupost fixada abans del pilot (de
+    16 a 30 h, 10 èpoques) baixa el límit a 10 èpoques per a l''E6 i l''e5b, i la memòria (menys de 8
+    GB) manté el lot de 1024. Es coneixen els resultats de l''E5 (mitjana 0.3029, millor època 7 o 8 en
+    12 dels 15 entrenaments) i dels models anteriors (e4_s6 0.4812, e4_gfp_alea 0.5308), però cap resultat
+    de l''E6 ni de l''e5b. L''E6 no veu el mateix minut i e4_gfp_alea sí, cosa que afavoreix l''E4b a
+    la regla P.'
+  regles:
+    N: L'E6 canvia el nivell de l'e5b si la diferència de les mitjanes de cinc llavors de l'AP estandarditzada
+      (mitjana dels tres plecs) supera el soroll més gran de les dues famílies. Es reporta el sentit.
+    O: L'E6 canvia el nivell d'e4_s6, amb el mateix criteri i el sentit.
+    P: L'E6 canvia el nivell d'e4_gfp_alea, amb el mateix criteri i el sentit; la comparació declara l'asimetria.
+    Q: L'e5b canvia el nivell de l'E5, amb el mateix criteri i el sentit.
+    R: 'Paritat: a les èpoques que comparteixen, l''historial de pèrdua i d''AP de validació de l''e5b
+      ha de coincidir amb el de l''E5 a 1e-9 relatiu (R1 de D0); si no, R4.'
+    S: 'Descriptiu: recall a 240 alertes diàries per tipologia (mitjana de les cinc llavors de la secció
+      E de l''informe) de l''E6 menys l''e5b.'
+  prediccions:
+    P18: 'Regla N: l''E6 supera l''e5b més enllà del soroll. Probabilitat 0.80.'
+    P19: 'Regla O: l''E6 queda per sota d''e4_s6 més enllà del soroll. Probabilitat 0.60.'
+    P20: 'Regla P: l''E6 queda per sota d''e4_gfp_alea més enllà del soroll. Probabilitat 0.80.'
+    P21: 'Regla Q: l''e5b supera l''E5 més enllà del soroll. Probabilitat 0.45.'
+    P22: 'Descriptiu S: almenys dues de les tres tipologies amb més guany de recall de l''E6 sobre l''e5b
+      són BIPARTITE, STACK o FAN-OUT. Probabilitat 0.55.'
+    P23: 'Regla R: la paritat de l''e5b amb l''E5 és exacta a totes les llavors i plecs. Probabilitat
+      0.85.'
+    P24: La durada total de «bloc8 e6» i «bloc8 e5b» és d'entre 6 i 12 hores. Probabilitat 0.70.
+  nota: La signatura SHA-256 de l'especificació (models.e6.ESPECIFICACIO_D22) és b3d5b3dea8803dae3847dfb8a86200f8c10cf95cbb011685ec6d2bcee29061c1.
+  data_registre: '2026-12-15'
+  empremta: 5539dfaed61a2e31fce3a0671e459cf44df467d0229a7f999a405439e16a820d

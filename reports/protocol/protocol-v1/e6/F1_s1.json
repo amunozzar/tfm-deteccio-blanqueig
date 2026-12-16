@@ -1,0 +1,93 @@
+{
+  "segons_entrenament": 648.9993346999981,
+  "segons_puntuacio": 18.966305200010538,
+  "bytes_model": 1287684,
+  "kg_co2": 0.009754342130961793,
+  "n_arbres": 6,
+  "dispositiu": "cuda:0",
+  "epoques": 6,
+  "parametres": {
+    "ocult": 128,
+    "taxa": 0.001,
+    "abandonament": 0.2,
+    "pes_positius": 1.0,
+    "veins": [
+      10,
+      10
+    ],
+    "lot": 1024,
+    "maxim_epoques": 10,
+    "paciencia": 3,
+    "finestra": 1440
+  },
+  "ap_validacio": 0.3973388638687168,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdua": 0.007376457985894408,
+      "ap_validacio": 0.19695480194003626
+    },
+    {
+      "epoca": 2,
+      "perdua": 0.0047687015747111166,
+      "ap_validacio": 0.24465721583292607
+    },
+    {
+      "epoca": 3,
+      "perdua": 0.004519369913215429,
+      "ap_validacio": 0.28448622481555197
+    },
+    {
+      "epoca": 4,
+      "perdua": 0.004382444451532841,
+      "ap_validacio": 0.3702856215112884
+    },
+    {
+      "epoca": 5,
+      "perdua": 0.0042406883109736395,
+      "ap_validacio": 0.3627418623841335
+    },
+    {
+      "epoca": 6,
+      "perdua": 0.0040685485793136135,
+      "ap_validacio": 0.3973388638687168
+    },
+    {
+      "epoca": 7,
+      "perdua": 0.004007858104249252,
+      "ap_validacio": 0.38627486724822524
+    },
+    {
+      "epoca": 8,
+      "perdua": 0.003883814671950922,
+      "ap_validacio": 0.37282171816550763
+    },
+    {
+      "epoca": 9,
+      "perdua": 0.0038175835832655832,
+      "ap_validacio": 0.3866425887169328
+    }
+  ],
+  "podades": 0,
+  "signatura_d22": "b3d5b3dea8803dae3847dfb8a86200f8c10cf95cbb011685ec6d2bcee29061c1",
+  "proves": 0,
+  "millor_prova": -1,
+  "ap_partida": NaN,
+  "model": "e6",
+  "llavor": 1,
+  "plec": "F1",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1040667,
+  "positius_entrenament": 912,
+  "n_validacio": 611244,
+  "positius_validacio": 765,
+  "n_prova": 809174,
+  "files_per_segon": 42663.765634202195,
+  "llindars": {
+    "r10": 0.05163806676864624,
+    "r50": 0.014974266290664673,
+    "r100": 0.006050871219485998,
+    "r500": 0.0008187617058865726,
+    "k240": 0.0821647047996521
+  }
+}
