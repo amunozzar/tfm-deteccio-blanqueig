@@ -426,6 +426,23 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Cost d'un ajust, de la cerca i de la puntuació de cada model (D24)",
         ),
     },
+    "bloc9": {
+        "reconstrueix": (
+            "tfm_aml.models.reconstruccio_gnn",
+            "reconstrueix",
+            "Torna a entrenar l'E5 i l'E6 de la llavor 0, comprova la paritat i desa els pesos",
+        ),
+        "explica": (
+            "tfm_aml.models.explicacions",
+            "explica",
+            "Explicacions i proves de pertorbació de les alertes (D25)",
+        ),
+        "informe": (
+            "tfm_aml.models.explicacions",
+            "informe_tasca",
+            "Regles AC i AD i descriptius de l'explicabilitat (D25)",
+        ),
+    },
 }
 
 

@@ -928,3 +928,65 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.analisi_errors.ESPECIFICACIO_D24) és 57697f9d047e1e900c588e7d7624e7ad1812a2d130ed6eeefaec25e929af9bec.
   data_registre: '2026-12-17'
   empremta: ef47507aa3b8655f252548b220671ea7891361086f9db57e3131c5683d0715fc
+- id: D25
+  titol: Explicabilitat amb un protocol comú per a arbres i GNN (Bloc 9)
+  data_original: null
+  commit_original: null
+  canvi: Es tornen a entrenar l'E5 i l'E6 de la llavor 0 a cada plec, amb la configuració triada a l'escala,
+    i se'n desen els pesos després de comprovar que reprodueixen les puntuacions de prova desades (diferència
+    màxima 1e-6 i la mateixa època). Després s'expliquen les 400 alertes de cada plec de prova (240 al
+    dia) d'e4_s6, e4_gfp_alea, l'E5, l'E6 i comb_s6_e6 a la llavor 0. Els elements de l'explicació són
+    les 10 variables del grup 1, comunes a tots els models, més les altres variables als arbres (importància
+    TreeSHAP) o les transaccions de context de l'arbre de càlcul a les GNN (importància per oclusió).
+    Es mesura la fidelitat per pertorbació contra conjunts aleatoris, la coincidència de les arestes més
+    importants amb l'intent documentat, un contrafactual que canvia el format de l'alerta d'ACH a Cheque
+    i la quota de cada família d'elements. Les definicions són a models.explicacions.
+  motiu: 'La memòria es compromet (G4) a comparar les explicacions tabulars i les topològiques amb un
+    protocol comú: fidelitat per pertorbació i coincidència amb el patró documentat, amb una referència
+    aleatòria. L''anàlisi d''errors de D24 ha mostrat que tots els positius amb tipologia de prova són
+    ACH i que l''E6 només supera e4_s6 quan el context de l''intent cau dins de la finestra, de manera
+    que cal mesurar quant pesa el format en cada model i si les explicacions de les GNN assenyalen les
+    transaccions del patró.'
+  impacte: Es coneixen els resultats de D21 a D24 i la importància SHAP d'e4_s6 del Bloc 5e, però cap
+    explicació de l'E4b, de les GNN ni de la combinació. GNNExplainer se substitueix per l'oclusió exhaustiva
+    de l'arbre de càlcul, que és determinista, no té hiperparàmetres d'optimització i fa servir la mateixa
+    pertorbació que la prova de fidelitat; com a conseqüència, la prova de fidelitat afavoreix les explicacions
+    per oclusió, i la regla AC només compara cada model amb l'atzar, mai els models entre ells. Treure
+    una variable vol dir posar-li el valor de referència, que pot quedar fora de la distribució; treure
+    una aresta no canvia els graus dels nodes. La coincidència amb transaccions només es pot mesurar en
+    les explicacions fetes d'arestes. Tot es fa a la llavor 0. Les tipologies i els intents només serveixen
+    per avaluar.
+  regles:
+    AC: Per a cada model, l'explicació és més fidel que l'atzar si el límit inferior de l'interval del
+      95 % de la diferència mitjana entre la caiguda del logit en treure els 5 elements més importants
+      i la caiguda mitjana de 20 conjunts aleatoris de 5 elements supera 0. Les caigudes es mesuren en
+      desviacions del logit de validació del model. L'interval surt d'un bootstrap de 1000 rèpliques,
+      per intents en els positius amb tipologia i per alertes en la resta.
+    AD: Per a l'E5 i l'E6, entre els positius amb tipologia alertats que tenen alguna aresta del seu intent
+      a l'arbre de càlcul, l'explicació coincideix amb el patró més que l'atzar si el límit inferior de
+      l'interval del 95 % de la diferència mitjana entre la fracció de les 5 arestes més importants que
+      són de l'intent i la fracció d'arestes de l'intent a l'arbre supera 0 (bootstrap de 1000 rèpliques
+      per intents). Amb menys de 30 alertes, massa pocs casos.
+    AE: 'Descriptiu: fracció de les alertes ACH de cada model que continuen sent alertes si la transacció
+      passa a Cheque, i caiguda mitjana del logit.'
+    AF: 'Descriptiu: quota de la importància absoluta de cada família d''elements (grup 1, finestres i
+      historial del grup 2, parell i estructura del grup 3, GFP i context) i nombre de variables del grup
+      1 entre els 5 elements més importants.'
+  prediccions:
+    P43: Les sis reconstruccions de l'E5 i l'E6 reprodueixen les puntuacions desades dins de la tolerància
+      a la primera execució. Probabilitat 0.85.
+    P44: 'Regla AC: les explicacions dels cinc models són més fidels que l''atzar. Probabilitat 0.92.'
+    P45: 'Regla AD: l''explicació de l''E6 coincideix amb el patró més que l''atzar. Probabilitat 0.80.'
+    P46: 'Regla AD: l''explicació de l''E5 coincideix amb el patró més que l''atzar. Probabilitat 0.65.'
+    P47: 'Descriptiu: a l''E6, entre les alertes amb l''intent a l''arbre, menys de la meitat de les 5
+      arestes més importants són de l''intent. Probabilitat 0.60.'
+    P48: 'Descriptiu AE: menys del 20 % de les alertes ACH d''e4_s6 sobreviuen al canvi a Cheque. Probabilitat
+      0.70.'
+    P49: 'Descriptiu AE: menys del 20 % de les alertes ACH de l''E6 sobreviuen al canvi a Cheque. Probabilitat
+      0.55.'
+    P50: 'Descriptiu AF: a l''E6, la quota del context supera la del grup 1. Probabilitat 0.45.'
+    P51: 'Durada: «bloc9 reconstrueix» triga menys d''1.5 h i «bloc9 explica» menys de 30 minuts. Probabilitat
+      0.70.'
+  nota: La signatura SHA-256 de l'especificació (models.explicacions.ESPECIFICACIO_D25) és 6d19ae1847a5f18fb768fd36eeadabfb72bfb5062aeebb67086fad3279db1013.
+  data_registre: '2026-12-17'
+  empremta: 3fe31156bb6d6dee16e795d2f3d3a9951b72ac78d9a09dd76f00982799165323
