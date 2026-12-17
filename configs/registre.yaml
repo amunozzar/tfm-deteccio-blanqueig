@@ -819,3 +819,49 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.e6.ESPECIFICACIO_D22) és b3d5b3dea8803dae3847dfb8a86200f8c10cf95cbb011685ec6d2bcee29061c1.
   data_registre: '2026-12-15'
   empremta: 5539dfaed61a2e31fce3a0671e459cf44df467d0229a7f999a405439e16a820d
+- id: D23
+  titol: Ablacions de l'E6 i combinacions de l'E6 amb e4_s6 i amb l'E4b (Bloc 8c)
+  data_original: null
+  commit_original: null
+  canvi: 'Quatre ablacions de l''E6, cadascuna sense una sola adaptació (pas invers, identificadors de
+    l''ego, numeració de ports i actualització de les arestes), entrenades amb la llavor 0 i la configuració
+    que va triar D22 a cada plec, amb el mateix pressupost (10 èpoques, paciència 3) i la mateixa inicialització.
+    Dues combinacions sense cap paràmetre ajustat: comb_s6_e6 (e4_s6 i E6) i comb_alea_e6 (e4_gfp_alea
+    i E6), amb la mitjana dels logits estandarditzats amb la mitjana i la desviació de la validació de
+    cada model, plec i llavor, combinant sempre la mateixa llavor (cinc llavors per combinació). Regles
+    T, U, V i W. Temps i hora de cada època a la sortida de l''entrenament de les GNN, sense cap efecte
+    sobre els càlculs.'
+  motiu: 'La regla N de D22 va ser sí (+0.1446 sobre l''e5b), i el buit G2 de la memòria demana aïllar
+    la font d''informació que explica cada millora: les ablacions indiquen quina adaptació aporta. Per
+    tipologia, l''E6 supera e4_s6 a GATHER-SCATTER, SCATTER-GATHER, FAN-IN i RANDOM i en queda molt per
+    sota a BIPARTITE i STACK; si els errors són complementaris, una combinació simple podria superar tots
+    dos. Es fa sense ajustar pesos perquè no hi hagi cap tria basada en els resultats.'
+  impacte: 'Es coneixen tots els resultats de D22 (mitjanes de cinc llavors: e4_s6 0.4812, e4_gfp_alea
+    0.5308, E6 0.4433 amb soroll 0.0146, e5b 0.2988) i els recalls per tipologia, però cap resultat de
+    les ablacions ni de les combinacions. Les ablacions tenen una sola llavor: la regla W fa servir el
+    soroll de la família E6 com a escala i no és una comparació entre famílies. La combinació amb e4_gfp_alea
+    hereta que l''E4b veu una part del mateix minut; comb_s6_e6 és l''única combinació estricta i servible
+    a la plataforma. Les durades de la llavor 0 (F2) i de la llavor 4 (F2) de l''E6 inclouen pauses de
+    la consola de Windows (mode de selecció) i no es fan servir per comparar costos.'
+  regles:
+    T: comb_s6_e6 canvia el nivell d'e4_s6 si la diferència de les mitjanes de cinc llavors de l'AP estandarditzada
+      (mitjana dels tres plecs) supera el soroll més gran de les dues famílies. Es reporta el sentit.
+    U: comb_s6_e6 canvia el nivell de l'E6, amb el mateix criteri i el sentit.
+    V: comb_alea_e6 canvia el nivell d'e4_gfp_alea, amb el mateix criteri i el sentit.
+    W: Per a cada ablació, l'adaptació aporta si l'E6 de la llavor 0 menys l'ablació (AP estandarditzada,
+      mitjana dels tres plecs) supera el soroll de la família E6 (0.0146), perjudica si és menor que menys
+      aquest soroll i no es distingeix en cap altre cas.
+    X: 'Descriptiu: recall a 240 alertes diàries per tipologia de cada ablació i de cada combinació (secció
+      E).'
+  prediccions:
+    P25: 'Regla T: comb_s6_e6 supera e4_s6 més enllà del soroll. Probabilitat 0.70.'
+    P26: 'Regla U: comb_s6_e6 supera l''E6 més enllà del soroll. Probabilitat 0.90.'
+    P27: 'Regla V: comb_alea_e6 supera e4_gfp_alea més enllà del soroll. Probabilitat 0.45.'
+    P28: 'Regla W: sense el pas invers, l''adaptació aporta. Probabilitat 0.80.'
+    P29: 'Regla W: sense els ports, l''adaptació aporta. Probabilitat 0.65.'
+    P30: 'Regla W: sense els identificadors de l''ego, l''adaptació aporta. Probabilitat 0.35.'
+    P31: 'Regla W: sense l''actualització de les arestes, l''adaptació aporta. Probabilitat 0.25.'
+    P32: La durada total de «bloc8 ablacions» és d'entre 2.5 i 4.5 hores. Probabilitat 0.70.
+  nota: La signatura SHA-256 de l'especificació (models.complements_e6.ESPECIFICACIO_D23) és f926f1140c8432b7a409d1f32f444fad340a14fa882117cbed61d44ee028fd9f.
+  data_registre: '2026-12-16'
+  empremta: 9bc5d9fcd2d7f291241f3e6e9b367a330da12c6adc17b27a1bdb6af405594e4d

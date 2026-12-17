@@ -16,8 +16,16 @@ blanqueig que una GNN estàndard no pot separar, i hi afegeixen l'actualització
 
 Es manté tota la resta de l'E5: el graf estricte [m - 24 h, m), el mostreig determinista, el grup 1
 com a atributs de les arestes, la mitjana com a agregació i la mateixa pèrdua.
+
+Ablacions (D23, Bloc 8c): cada una treu una sola adaptació i deixa les altres tres. «invers»
+anul·la les màscares dels veïns de sortida (com a l'E5, el grau de sortida es manté com a atribut
+del node), «ego» posa a zero els dos indicadors, «ports» posa a zero els ports de les arestes i de
+la transacció avaluada i «actualitzacio» salta les dues actualitzacions d'arestes. El model té
+sempre els mateixos paràmetres, de manera que la inicialització amb la mateixa llavor és idèntica a
+la de l'E6.
 """
 
+import functools
 from dataclasses import dataclass
 
 import numpy as np
@@ -156,9 +164,36 @@ class CapaMulti(nn.Module):
         return self.abandonament(torch.relu(self.norma(self.propi(propi) + agregat)))
 
 
+ABLACIONS = ("invers", "ego", "ports", "actualitzacio")
+
+
+def aplica_ablacio(b: dict, ablacio: str) -> dict:
+    """Treu una adaptació d'un lot de l'E6 (vegeu el docstring del mòdul)."""
+    if ablacio == "invers":
+        k1, k2 = b["m1"].shape[-1] // 2, b["m2"].shape[-1] // 2
+        b["m1"] = torch.cat([b["m1"][..., :k1], torch.zeros_like(b["m1"][..., k1:])], -1)
+        b["m2"] = torch.cat([b["m2"][..., :k2], torch.zeros_like(b["m2"][..., k2:])], -1)
+    elif ablacio == "ego":
+        for clau in ("n0", "n1", "n2"):
+            b[clau] = torch.cat([b[clau][..., :2], torch.zeros_like(b[clau][..., 2:])], -1)
+    elif ablacio == "ports":
+        for clau in ("a1", "a2"):
+            b[clau] = torch.cat([b[clau][..., :-1], torch.zeros_like(b[clau][..., -1:])], -1)
+        o = b["objectiu"]
+        b["objectiu"] = torch.cat([o[..., :-2], torch.zeros_like(o[..., -2:])], -1)
+    elif ablacio != "actualitzacio":
+        raise ValueError(f"Ablació desconeguda: {ablacio}")
+    return b
+
+
+def lot_ablacio(ablacio: str, g: Graf, d: DadesMulti, objectius, conf: Configuracio) -> dict:
+    return aplica_ablacio(lot_multi(g, d, objectius, conf), ablacio)
+
+
 class MultiAresta(nn.Module):
     def __init__(self, d_aresta: int, ocult: int, abandonament: float):
         super().__init__()
+        self.actualitza_arestes = True
         self.node = nn.Linear(4, ocult)
         self.aresta = nn.Linear(d_aresta, ocult)
         self.objectiu = nn.Linear(d_aresta, ocult)
@@ -184,16 +219,36 @@ class MultiAresta(nn.Module):
             b["m2"].reshape(-1, k2),
         ).reshape(h1.shape)
         h1_arrels = self.capa1(h0, h1, a1, b["m1"])
-        propi = h1_arrels.unsqueeze(1).expand_as(h1_veins)
-        a1 = a1 + torch.relu(self.actualitza(torch.cat([propi, h1_veins, a1], dim=-1)))
+        if self.actualitza_arestes:
+            propi = h1_arrels.unsqueeze(1).expand_as(h1_veins)
+            a1 = a1 + torch.relu(self.actualitza(torch.cat([propi, h1_veins, a1], dim=-1)))
         h2_arrels = self.capa2(h1_arrels, h1_veins, a1, b["m1"])
         n = b["objectiu"].shape[0]
         hu, hv = h2_arrels[:n], h2_arrels[n:]
         t = torch.relu(self.objectiu(b["objectiu"]))
-        t = t + torch.relu(self.actualitza_objectiu(torch.cat([hu, hv, t], dim=-1)))
+        if self.actualitza_arestes:
+            t = t + torch.relu(self.actualitza_objectiu(torch.cat([hu, hv, t], dim=-1)))
         return self.classificador(torch.cat([hu, hv, t], dim=-1)).squeeze(-1)
 
 
 def fabrica_e6(d: DadesMulti, conf: Configuracio, llavor: int, dispositiu) -> nn.Module:
     torch.manual_seed(llavor)
     return MultiAresta(d.d_aresta, conf.ocult, conf.abandonament).to(dispositiu)
+
+
+def fabrica_ablacio(ablacio: str, d: DadesMulti, conf: Configuracio, llavor: int, dispositiu):
+    model = fabrica_e6(d, conf, llavor, dispositiu)
+    model.actualitza_arestes = ablacio != "actualitzacio"
+    return model
+
+
+def arquitectura_ablacio(ablacio: str):
+    from tfm_aml.models.gnn import Arquitectura
+
+    if ablacio not in ABLACIONS:
+        raise ValueError(f"Ablació desconeguda: {ablacio}")
+    return Arquitectura(
+        functools.partial(lot_ablacio, ablacio),
+        functools.partial(fabrica_ablacio, ablacio),
+        lot_puntuacio=2048,
+    )

@@ -1,0 +1,31 @@
+{
+  "segons_entrenament": 0.0,
+  "segons_puntuacio": 0.0,
+  "bytes_model": 0,
+  "kg_co2": NaN,
+  "n_arbres": 0,
+  "dispositiu": "cpu",
+  "components": [
+    "e4_s6",
+    "e6"
+  ],
+  "metode": "mitjana dels logits estandarditzats amb la mitjana i la desviaci\u00f3 de la validaci\u00f3 de cada model, plec i llavor; pesos iguals; mateixa llavor",
+  "signatura_d23": "f926f1140c8432b7a409d1f32f444fad340a14fa882117cbed61d44ee028fd9f",
+  "model": "comb_s6_e6",
+  "llavor": 2,
+  "plec": "F2",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1651911,
+  "positius_entrenament": 1677,
+  "n_validacio": 809174,
+  "positius_validacio": 883,
+  "n_prova": 866417,
+  "files_per_segon": NaN,
+  "llindars": {
+    "r10": 3.7640886306762695,
+    "r50": 3.0666775703430176,
+    "r100": 2.8462631702423096,
+    "r500": 2.5121209621429443,
+    "k240": 4.2288665771484375
+  }
+}

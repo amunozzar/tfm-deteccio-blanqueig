@@ -399,6 +399,22 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "informe_d22",
             "Informe del protocol amb e4_s6, l'E4b, l'E5, l'e5b i l'E6",
         ),
+        "ablacions": (
+            "tfm_aml.models.complements_e6",
+            "ablacions",
+            "L'E6 sense cada adaptació (D23), llavor 0",
+        ),
+        "combina": (
+            "tfm_aml.models.complements_e6",
+            "combina",
+            "Combinacions de l'E6 amb e4_s6 i amb l'E4b (D23)",
+        ),
+        "decisions-8c": ("tfm_aml.models.complements_e6", "decisions", "Regles T a W de D23"),
+        "informe-8c": (
+            "tfm_aml.models.complements_e6",
+            "informe",
+            "Informe del protocol amb les combinacions i les ablacions",
+        ),
     },
 }
 

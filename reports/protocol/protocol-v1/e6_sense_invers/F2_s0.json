@@ -1,0 +1,108 @@
+{
+  "segons_entrenament": 1120.042559900001,
+  "segons_puntuacio": 21.41782780000358,
+  "bytes_model": 1287684,
+  "kg_co2": 0.016753882793324848,
+  "n_arbres": 10,
+  "dispositiu": "cuda:0",
+  "epoques": 10,
+  "parametres": {
+    "ocult": 128,
+    "taxa": 0.003,
+    "abandonament": 0.2,
+    "pes_positius": 1.0,
+    "veins": [
+      10,
+      10
+    ],
+    "lot": 1024,
+    "maxim_epoques": 10,
+    "paciencia": 3,
+    "finestra": 1440
+  },
+  "ap_validacio": 0.48245305141866546,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdua": 0.006311267060959074,
+      "ap_validacio": 0.3176369801409871,
+      "segons": 112.13610899998457
+    },
+    {
+      "epoca": 2,
+      "perdua": 0.004799408681399726,
+      "ap_validacio": 0.38808946358870877,
+      "segons": 111.75428029999603
+    },
+    {
+      "epoca": 3,
+      "perdua": 0.00463253868713267,
+      "ap_validacio": 0.38054025449805545,
+      "segons": 111.74952250000206
+    },
+    {
+      "epoca": 4,
+      "perdua": 0.0044683078581808,
+      "ap_validacio": 0.42592450642705093,
+      "segons": 111.77065029999358
+    },
+    {
+      "epoca": 5,
+      "perdua": 0.0043860817496479305,
+      "ap_validacio": 0.42077982406700914,
+      "segons": 111.8308573999966
+    },
+    {
+      "epoca": 6,
+      "perdua": 0.004317487303881365,
+      "ap_validacio": 0.45857374749145013,
+      "segons": 111.84096970001701
+    },
+    {
+      "epoca": 7,
+      "perdua": 0.004239128649699207,
+      "ap_validacio": 0.45577752889238754,
+      "segons": 112.0016825000057
+    },
+    {
+      "epoca": 8,
+      "perdua": 0.004185426344607017,
+      "ap_validacio": 0.4540353470439664,
+      "segons": 111.82422820001375
+    },
+    {
+      "epoca": 9,
+      "perdua": 0.004121950686131136,
+      "ap_validacio": 0.4784847637873144,
+      "segons": 111.7578402000072
+    },
+    {
+      "epoca": 10,
+      "perdua": 0.004098811026977357,
+      "ap_validacio": 0.48245305141866546,
+      "segons": 113.35907480001333
+    }
+  ],
+  "podades": 0,
+  "signatura_d22": "b3d5b3dea8803dae3847dfb8a86200f8c10cf95cbb011685ec6d2bcee29061c1",
+  "proves": 0,
+  "millor_prova": -1,
+  "ap_partida": NaN,
+  "model": "e6_sense_invers",
+  "llavor": 0,
+  "plec": "F2",
+  "etiqueta": "protocol-v1",
+  "n_entrenament": 1651911,
+  "positius_entrenament": 1677,
+  "n_validacio": 809174,
+  "positius_validacio": 883,
+  "n_prova": 866417,
+  "files_per_segon": 40453.07526470332,
+  "llindars": {
+    "r10": 0.062187500298023224,
+    "r50": 0.01684551313519478,
+    "r100": 0.007549602538347244,
+    "r500": 0.0017861350206658244,
+    "k240": 0.33599358797073364
+  }
+}

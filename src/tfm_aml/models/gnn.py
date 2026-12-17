@@ -237,12 +237,17 @@ def entrena(
     millor = {"ap": -math.inf, "epoca": 0, "estat": None, "s_validacio": None}
     historial, inici = [], time.perf_counter()
     for e in range(1, conf.maxim_epoques + 1):
+        inici_epoca = time.perf_counter()
         p = epoca(model, opt, perdua, g, xa, y, index_e, conf, generador, arq.fes_lot)
         s_v = puntua(model, g, xa, index_v, conf, arq=arq)
         ap = float(average_precision_score(y[index_v], s_v))
-        historial.append({"epoca": e, "perdua": p, "ap_validacio": ap})
+        segons = time.perf_counter() - inici_epoca
+        historial.append({"epoca": e, "perdua": p, "ap_validacio": ap, "segons": segons})
         if avis:
-            avis(f"      època {e}: pèrdua {p:.5f}, AP de validació {ap:.4f}")
+            avis(
+                f"      època {e}: pèrdua {p:.5f}, AP de validació {ap:.4f}, {segons:.0f} s "
+                f"({time.strftime('%H:%M')})"
+            )
         if ap > millor["ap"]:
             estat = copy.deepcopy(model.state_dict())
             millor = {"ap": ap, "epoca": e, "estat": estat, "s_validacio": s_v}

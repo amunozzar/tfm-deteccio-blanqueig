@@ -1,0 +1,14 @@
+Famílies (AP estandarditzada mitjana dels tres plecs per llavor):
+  e4_s6: mitjana 0.4812, soroll 0.0171 (0.4882, 0.4810, 0.4891, 0.4758, 0.4720)
+  e4_gfp_alea: mitjana 0.5308, soroll 0.0210 (0.5426, 0.5327, 0.5354, 0.5215, 0.5216)
+  e6: mitjana 0.4433, soroll 0.0146 (0.4520, 0.4373, 0.4424, 0.4457, 0.4394)
+  comb_s6_e6: mitjana 0.5384, soroll 0.0216 (0.5474, 0.5395, 0.5420, 0.5371, 0.5258)
+  comb_alea_e6: mitjana 0.5619, soroll 0.0226 (0.5729, 0.5647, 0.5656, 0.5562, 0.5503)
+Regles de D23:
+  regla T (comb_s6_e6 canvia el nivell d'e4_s6): diferència +0.0572, soroll més gran 0.0216: sí (millor)
+  regla U (comb_s6_e6 canvia el nivell d'e6): diferència +0.0950, soroll més gran 0.0216: sí (millor)
+  regla V (comb_alea_e6 canvia el nivell d'e4_gfp_alea): diferència +0.0312, soroll més gran 0.0226: sí (millor)
+  regla W (sense invers): 0.4314, caiguda +0.0206 respecte de l'E6 llavor 0 (0.4520), soroll de l'E6 0.0146: l'adaptació aporta
+  regla W (sense ego): 0.4341, caiguda +0.0179 respecte de l'E6 llavor 0 (0.4520), soroll de l'E6 0.0146: l'adaptació aporta
+  regla W (sense ports): 0.4099, caiguda +0.0420 respecte de l'E6 llavor 0 (0.4520), soroll de l'E6 0.0146: l'adaptació aporta
+  regla W (sense actualitzacio): 0.4424, caiguda +0.0095 respecte de l'E6 llavor 0 (0.4520), soroll de l'E6 0.0146: l'adaptació no es distingeix
