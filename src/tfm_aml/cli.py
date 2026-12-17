@@ -415,6 +415,16 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "informe",
             "Informe del protocol amb les combinacions i les ablacions",
         ),
+        "errors": (
+            "tfm_aml.models.analisi_errors",
+            "errors",
+            "Anàlisi d'errors (D24): sense tipologia, sostre, mecanismes i formats",
+        ),
+        "cost": (
+            "tfm_aml.models.cost_models",
+            "cost",
+            "Cost d'un ajust, de la cerca i de la puntuació de cada model (D24)",
+        ),
     },
 }
 

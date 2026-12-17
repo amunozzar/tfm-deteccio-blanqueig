@@ -865,3 +865,66 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.complements_e6.ESPECIFICACIO_D23) és f926f1140c8432b7a409d1f32f444fad340a14fa882117cbed61d44ee028fd9f.
   data_registre: '2026-12-16'
   empremta: 9bc5d9fcd2d7f291241f3e6e9b367a330da12c6adc17b27a1bdb6af405594e4d
+- id: D24
+  titol: Anàlisi d'errors de l'escala i cost dels models (Bloc 8d)
+  data_original: null
+  commit_original: null
+  canvi: 'Anàlisi sense cap entrenament nou, sobre les puntuacions de prova ja desades d''e4_s6, e4_gfp_alea,
+    l''E5, l''E6, comb_s6_e6 i comb_alea_e6, amb totes les llavors. Per a cada positiu de prova dels tres
+    plecs es calcula el crèdit a 240 i a 1000 alertes diàries (la regla del recall del protocol, amb la
+    mitjana de les llavors) i el rang entre els negatius del seu plec. Seccions: A, positius sense tipologia
+    (recall, AUC, AP estandarditzada només amb els positius amb tipologia i només amb els que no en tenen,
+    i descripció dels grups); B, sostre de capacitat de cada plec i falsos positius que toquen un compte
+    implicat en algun positiu; C, context de l''intent de cada positiu amb tipologia (finestra, truncament
+    i parella, definits a models.analisi_errors) i recall de cada estrat per tipologia; D, recall per
+    format de pagament; E, cost d''un ajust (llavors 1 a 3), de la cerca (llavor 0) i de la puntuació.'
+  motiu: 'Els resultats de D22 i D23 deixen quatre preguntes obertes que la memòria ha de respondre: per
+    què tots els models detecten només l''1 % dels 960 positius sense tipologia (el 38 % dels positius
+    de prova), quin sostre de recall imposa la capacitat de 240 alertes diàries, per què totes les variants
+    de l''E6 queden molt per sota d''e4_s6 a BIPARTITE i STACK i quant costa cada model.'
+  impacte: 'Es coneixen tots els resultats de D21 a D23 i el recall per tipologia de la secció E dels
+    informes, però cap estratificació per context, cap AUC ni cap xifra de falsos positius. Les tipologies
+    i els comptes implicats només serveixen per avaluar. L''anàlisi de context es limita al veïnatge d''un
+    salt de l''aresta objectiu, mentre que l''E6 en fa servir dos: descriu el que veu el primer salt.
+    El cost exclou la llavor 0 (inclou la cerca) i la llavor 4 (la de l''E6 inclou una pausa de la consola);
+    la graella de l''E6 a F2 també inclou pauses. La puntuació de fora de línia de l''XGBoost no inclou
+    el càlcul de les variables, de manera que no és comparable amb la latència de servei, que es mesura
+    a la plataforma (Bloc 10).'
+  regles:
+    Y: Per a e4_s6, l'E6 i comb_s6_e6, el model ordena els positius sense tipologia per sobre de l'atzar
+      si el límit inferior de l'interval del 95 % de l'AUC supera 0.5. L'AUC enfronta els positius sense
+      tipologia amb els negatius del seu plec, és la mitjana dels tres plecs i l'interval surt d'un bootstrap
+      de 1000 rèpliques dels positius dins de cada plec.
+    Z: 'Població: positius de prova de BIPARTITE i STACK. El dèficit d''un positiu és el crèdit d''e4_s6
+      menys el de l''E6 a 240 alertes diàries. Per a cada mecanisme (finestra: context només anterior
+      a les 24 h contra context a la finestra; truncament: truncat contra visible, entre els positius
+      amb context a la finestra; parella: repetida contra nova) es calcula la diferència del dèficit mitjà
+      entre l''estrat actiu i el de referència, amb un interval del 95 % per bootstrap d''intents (1000
+      rèpliques). Veredicte: massa pocs casos si algun dels dos estrats té menys de 30 positius; contribueix
+      si el límit inferior supera 0; explica la majoria si, a més, l''estrat actiu acumula almenys la
+      meitat del dèficit total; va en sentit contrari si el límit superior és negatiu; no contribueix
+      en cap altre cas.'
+    AA: 'Descriptiu: AP estandarditzada només amb els positius amb tipologia i només amb els que no en
+      tenen, sostre de capacitat, falsos positius i recall per format (seccions A, B i D).'
+    AB: 'Descriptiu: cost d''un ajust, de la cerca i de la puntuació de cada model i de les combinacions
+      (secció E).'
+  prediccions:
+    P33: 'Regla Y: els tres models ordenen els positius sense tipologia per sobre de l''atzar. Probabilitat
+      0.90.'
+    P34: 'Descriptiu AA: l''AP estandarditzada només amb els positius sense tipologia és inferior a 0.10
+      per a tots els models. Probabilitat 0.85.'
+    P35: 'Descriptiu AA: l''AP estandarditzada de comb_s6_e6 només amb els positius amb tipologia supera
+      0.75. Probabilitat 0.80.'
+    P36: 'Regla Z: la finestra contribueix al dèficit (contribueix o explica la majoria). Probabilitat
+      0.45.'
+    P37: 'Regla Z: el truncament contribueix al dèficit. Probabilitat 0.35.'
+    P38: 'Regla Z: la parella repetida contribueix al dèficit. Probabilitat 0.30.'
+    P39: 'Regla Z: cap dels tres mecanismes explica la majoria del dèficit. Probabilitat 0.60.'
+    P40: 'Descriptiu AA: entre les alertes de comb_s6_e6, la quota de falsos positius que toquen un compte
+      implicat és almenys 5 vegades la de tots els negatius de prova. Probabilitat 0.75.'
+    P41: 'Descriptiu AB: un ajust de l''E6 triga almenys 20 vegades més que un d''e4_s6. Probabilitat
+      0.75.'
+    P42: Les tasques «bloc8 errors» i «bloc8 cost» triguen menys de 15 minuts en total. Probabilitat 0.85.
+  nota: La signatura SHA-256 de l'especificació (models.analisi_errors.ESPECIFICACIO_D24) és 57697f9d047e1e900c588e7d7624e7ad1812a2d130ed6eeefaec25e929af9bec.
+  data_registre: '2026-12-17'
+  empremta: ef47507aa3b8655f252548b220671ea7891361086f9db57e3131c5683d0715fc

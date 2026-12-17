@@ -1,0 +1,9 @@
+E. Cost dels models (llavors 1, 2, 3; un ajust és la suma dels tres plecs; la cerca és la de la llavor 0)
+  e4_s6 (3 llavors): un ajust 15 s [15, 16], 1.0 vegades e4_s6; iteracions 224.0; cerca 214 s (F1=48 F2=61 F3=105); puntuació 0.41 µs per fila (1.0 vegades e4_s6); mida 0.73 MB; kg de CO2 d'un ajust 1.22e-04
+  e4_gfp_alea (3 llavors): un ajust 38 s [36, 40], 2.5 vegades e4_s6; iteracions 444.8; cerca 387 s (F1=96 F2=148 F3=143); puntuació 2.87 µs per fila (7.0 vegades e4_s6); mida 1.51 MB; kg de CO2 d'un ajust 3.36e-04
+  e5 (3 llavors): un ajust 430 s [419, 446], 28.1 vegades e4_s6; iteracions 6.7; cerca 6553 s (F1=1437 F2=2191 F3=2925); puntuació 4.61 µs per fila (11.2 vegades e4_s6); mida 0.45 MB; kg de CO2 d'un ajust 6.06e-03
+  e5b (3 llavors): un ajust 545 s [520, 557], 35.6 vegades e4_s6; iteracions 7.9; sense cerca pròpia; puntuació 4.56 µs per fila (11.1 vegades e4_s6); mida 0.45 MB; kg de CO2 d'un ajust 7.70e-03
+  e6 (3 llavors): un ajust 3261 s [3004, 3389], 213.2 vegades e4_s6; iteracions 7.2; cerca 40698 s (F1=4627 F2=26118 F3=9953); puntuació 23.43 µs per fila (57.2 vegades e4_s6); mida 1.29 MB; kg de CO2 d'un ajust 4.89e-02
+  comb_s6_e6 (3 llavors): un ajust 3276 s [3019, 3405], 214.2 vegades e4_s6; iteracions nan; cerca 40912 s (F1=4674 F2=26180 F3=10057); puntuació 23.84 µs per fila (58.2 vegades e4_s6); mida 2.02 MB; kg de CO2 d'un ajust 4.91e-02
+  comb_alea_e6 (3 llavors): un ajust 3298 s [3040, 3429], 215.7 vegades e4_s6; iteracions nan; cerca 41085 s (F1=4723 F2=26267 F3=10095); puntuació 26.30 µs per fila (64.2 vegades e4_s6); mida 2.80 MB; kg de CO2 d'un ajust 4.93e-02
+  Els temps de l'XGBoost no inclouen el càlcul de les variables ni el del GFP; els de les GNN inclouen el mostreig del veïnatge.

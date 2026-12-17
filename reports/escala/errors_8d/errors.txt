@@ -1,0 +1,114 @@
+Anàlisi d'errors de D24 (signatura 57697f9d047e)
+
+A. Positius sense tipologia (no són a cap intent del fitxer de patrons)
+  Positius de prova: 2523, amb tipologia 1563, sense 960
+  e4_s6 (5 llavors): recall a 240 amb 0.582 i sense 0.012; a 1000 amb 0.855 i sense 0.090; AUC amb 0.9990 i sense 0.9600; AP estandarditzada 0.4812, només amb tipologia 0.7620, només sense 0.0345
+  e4_gfp_alea (5 llavors): recall a 240 amb 0.632 i sense 0.008; a 1000 amb 0.887 i sense 0.107; AUC amb 0.9991 i sense 0.9627; AP estandarditzada 0.5308, només amb tipologia 0.8208, només sense 0.0392
+  e5 (5 llavors): recall a 240 amb 0.430 i sense 0.002; a 1000 amb 0.615 i sense 0.045; AUC amb 0.9901 i sense 0.9439; AP estandarditzada 0.3029, només amb tipologia 0.5090, només sense 0.0180
+  e6 (5 llavors): recall a 240 amb 0.568 i sense 0.001; a 1000 amb 0.789 i sense 0.057; AUC amb 0.9970 i sense 0.9570; AP estandarditzada 0.4433, només amb tipologia 0.7147, només sense 0.0237
+  comb_s6_e6 (5 llavors): recall a 240 amb 0.641 i sense 0.006; a 1000 amb 0.897 i sense 0.089; AUC amb 0.9991 i sense 0.9630; AP estandarditzada 0.5384, només amb tipologia 0.8373, només sense 0.0360
+  comb_alea_e6 (5 llavors): recall a 240 amb 0.678 i sense 0.004; a 1000 amb 0.913 i sense 0.104; AUC amb 0.9993 i sense 0.9644; AP estandarditzada 0.5619, només amb tipologia 0.8636, només sense 0.0389
+  Descripció dels grups de prova (només per avaluar):
+    negatius: 2307882 files; ACH 12.6%, Bitcoin 2.9%, Cash 10.7%, Cheque 40.8%, Credit Card 29.2%, Reinvestment 0.0%, Wire 3.7%; import mediana 782 USD; moneda diferent 1.6%; mateix banc 4.3%; autobucle 2.1%; toca un compte d'un positiu amb tipologia 2.2%
+    amb tipologia: 1563 files; ACH 99.9%, Bitcoin 0.1%, Cash 0.0%, Cheque 0.0%, Credit Card 0.0%, Reinvestment 0.0%, Wire 0.0%; import mediana 10625 USD; moneda diferent 0.0%; mateix banc 2.3%; autobucle 0.2%; toca un compte d'un positiu amb tipologia 100.0%
+    sense tipologia: 960 files; ACH 65.3%, Bitcoin 3.0%, Cash 5.3%, Cheque 14.9%, Credit Card 11.5%, Reinvestment 0.0%, Wire 0.0%; import mediana 2370 USD; moneda diferent 0.0%; mateix banc 1.5%; autobucle 0.0%; toca un compte d'un positiu amb tipologia 2.2%
+
+Regla Y de D24:
+  regla Y (e4_s6): AUC dels positius sense tipologia 0.9599 [0.9574, 0.9627]: per sobre de l'atzar
+  regla Y (e6): AUC dels positius sense tipologia 0.9571 [0.9542, 0.9598]: per sobre de l'atzar
+  regla Y (comb_s6_e6): AUC dels positius sense tipologia 0.9629 [0.9603, 0.9656]: per sobre de l'atzar
+
+B. Sostre de capacitat a 240 alertes al dia i falsos positius
+  F1: k 400, positius 883 (557 amb tipologia), k/P 0.453; recall de comb_s6_e6 0.364; sostre si es detectessin tots els positius amb tipologia 0.453
+  F2: k 400, positius 817 (484 amb tipologia), k/P 0.490; recall de comb_s6_e6 0.396; sostre si es detectessin tots els positius amb tipologia 0.490
+  F3: k 400, positius 823 (522 amb tipologia), k/P 0.486; recall de comb_s6_e6 0.440; sostre si es detectessin tots els positius amb tipologia 0.486
+  Negatius de prova que toquen un compte implicat en algun positiu: 13.31%
+  e4_s6: 23.3% de falsos positius entre les alertes; d'aquests, 11.4% toquen un compte implicat (0.9 vegades la base)
+  e4_gfp_alea: 17.0% de falsos positius entre les alertes; d'aquests, 21.1% toquen un compte implicat (1.6 vegades la base)
+  e5: 43.8% de falsos positius entre les alertes; d'aquests, 25.2% toquen un compte implicat (1.9 vegades la base)
+  e6: 25.9% de falsos positius entre les alertes; d'aquests, 36.8% toquen un compte implicat (2.8 vegades la base)
+  comb_s6_e6: 16.1% de falsos positius entre les alertes; d'aquests, 24.2% toquen un compte implicat (1.8 vegades la base)
+  comb_alea_e6: 11.4% de falsos positius entre les alertes; d'aquests, 34.2% toquen un compte implicat (2.6 vegades la base)
+
+C. Context de l'intent per tipologia (recall a 240 al dia de cada estrat; durada de l'intent en hores)
+  BIPARTITE: 112 positius, durada mediana 39.1 h, intents de més de 24 h 83.0%; e4_s6 0.541, e6 0.134, comb_s6_e6 0.379
+    finestra cap: 112; e4_s6 0.541, e6 0.134, comb_s6_e6 0.379
+    parella repetida: 8; e4_s6 0.750, e6 0.600, comb_s6_e6 0.750
+    parella nova: 104; e4_s6 0.525, e6 0.098, comb_s6_e6 0.350
+  CYCLE: 149 positius, durada mediana 80.3 h, intents de més de 24 h 98.7%; e4_s6 0.518, e6 0.494, comb_s6_e6 0.565
+    finestra a la finestra: 93; e4_s6 0.516, e6 0.617, comb_s6_e6 0.630
+    finestra només abans de 24 h: 27; e4_s6 0.541, e6 0.296, comb_s6_e6 0.556
+    finestra cap: 29; e4_s6 0.503, e6 0.283, comb_s6_e6 0.366
+    truncament visible: 93; e4_s6 0.516, e6 0.617, comb_s6_e6 0.630
+    parella repetida: 10; e4_s6 0.600, e6 0.800, comb_s6_e6 0.800
+    parella nova: 139; e4_s6 0.512, e6 0.472, comb_s6_e6 0.548
+  FAN-IN: 159 positius, durada mediana 86.8 h, intents de més de 24 h 96.2%; e4_s6 0.664, e6 0.718, comb_s6_e6 0.761
+    finestra a la finestra: 131; e4_s6 0.689, e6 0.792, comb_s6_e6 0.814
+    finestra només abans de 24 h: 8; e4_s6 0.450, e6 0.500, comb_s6_e6 0.550
+    finestra cap: 20; e4_s6 0.590, e6 0.320, comb_s6_e6 0.500
+    truncament visible: 130; e4_s6 0.686, e6 0.792, comb_s6_e6 0.812
+    truncament truncat: 1; e4_s6 1.000, e6 0.800, comb_s6_e6 1.000
+    parella repetida: 8; e4_s6 0.850, e6 0.775, comb_s6_e6 0.875
+    parella nova: 151; e4_s6 0.654, e6 0.715, comb_s6_e6 0.755
+  FAN-OUT: 148 positius, durada mediana 87.4 h, intents de més de 24 h 95.3%; e4_s6 0.647, e6 0.665, comb_s6_e6 0.728
+    finestra a la finestra: 108; e4_s6 0.643, e6 0.791, comb_s6_e6 0.800
+    finestra només abans de 24 h: 14; e4_s6 0.743, e6 0.300, comb_s6_e6 0.586
+    finestra cap: 26; e4_s6 0.615, e6 0.338, comb_s6_e6 0.508
+    truncament visible: 105; e4_s6 0.650, e6 0.808, comb_s6_e6 0.815
+    truncament truncat: 3; e4_s6 0.400, e6 0.200, comb_s6_e6 0.267
+    parella repetida: 13; e4_s6 0.785, e6 0.923, comb_s6_e6 0.969
+    parella nova: 135; e4_s6 0.634, e6 0.640, comb_s6_e6 0.705
+  GATHER-SCATTER: 282 positius, durada mediana 164.7 h, intents de més de 24 h 97.9%; e4_s6 0.629, e6 0.796, comb_s6_e6 0.796
+    finestra a la finestra: 238; e4_s6 0.655, e6 0.881, comb_s6_e6 0.854
+    finestra només abans de 24 h: 20; e4_s6 0.410, e6 0.420, comb_s6_e6 0.510
+    finestra cap: 24; e4_s6 0.558, e6 0.267, comb_s6_e6 0.458
+    truncament visible: 238; e4_s6 0.655, e6 0.881, comb_s6_e6 0.854
+    parella repetida: 22; e4_s6 0.718, e6 0.873, comb_s6_e6 0.864
+    parella nova: 260; e4_s6 0.622, e6 0.789, comb_s6_e6 0.790
+  RANDOM: 103 positius, durada mediana 80.4 h, intents de més de 24 h 86.4%; e4_s6 0.423, e6 0.548, comb_s6_e6 0.499
+    finestra a la finestra: 69; e4_s6 0.426, e6 0.675, comb_s6_e6 0.562
+    finestra només abans de 24 h: 7; e4_s6 0.486, e6 0.229, comb_s6_e6 0.400
+    finestra cap: 27; e4_s6 0.400, e6 0.304, comb_s6_e6 0.363
+    truncament visible: 69; e4_s6 0.426, e6 0.675, comb_s6_e6 0.562
+    parella repetida: 11; e4_s6 0.473, e6 0.745, comb_s6_e6 0.655
+    parella nova: 92; e4_s6 0.417, e6 0.524, comb_s6_e6 0.480
+  SCATTER-GATHER: 313 positius, durada mediana 93.8 h, intents de més de 24 h 99.4%; e4_s6 0.627, e6 0.779, comb_s6_e6 0.803
+    finestra a la finestra: 261; e4_s6 0.656, e6 0.866, comb_s6_e6 0.864
+    finestra només abans de 24 h: 27; e4_s6 0.474, e6 0.378, comb_s6_e6 0.504
+    finestra cap: 25; e4_s6 0.496, e6 0.304, comb_s6_e6 0.496
+    truncament visible: 261; e4_s6 0.656, e6 0.866, comb_s6_e6 0.864
+    parella repetida: 19; e4_s6 0.895, e6 0.853, comb_s6_e6 0.947
+    parella nova: 294; e4_s6 0.610, e6 0.774, comb_s6_e6 0.794
+  STACK: 297 positius, durada mediana 86.1 h, intents de més de 24 h 96.6%; e4_s6 0.513, e6 0.211, comb_s6_e6 0.400
+    finestra a la finestra: 53; e4_s6 0.600, e6 0.642, comb_s6_e6 0.675
+    finestra només abans de 24 h: 100; e4_s6 0.522, e6 0.122, comb_s6_e6 0.352
+    finestra cap: 144; e4_s6 0.475, e6 0.114, comb_s6_e6 0.332
+    truncament visible: 53; e4_s6 0.600, e6 0.642, comb_s6_e6 0.675
+    parella repetida: 16; e4_s6 0.887, e6 0.788, comb_s6_e6 0.912
+    parella nova: 281; e4_s6 0.492, e6 0.178, comb_s6_e6 0.371
+
+Regla Z de D24 (BIPARTITE i STACK junts):
+  Població: 409 positius de BIPARTITE i STACK, dèficit mitjà +0.3311 (crèdit d'e4_s6 menys el de l'e6 a 240 al dia)
+  regla Z (finestra: només abans de 24 h contra a la finestra): 100 i 53 positius, dèficit +0.4000 i -0.0415, diferència +0.4415 [+0.2344, +0.6280], quota del dèficit total 0.30: contribueix
+  regla Z (truncament: truncat contra visible (positius amb context a la finestra)): 0 i 53 positius, dèficit +nan i -0.0415, diferència +nan [+nan, +nan], quota del dèficit total nan: massa pocs casos
+  regla Z (parella: parella repetida contra parella nova): 24 i 385 positius, dèficit +0.1167 i +0.3444, diferència -0.2277 [-0.3784, -0.0529], quota del dèficit total 0.02: massa pocs casos
+
+D. Recall a 240 al dia per format de pagament (cel·les amb 20 positius o més)
+  ACH (tots): 2189 positius; e4_s6 0.421, e6 0.406, comb_s6_e6 0.460
+  Bitcoin (tots): 30 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  Cash (tots): 51 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  Cheque (tots): 143 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  Credit Card (tots): 110 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  BIPARTITE, ACH: 112 positius; e4_s6 0.541, e6 0.134, comb_s6_e6 0.379
+  CYCLE, ACH: 149 positius; e4_s6 0.518, e6 0.494, comb_s6_e6 0.565
+  FAN-IN, ACH: 159 positius; e4_s6 0.664, e6 0.718, comb_s6_e6 0.761
+  FAN-OUT, ACH: 148 positius; e4_s6 0.647, e6 0.665, comb_s6_e6 0.728
+  GATHER-SCATTER, ACH: 282 positius; e4_s6 0.629, e6 0.796, comb_s6_e6 0.796
+  RANDOM, ACH: 103 positius; e4_s6 0.423, e6 0.548, comb_s6_e6 0.499
+  SCATTER-GATHER, ACH: 313 positius; e4_s6 0.627, e6 0.779, comb_s6_e6 0.803
+  STACK, ACH: 296 positius; e4_s6 0.515, e6 0.211, comb_s6_e6 0.401
+  sense_tipologia, ACH: 627 positius; e4_s6 0.019, e6 0.002, comb_s6_e6 0.010
+  sense_tipologia, Bitcoin: 29 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  sense_tipologia, Cash: 51 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  sense_tipologia, Cheque: 143 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
+  sense_tipologia, Credit Card: 110 positius; e4_s6 0.000, e6 0.000, comb_s6_e6 0.000
