@@ -454,6 +454,21 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "replica",
             "Rèplica en flux del plec F3: paritat i latència per model (D26)",
         ),
+        "sistema": (
+            "tfm_aml.plataforma.sistema",
+            "sistema",
+            "Sistema complet: regles, patrons injectats, base de dades i avaluació (D27)",
+        ),
+        "directe": (
+            "tfm_aml.plataforma.directe",
+            "directe",
+            "La plataforma en marxa amb el quadre de comandament al navegador (D27)",
+        ),
+        "quadre": (
+            "tfm_aml.plataforma.quadre",
+            "quadre",
+            "Serveix el quadre de comandament d'una execució ja feta",
+        ),
     },
 }
 

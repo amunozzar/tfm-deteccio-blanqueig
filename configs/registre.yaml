@@ -1081,3 +1081,55 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (plataforma.especificacio.ESPECIFICACIO_D26) és 88247436d005d9f47b0d7da15e863355bc901c04efa301d468cc589524e069b3.
   data_registre: '2026-12-18'
   empremta: 260a2688267c087e1f78532044babd154dd084a49a7b5fde1b3397adecee3c5a
+- id: D27
+  titol: Sistema complet en flux amb comb_s6_e6, regles E0, patrons injectats i quadre de comandament
+    (Bloc 10b)
+  data_original: null
+  commit_original: null
+  canvi: 'Sistema complet de la plataforma sobre el paquet de D26, amb lots d''un minut al plec F3: servei
+    de processament (variables, e4_s6, l''E6, comb_s6_e6 i calibratge), motor de regles E0 de D10 en el
+    mateix flux (alerta quan s''activa almenys una regla), explicació de cada alerta, base de dades SQLite
+    i quadre de comandament. comb_s6_e6 és el model servit; e4_s6, l''E6 i les regles es puntuen en paral·lel
+    per comparar-los. L''explicació d''una alerta de comb_s6_e6 segueix D25 a l''escala de la combinació
+    (TreeSHAP d''e4_s6 i oclusió de les transaccions de context de l''E6), mostra el format de pagament
+    a part com a condició i en dona els cinc elements següents. S''injecten els 40 patrons de D15 amb
+    la mateixa llavor. Dos modes amb el mateix codi: «bloc10 sistema», ràpid, que fa l''avaluació oficial;
+    i «bloc10 directe», que simula la plataforma en marxa: un simulador escriu a la base de dades les
+    transaccions de cada minut quan el rellotge simulat hi arriba, el servei les llegeix i les processa,
+    i el quadre de comandament es refresca sol al navegador sense mostrar cap etiqueta.'
+  motiu: La memòria es compromet a una plataforma simulada en flux fins a l'analista, amb un quadre de
+    comandament (G5), i D15 fixa els criteris del sistema complet. D26 va comprovar la paritat i la latència
+    dels models; falta el sistema sencer en funcionament, que s'ha de poder veure en marxa.
+  impacte: Es coneixen els resultats de D21 a D26 i els del sistema antic (D15). Les xifres antigues de
+    D15 no es poden reproduir, perquè el model e4_s6 del repositori nou és un altre (D26); la comparació
+    amb el sistema antic és descriptiva. Els patrons injectats tenen comptes nous i aïllats, de manera
+    que no alteren cap variable ni cap veïnatge de les transaccions originals. L'explicació en directe
+    no oclou el grup 1 de l'E6 (aquestes variables hi entren per la part d'e4_s6). Les etiquetes només
+    s'usen després de la simulació. Els temps depenen del maquinari (D0).
+  regles:
+    AJ: 'Paritat amb els patrons injectats: per a les transaccions originals de prova, la regla AG de
+      D26 (probabilitats d''e4_s6 i de l''E6 amb rtol 1e-5 i atol 1e-6, i la mateixa decisió de comb_s6_e6)
+      i la puntuació de les regles E0 idèntica a la desada.'
+    AK: 'Latència del sistema complet (amb regles, explicació i base de dades): el p95 del temps fins
+      a la decisió ha de ser com a molt 120 s.'
+    AL: 'Descriptiu: patrons injectats detectats per e4_s6, l''E6 i comb_s6_e6 (almenys una transacció
+      del patró al llindar k240 del model), per tipologia i format, i coherència de l''explicació de l''alerta
+      més alta de cada patró (criteris de D15 i de D27). Comparació descriptiva amb el sistema antic (13
+      de 40; 13 de 20 ACH i 0 de 20 Wire).'
+    AM: 'Descriptiu: per a comb_s6_e6, e4_s6, l''E6 i les regles E0, alertes al dia, precisió, recall,
+      ús de la capacitat i cost relatiu amb les raons 10 i 100 (D15), i solapament de comb_s6_e6 i les
+      regles.'
+  prediccions:
+    P61: 'Regla AJ: la paritat es manté amb els patrons injectats. Probabilitat 0.85.'
+    P62: 'Regla AK: el sistema complet compleix el criteri de latència. Probabilitat 0.95.'
+    P63: 'Descriptiu AL: cap dels tres models detecta cap patró Wire. Probabilitat 0.85.'
+    P64: 'Descriptiu AL: comb_s6_e6 detecta almenys tants patrons ACH com e4_s6. Probabilitat 0.65.'
+    P65: 'Descriptiu AL: l''E6 detecta almenys tants patrons ACH com e4_s6. Probabilitat 0.55.'
+    P66: 'Descriptiu AM: la precisió de les regles E0 és inferior a 0.05. Probabilitat 0.90.'
+    P67: 'Descriptiu AL: l''explicació de comb_s6_e6 és coherent en tots els patrons que detecta. Probabilitat
+      0.75.'
+    P68: 'Descriptiu AM: el p95 del càlcul d''un lot del sistema complet és inferior a 250 ms. Probabilitat
+      0.70.'
+  nota: La signatura SHA-256 de l'especificació (plataforma.especificacio.ESPECIFICACIO_D27) és 855d7c006db2ba3f72eb89fd06f10f6746b8695952298fde3438b4526ca47779.
+  data_registre: '2026-12-18'
+  empremta: 59a4b5ba2cf0c49f77b975c0951bca8f618fa8a996be8437a07511d661bbe969

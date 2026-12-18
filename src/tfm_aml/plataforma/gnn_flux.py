@@ -111,8 +111,11 @@ class EstatGnn:
         self.atributs, self.noms_g1, self.dispositiu = atributs, noms_g1, dispositiu
         self.codis: dict = {}
         self.ports_entrada, self.ports_sortida = Ports(), Ports()
-        self.memoria: deque = deque()  # (minut, origen, desti, xa, port_entrada, port_sortida)
+        # (minut, origen, desti, xa, port_entrada, port_sortida, identificadors)
+        self.memoria: deque = deque()
         self.pendent = None
+        self.entorn = None  # graf de l'últim lot puntuat (per explicar-ne les alertes)
+        self.ids_graf = None
 
     def codi(self, compte) -> int:
         codi = self.codis.get(compte)
@@ -137,6 +140,7 @@ class EstatGnn:
             "xa": aplica_atributs(x_g1, self.noms_g1, self.atributs),
             "port_entrada": self.ports_entrada.calcula(d, o),
             "port_sortida": self.ports_sortida.calcula(o, d),
+            "ids": np.asarray(ids, np.int64),
         }
 
     def logits(self, seleccio=None) -> np.ndarray:
@@ -169,12 +173,22 @@ class EstatGnn:
             xa, np.concatenate([b[4] for b in blocs]), np.concatenate([b[5] for b in blocs])
         )
         ent = Entorn("e6", g, dades, self.conf, self.arq, xa)
+        self.entorn = ent
+        self.ids_graf = np.concatenate([b[6] for b in blocs])
         index = np.arange(len(o) - n_lot, len(o))
         return logits(self.xarxa, ent, index if seleccio is None else index[seleccio])
 
     def bloc_pendent(self) -> tuple:
         p = self.pendent
-        return (p["minut"], p["origen"], p["desti"], p["xa"], p["port_entrada"], p["port_sortida"])
+        return (
+            p["minut"],
+            p["origen"],
+            p["desti"],
+            p["xa"],
+            p["port_entrada"],
+            p["port_sortida"],
+            p["ids"],
+        )
 
     def actualitza(self) -> None:
         p = self.pendent

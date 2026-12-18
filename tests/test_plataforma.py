@@ -99,6 +99,7 @@ def test_la_memoria_nomes_guarda_la_finestra():
             "xa": np.zeros((1, 0), np.float32),
             "port_entrada": np.ones(1, np.int64),
             "port_sortida": np.ones(1, np.int64),
+            "ids": np.array([m]),
         }
         servei.actualitza()
     assert [b[0] for b in servei.memoria] == [2000]

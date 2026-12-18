@@ -1,0 +1,257 @@
+{
+  "files_processades": 5077487,
+  "segons": 371.35266870004125,
+  "files_prova": 634814,
+  "positius_prova": 823,
+  "dies": 1.6659722222222217,
+  "paritat": {
+    "e4_s6": {
+      "correcta": true,
+      "diferencia_maxima": 0.0
+    },
+    "e6": {
+      "correcta": true,
+      "diferencia_maxima": 4.172325134277344e-07
+    },
+    "comb_s6_e6": {
+      "correcta": true,
+      "decisions_diferents": 0,
+      "diferencia_maxima_z": 1.226850862590112e-05
+    },
+    "regles": {
+      "correcta": true,
+      "diferencia_maxima": 0.0
+    }
+  },
+  "models": {
+    "comb_s6_e6": {
+      "alertes": 433,
+      "alertes_dia": 259.90829512296796,
+      "encerts": 385,
+      "precisio": 0.8891454965357968,
+      "recall": 0.46780072904009723,
+      "us_capacitat": 1.0829512296790331,
+      "costos": {
+        "r10": {
+          "cost_dia": 2657.9074614422684,
+          "cost_relatiu": 0.5380315917375456
+        },
+        "r100": {
+          "cost_dia": 26319.766569403924,
+          "cost_relatiu": 0.532782503037667
+        }
+      }
+    },
+    "e4_s6": {
+      "alertes": 460,
+      "alertes_dia": 276.11504793664034,
+      "encerts": 379,
+      "precisio": 0.8239130434782609,
+      "recall": 0.46051032806804376,
+      "us_capacitat": 1.150479366402668,
+      "costos": {
+        "r10": {
+          "cost_dia": 2713.7307211338066,
+          "cost_relatiu": 0.5493317132442285
+        },
+        "r100": {
+          "cost_dia": 26699.724885368913,
+          "cost_relatiu": 0.5404738760631834
+        }
+      }
+    },
+    "e6": {
+      "alertes": 449,
+      "alertes_dia": 269.5122967903294,
+      "encerts": 337,
+      "precisio": 0.7505567928730512,
+      "recall": 0.4094775212636695,
+      "us_capacitat": 1.122967903293039,
+      "costos": {
+        "r10": {
+          "cost_dia": 2984.443518132556,
+          "cost_relatiu": 0.604131227217497
+        },
+        "r100": {
+          "cost_dia": 29239.383076281792,
+          "cost_relatiu": 0.5918833535844471
+        }
+      }
+    },
+    "regles": {
+      "alertes": 265,
+      "alertes_dia": 159.06627761567324,
+      "encerts": 0,
+      "precisio": 0.0,
+      "recall": 0.0,
+      "us_capacitat": 0.6627761567319719,
+      "costos": {
+        "r10": {
+          "cost_dia": 5099.124635264695,
+          "cost_relatiu": 1.0321992709599028
+        },
+        "r100": {
+          "cost_dia": 49559.64985410589,
+          "cost_relatiu": 1.0032199270959903
+        }
+      }
+    }
+  },
+  "solapament": {
+    "totes_dues": 0,
+    "encerts_nomes_regles": 0,
+    "encerts_nomes_model": 385
+  },
+  "sense_sistema": {
+    "r10": {
+      "cost_dia": 4940.058357649022,
+      "cost_relatiu": 1.0
+    },
+    "r100": {
+      "cost_dia": 49400.583576490215,
+      "cost_relatiu": 1.0
+    }
+  },
+  "latencia": {
+    "etapes_ms": {
+      "variables": {
+        "p50": 8.164849976310506,
+        "p95": 15.77685998927336
+      },
+      "e4_puntuacio": {
+        "p50": 1.4162500156089664,
+        "p95": 1.6867199825355783
+      },
+      "gnn_preparacio": {
+        "p50": 1.496699987910688,
+        "p95": 2.8258150356123224
+      },
+      "gnn_puntuacio": {
+        "p50": 69.74445001105778,
+        "p95": 89.76672997232525
+      },
+      "combinacio": {
+        "p50": 0.08275001891888678,
+        "p95": 0.0990999978967011
+      },
+      "calibratge": {
+        "p50": 0.04564999835565686,
+        "p95": 0.056100019719451666
+      },
+      "regles": {
+        "p50": 1.1430999729782343,
+        "p95": 1.2493249669205395
+      },
+      "explicacio": {
+        "p50": 0.08694999269209802,
+        "p95": 16.211245016893358
+      },
+      "emmagatzematge": {
+        "p50": 1.6263499855995178,
+        "p95": 4.2742400051793075
+      },
+      "actualitzacio": {
+        "p50": 1.8973500118590891,
+        "p95": 6.134915028815157
+      }
+    },
+    "lot_total_ms": {
+      "p50": 90.22969999932684,
+      "p95": 126.22327502467667,
+      "max": 514.3350000143982
+    },
+    "espera_mitjana_s": 60.0,
+    "decisio_p95_s": 60.12622327502468
+  },
+  "injeccio": {
+    "patrons": 40,
+    "per_model": {
+      "e4": {
+        "detectats": 12,
+        "per_format": {
+          "ACH": 12,
+          "Wire": 0
+        },
+        "coherents": 12
+      },
+      "e6": {
+        "detectats": 10,
+        "per_format": {
+          "ACH": 10,
+          "Wire": 0
+        }
+      },
+      "comb": {
+        "detectats": 12,
+        "per_format": {
+          "ACH": 12,
+          "Wire": 0
+        },
+        "coherents": 12
+      }
+    },
+    "graella": {
+      "SCATTER-GATHER Wire": {
+        "n": 5,
+        "potes": 40,
+        "detectats_e4": 0,
+        "detectats_e6": 0,
+        "detectats_comb": 0
+      },
+      "CYCLE ACH": {
+        "n": 5,
+        "potes": 25,
+        "detectats_e4": 5,
+        "detectats_e6": 2,
+        "detectats_comb": 5
+      },
+      "FAN-IN ACH": {
+        "n": 5,
+        "potes": 30,
+        "detectats_e4": 0,
+        "detectats_e6": 0,
+        "detectats_comb": 0
+      },
+      "FAN-IN Wire": {
+        "n": 5,
+        "potes": 30,
+        "detectats_e4": 0,
+        "detectats_e6": 0,
+        "detectats_comb": 0
+      },
+      "CYCLE Wire": {
+        "n": 5,
+        "potes": 25,
+        "detectats_e4": 0,
+        "detectats_e6": 0,
+        "detectats_comb": 0
+      },
+      "FAN-OUT ACH": {
+        "n": 5,
+        "potes": 30,
+        "detectats_e4": 2,
+        "detectats_e6": 5,
+        "detectats_comb": 4
+      },
+      "SCATTER-GATHER ACH": {
+        "n": 5,
+        "potes": 40,
+        "detectats_e4": 5,
+        "detectats_e6": 3,
+        "detectats_comb": 3
+      },
+      "FAN-OUT Wire": {
+        "n": 5,
+        "potes": 30,
+        "detectats_e4": 0,
+        "detectats_e6": 0,
+        "detectats_comb": 0
+      }
+    },
+    "totes_les_potes_puntuades": true
+  },
+  "veredictes": {
+    "D27 regla AJ (paritat amb injecci\u00f3)": "s\u00ed",
+    "D27 regla AK (lat\u00e8ncia)": "s\u00ed"
+  }
+}

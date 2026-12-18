@@ -89,6 +89,31 @@ ESPECIFICACIO_D26 = {
 }
 
 
+ESPECIFICACIO_D27 = {
+    "versio": 1,
+    "plec": PLEC,
+    "llavor": LLAVOR,
+    "servit": SERVIT,
+    "delta_s": 60,
+    "sistemes": [SERVIT, "e4_s6", "e6", "regles E0 (D10, motor binari: almenys una regla)"],
+    "injeccio": "la de D15: mateixos patrons, mateixa llavor i mateixa seqüència aleatòria",
+    "deteccio": "almenys una transacció del patró arriba al llindar k240 del model",
+    "coherencia": {
+        "e4_s6": "criteri de D15 (tres primeres raons TreeSHAP per valor absolut)",
+        SERVIT: "alguna de les tres primeres raons, sense la condició de format, és una variable "
+        "del grup 2 o del grup 3 o una transacció de context de l'E6",
+    },
+    "explicacio": "D25 a l'escala de la combinació, sense oclusió del grup 1 de l'E6; format com a "
+    "condició a part; cinc elements",
+    "paritat": "regla AG de D26 per a les transaccions originals, amb els patrons injectats; "
+    "puntuació de les regles E0 idèntica a la desada",
+    "criteri_latencia_s": 120,
+    "capacitat_alertes_dia": 240,
+    "raons_cost": [10, 100],
+    "directe": {"velocitat": 60, "port": 8050, "refresc_s": 1},
+}
+
+
 def signatura_d15() -> str:
     from tfm_aml.models import gbdt
 
@@ -99,3 +124,9 @@ def signatura_d26() -> str:
     from tfm_aml.models import gbdt
 
     return gbdt.signatura(ESPECIFICACIO_D26)
+
+
+def signatura_d27() -> str:
+    from tfm_aml.models import gbdt
+
+    return gbdt.signatura(ESPECIFICACIO_D27)
