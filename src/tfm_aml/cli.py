@@ -443,6 +443,18 @@ TASQUES: dict[str, dict[str, tuple[str, str, str]]] = {
             "Regles AC i AD i descriptius de l'explicabilitat (D25)",
         ),
     },
+    "bloc10": {
+        "paquet": (
+            "tfm_aml.plataforma.paquet",
+            "paquet",
+            "Desa e4_s6, l'E6 i comb_s6_e6 del plec F3 per a la plataforma (D26)",
+        ),
+        "replica": (
+            "tfm_aml.plataforma.replica",
+            "replica",
+            "Rèplica en flux del plec F3: paritat i latència per model (D26)",
+        ),
+    },
 }
 
 

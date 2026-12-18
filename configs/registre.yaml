@@ -990,3 +990,94 @@ entrades:
   nota: La signatura SHA-256 de l'especificació (models.explicacions.ESPECIFICACIO_D25) és 6d19ae1847a5f18fb768fd36eeadabfb72bfb5062aeebb67086fad3279db1013.
   data_registre: '2026-12-17'
   empremta: 3fe31156bb6d6dee16e795d2f3d3a9951b72ac78d9a09dd76f00982799165323
+- id: D15
+  titol: 'Sistema complet de la plataforma: lots d''un minut, regles E0 en flux i injecció de patrons'
+  data_original: '2026-12-13'
+  commit_original: 86dfed1
+  despres_de_congelar: true
+  resultats_prova_coneguts: true
+  canvi: 'Punt de funcionament de la plataforma: lots de 60 s en lloc dels 900 s de D9, amb el model e4_s6
+    (plec F3, llavor 0) calibrat (D14) i el llindar k240 de la validació. Sistema complet del Bloc 11b:
+    motor de regles E0 (D10) en el mateix flux, amb alerta quan s''activa almenys una regla; base de dades
+    SQLite; resum per compte; latència de cada etapa (variables, puntuació, calibratge, regles, explicació,
+    emmagatzematge) i total; cost amb les raons de cost 10 i 100 i ús de la capacitat de 240 alertes al
+    dia. Injecció de 40 patrons coneguts (FAN-OUT, FAN-IN, CYCLE i SCATTER-GATHER, amb els formats ACH
+    i Wire, 5 repeticions, llavor 2026) amb comptes nous i aïllats. Signatura SHA-256 de sistema.SPEC15:
+    e52f7ccc30ef36c9a02b380f45f478ee362c48cfd37759340df33dd86247dfcc.'
+  motiu: La rèplica del Bloc 11 va mostrar que amb lots de 60 s el flux reprodueix exactament les puntuacions
+    de fora de línia i que el cost de càlcul és de 26 ms per lot (p95), molt per sota del que D9 suposava;
+    amb lots de 900 s les variables s'allunyen de les d'entrenament, i el llindar i el calibrador deixen
+    de correspondre. Els lots de 60 s eliminen la disparitat entre entrenament i servei.
+  impacte: 'Es coneixien els resultats de prova de la rèplica del Bloc 11 (lots de 60 i 900 s) i de tots
+    els models quan es va escriure aquest registre: el canvi de punt de funcionament es declara com a
+    decisió presa després de veure''ls, i els 900 s es mantenen com el resultat preregistrat de D9. Criteris
+    fixats abans d''executar el Bloc 11b. Paritat: amb lots de 60 s, les puntuacions de les transaccions
+    originals han de coincidir amb les de fora de línia també amb els patrons injectats. Latència: el
+    p95 del temps fins a la decisió ha de ser com a molt 120 s. Injecció: un patró es detecta si almenys
+    una transacció del patró arriba al llindar k240 (puntuació crua igual o superior al llindar); l''explicació
+    és coherent si alguna de les tres primeres raons TreeSHAP de l''alerta més alta del patró és una variable
+    del grup 2 o del grup 3 (comportament del compte o relació); es reporta la taxa de detecció per tipologia
+    i format. Regles contra model, cost i capacitat: descriptius. Les xifres es reporten siguin quines
+    siguin.'
+  regles: {}
+  prediccions: {}
+  nota: 'Entrada de configs/deviations.yaml del repositori amunozzar/aml-tfm, tornada a registrar segons
+    la regla R6 de D0: el text és l''original amb els accents restituïts i una puntuació mínimament ajustada;
+    l''original no tenia camps de regles ni de prediccions (els criteris són dins de l''impacte i es mantenen
+    sense canvis). El Bloc 11 antic (rèplica) és el Bloc 10a d''aquest repositori i el Bloc 11b antic
+    (sistema) és el Bloc 10b. Noms nous: sistema.SPEC15 és plataforma.especificacio.ESPECIFICACIO_D15,
+    amb la signatura nova de D14; la signatura SHA-256 de l''especificació nova és a10fbb3c93b1033fde4d316fb26cc01ecd1cae41699d5448cd56886cc898bfbb.
+    Les xifres de la rèplica antiga (replay_d60.json i replay_d900.json) són a plataforma.especificacio.REFERENCIA_BLOC11.'
+  data_registre: '2026-12-18'
+  empremta: ce354ddfbe3786b0738b6a5bba7b288f135824a694ebee3ae969658c98fa948c
+- id: D26
+  titol: Plataforma en flux amb l'E6 i la combinació comb_s6_e6 (Bloc 10a)
+  data_original: null
+  commit_original: null
+  canvi: 'Paquet de la plataforma amb tres models del plec F3 i la llavor 0: e4_s6 reconstruït i comprovat
+    contra les puntuacions desades (Bloc 5e) amb el seu calibrador de D14; l''E6 amb els pesos del Bloc
+    9 i els estadístics del grup 1 de l''entrenament del plec; i comb_s6_e6 (D23), el model servit, amb
+    la mitjana i la desviació del logit de validació de cada component, el seu llindar k240 i un calibrador
+    isotònic ajustat a la validació amb el mètode de D14. Rèplica en flux del plec F3 des del primer dia,
+    per lots d''un minut i sense etiquetes: el motor del Bloc 4b manté l''estat de les variables d''e4_s6,
+    i l''E6 té una memòria de les arestes de les últimes 24 h, ports calculats de manera incremental (ordre
+    de primera aparició amb la clau de D20) i atributs amb els estadístics congelats. Cada lot es puntua
+    amb l''estat anterior i després s''hi incorpora. Alerta quan la puntuació crua del model (z a la combinació)
+    arriba al seu llindar k240 de validació. Es mesura la latència de cada etapa i de cada model en mil·lisegons.
+    Com a comparació, e4_s6 també es replica amb lots de 900 s. Definicions a plataforma.gnn_flux i plataforma.replica.'
+  motiu: La memòria es compromet a una plataforma simulada en flux amb GNN estàtiques inductives (G5)
+    i a la latència d'inferència en mil·lisegons de cada model (G3). D23 va mostrar que comb_s6_e6 és
+    el millor model estricte respecte del mateix minut i que es pot servir, i el Bloc 9 en va reconstruir
+    els pesos de l'E6.
+  impacte: 'Es coneixen tots els resultats de D21 a D25 i els de la plataforma antiga (D15). La paritat
+    amb les puntuacions de fora de línia és la garantia que el flux no fa servir informació futura: el
+    servei de l''E6 només té les transaccions ja rebudes. L''E6 només es defineix amb lots d''un minut,
+    perquè el seu mostrejador exclou el mateix minut. El calibrador de comb_s6_e6 és nou i no canvia cap
+    alerta. Els temps depenen del maquinari (D0).'
+  regles:
+    AG: 'Paritat amb lots d''un minut: les probabilitats d''e4_s6 i de l''E6 de totes les files de prova
+      del plec F3 han de coincidir amb les desades (np.allclose amb rtol 1e-5 i atol 1e-6), i comb_s6_e6
+      ha de prendre la mateixa decisió d''alerta a totes les files. Si alguna falla, la rèplica no és
+      vàlida.'
+    AH: 'Latència: servint comb_s6_e6, el p95 del temps fins a la decisió (espera del lot més el p95 del
+      càlcul del lot) ha de ser com a molt 120 s, el criteri de D15.'
+    AI: 'Descriptiu: per a cada model, alertes, precisió, recall, AP estandarditzada i ús de la capacitat
+      amb el llindar de validació; mil·lisegons per lot (p50, p95 i màxim) i microsegons per transacció
+      de cada model i de cada etapa; i si e4_s6 reprodueix la rèplica del Bloc 11 antic amb lots de 60
+      i de 900 s.'
+  prediccions:
+    P52: 'Regla AG: e4_s6 coincideix amb les puntuacions desades. Probabilitat 0.95.'
+    P53: 'Regla AG: l''E6 en flux coincideix amb les puntuacions desades. Probabilitat 0.80.'
+    P54: 'Regla AG: comb_s6_e6 pren la mateixa decisió a totes les files. Probabilitat 0.85.'
+    P55: 'Regla AH: el temps fins a la decisió (p95) compleix el criteri de 120 s. Probabilitat 0.95.'
+    P56: 'Descriptiu AI: amb els llindars de validació, la precisió de comb_s6_e6 al plec F3 és igual
+      o superior a la d''e4_s6. Probabilitat 0.75.'
+    P57: 'Descriptiu AI: el p95 del càlcul de l''E6 per lot és inferior a 100 ms. Probabilitat 0.65.'
+    P58: 'Descriptiu AI: l''E6 costa més microsegons per transacció que e4_s6, comptant el motor de variables
+      d''e4_s6. Probabilitat 0.75.'
+    P59: 'Descriptiu AI: e4_s6 reprodueix la rèplica del Bloc 11 antic amb lots de 60 i de 900 s. Probabilitat
+      0.75.'
+    P60: La rèplica amb lots d'un minut triga menys de 20 minuts. Probabilitat 0.70.
+  nota: La signatura SHA-256 de l'especificació (plataforma.especificacio.ESPECIFICACIO_D26) és 88247436d005d9f47b0d7da15e863355bc901c04efa301d468cc589524e069b3.
+  data_registre: '2026-12-18'
+  empremta: 260a2688267c087e1f78532044babd154dd084a49a7b5fde1b3397adecee3c5a
