@@ -144,7 +144,7 @@ function barra(x, y, w, h, r) {
     " H" + (x + w - r) + " Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + " V" + b + " Z";
 }
 
-function graficHores(hores) {
+function graficHores(hores, enCurs) {
   const caixa = document.getElementById("grafic-hores");
   caixa.textContent = "";
   const W = 720, H = 220, E = 34, B = 26, T = 10;
@@ -157,15 +157,19 @@ function graficHores(hores) {
     const t = el("text", {x: E - 6, y: y(v) + 4, "text-anchor": "end", class: "tick"});
     t.textContent = v; svg.append(t);
   }
-  const n = Math.max(hores.length, 1), pas = (W - E) / n, ample = Math.max(pas - 2, 1);
+  // Sempre 48 posicions: el gràfic s'omple d'esquerra a dreta a mesura que avança el rellotge.
+  const n = Math.max(hores.length, 48), pas = (W - E) / n, ample = Math.max(pas - 2, 1);
   hores.forEach((h, i) => {
     const x = E + i * pas + 1, alt = (H - T - B) * h.alertes / maxim;
     if (alt > 0) {
-      svg.append(el("path", {d: barra(x, y(h.alertes), ample, alt, 4), fill: "var(--s1)"}));
+      const obert = enCurs && i === hores.length - 1;
+      svg.append(el("path", {d: barra(x, y(h.alertes), ample, alt, 4), fill: "var(--s1)",
+        "fill-opacity": obert ? 0.45 : 1}));
     }
     const zona = el("rect", {x: E + i * pas, y: T, width: pas, height: H - T - B,
       fill: "transparent"});
-    zona.addEventListener("mousemove", ev => tip(ev, h.hora + ": " + h.alertes + " alertes"));
+    zona.addEventListener("mousemove", ev => tip(ev, h.hora + ": " + h.alertes + " alertes" +
+      (enCurs && i === hores.length - 1 ? " (hora en curs)" : "")));
     zona.addEventListener("mouseleave", amaga);
     svg.append(zona);
     if (i % 6 === 0) {
@@ -365,7 +369,7 @@ function pinta(e) {
   const pr = document.getElementById("progres");
   pr.style.display = e.fase === "escalfant" ? "block" : "none";
   pr.firstElementChild.style.width = Math.round(100 * e.progres) + "%";
-  kpis(e); graficHores(e.per_hora); graficModels(e.models); cua(e); taules(e); retro(e);
+  kpis(e); graficHores(e.per_hora, e.fase === "directe"); graficModels(e.models); cua(e); taules(e); retro(e);
   controls(e);
 }
 

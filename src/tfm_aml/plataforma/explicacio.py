@@ -52,8 +52,9 @@ GRUP3 = {
 
 
 def text_valor(nom: str, valor: float) -> str:
-    if valor is None or (isinstance(valor, float) and np.isnan(valor)):
-        return "sense dada"
+    if valor is None or np.isnan(float(valor)):
+        # Una recència sense valor vol dir que no hi ha cap transferència anterior a la finestra.
+        return "cap d'anterior" if nom.endswith("recencia") else "sense dada"
     if nom == "g1_format":
         k = int(round(valor))
         return ORDRE_FORMATS[k] if 0 <= k < len(ORDRE_FORMATS) else "desconegut"
@@ -62,7 +63,12 @@ def text_valor(nom: str, valor: float) -> str:
         return ORDRE_MONEDES[k] if 0 <= k < len(ORDRE_MONEDES) else "desconeguda"
     if nom in ("g1_moneda_diferent", "g1_mateix_banc", "g1_autobucle", "g1_import_rodo"):
         return "sí" if valor >= 0.5 else "no"
-    return f"{valor:.3g}".replace(".", ",")
+    return f"{float(valor):.3g}".replace(".", ",")
+
+
+def text_import(valor: float) -> str:
+    """Import amb separador de milers i coma decimal, com a la resta del quadre."""
+    return f"{float(valor):,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
 def descriu(nom: str, valor: float) -> str:

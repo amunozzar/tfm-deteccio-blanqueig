@@ -120,7 +120,7 @@ class Sistema:
         f = self.context.get(i)
         if f is None:
             return f"transacció {i}"
-        return f"transacció del {f[0]}: {f[1]} a {f[2]}, {f[3]:,.2f} USD, {f[4]}"
+        return f"transacció del {f[0]}: {f[1]} a {f[2]}, {ex.text_import(f[3])} USD, {f[4]}"
 
     # Un lot
 

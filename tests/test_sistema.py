@@ -60,7 +60,10 @@ def test_descripcions_llegibles():
     assert ex.descriu("g1_format", 0.0) == "format de pagament: ACH"
     assert ex.descriu("g2_origen_sortides_24h", 3.0) == "pagaments sortints de l'origen (24h): 3"
     assert ex.descriu("g3_parella_n", 0.0).startswith("transferències anteriors d'aquest origen")
-    assert ex.descriu("g2_desti_recencia", float("nan")).endswith("sense dada")
+    assert ex.descriu("g2_desti_recencia", float("nan")).endswith("cap d'anterior")
+    assert ex.descriu("g3_parella_recencia", np.float32("nan")).endswith("cap d'anterior")
+    assert ex.descriu("g2_origen_sortides_24h", np.float32("nan")).endswith("sense dada")
+    assert ex.text_import(16118.03) == "16.118,03"
     assert ex.grup_de("g3_cicles2_24h") == "Grup 3"
     assert ex.grup_de("aresta:12") == "Context"
 
